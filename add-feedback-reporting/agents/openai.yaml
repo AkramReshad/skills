@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add Feedback Reporting"
+  short_description: "File in-app bug reports and feature requests as GitHub issues"
+  default_prompt: "Use $add-feedback-reporting to add feature request and bug report buttons to this app."
