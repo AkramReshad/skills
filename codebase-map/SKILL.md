@@ -100,6 +100,25 @@ other domains, and supporting implementation across relevant layers, including r
 where present. A route, service declaration, directory, or file count alone establishes location,
 not the domain boundary. Separate the runtime-shape inventory from logical domain discovery.
 
+## Concepts & Rules
+
+Every domain section carries a `Concepts & Rules` paragraph, including domains that predate this
+run. The architecture doc's primary reader is a person keeping up with the system without reading
+the code. This paragraph tells that reader what the domain does and how it is designed; the file
+lists carry the implementation.
+
+- Write at product and system-design level: the concepts the domain owns, lifecycles and states,
+  business rules and limits, guarantees such as idempotency, immutability, and ordering, who can do
+  what, and how the domain depends on other domains.
+- State concrete values when the value is the rule: a limit, a window, a threshold, a schedule.
+- Leave out implementation mechanism: SQL constructs, lock and index names, decorators, header
+  names, function and class names, and library choices.
+- For infrastructure and other engineering domains, describe topology and operating policy:
+  environments, triggers, schedules, and failure policy. Leave out resource-level configuration
+  such as networking.
+- Re-verify every statement against the code on each run. Correct or remove statements the code no
+  longer supports, and add rules for behavior introduced since the last run.
+
 ## Workflow
 
 ### 1. Read the current map first
@@ -171,6 +190,7 @@ Do not delegate the final synthesis. The main agent owns the final structure and
 Write or update `docs/codebase_architecture.md`.
 If the file already exists, update it in place to preserve a familiar structure where possible.
 If it does not exist, create it from a full repo mapping.
+Write or re-verify the `Concepts & Rules` paragraph of every domain as described in Concepts & Rules.
 
 ## Output Requirements
 
@@ -179,6 +199,7 @@ The document should:
 - lead with a short project identity summary
 - organize the main body by logical domains
 - include enough file references for each domain to be navigable
+- give every domain a `Concepts & Rules` paragraph at product and system-design level, re-verified against the code
 - explain governing rules and interfaces for new or split domains, with evidence across relevant layers
 - describe overlapping ownership where the same files support multiple responsibilities
 - preserve established repo domain splits when present
