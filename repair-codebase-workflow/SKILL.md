@@ -28,7 +28,7 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 - Allow planning agents to run concurrently in waves permitted by the agent limit. Give each a distinct output file.
 - Run implementation plans in parallel, each in its own Git worktree created from its baseline. Advance each plan independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each plan's worktree and branch once its commit is integrated.
-- Use a fresh implementer agent and a fresh reviewer agent for every plan. Spawn both as non-forked subagents on the main agent's model: the implementer with the highest available effort, the reviewer with effort `high`.
+- Use a fresh implementer agent and a fresh reviewer agent for every plan. Spawn both as non-forked subagents on the main agent's model: the implementer with effort `medium` or the closest equivalent, the reviewer with effort `high`.
 - Reuse the original implementer agent for review resolution.
 - Do not let planning, implementation, or reviewer agents commit, push, or modify Git history.
 - Require focused checks after implementation and again after review-driven changes.
@@ -65,7 +65,7 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 
 For `N` nonempty domain/severity groups:
 
-1. Partition all validated issues by domain into three severity groups: `critical`, `high`, and `remaining`, which holds the Medium, Low, NIT, and Tests sections. Create no empty groups. Assign exactly one planning subagent to each group using the planning prompt contract. Spawn each as a non-forked subagent on the main agent's model with effort `xhigh`. Do not create separate assignments for individual issues within a group.
+1. Partition all validated issues by domain into three severity groups: `critical`, `high`, and `remaining`, which holds the Medium, Low, NIT, and Tests sections. Create no empty groups. Assign exactly one planning subagent to each group using the planning prompt contract. Spawn each as a non-forked subagent on the main agent's model with effort `medium` or the closest equivalent. Do not create separate assignments for individual issues within a group.
 2. Give each agent all manifest entries for its domain/severity group, relevant repository paths, repository instructions, required quality vocabulary, and a unique plan path.
 3. Require planning only. Agents may edit only their assigned plan file.
 4. Require each plan to contain:
@@ -95,7 +95,7 @@ Start domain/severity group plans in manifest order. For each plan, complete 3A 
 
 ### 3B. Implement
 
-1. Spawn a fresh non-forked implementer agent `X` on the main agent's model with the highest available effort, using the implementer prompt contract. Give it the plan's worktree path.
+1. Spawn a fresh non-forked implementer agent `X` on the main agent's model with effort `medium` or the closest equivalent, using the implementer prompt contract. Give it the plan's worktree path.
 2. Require `X` to implement the accepted plan end to end, update affected durable docs, add regression coverage where appropriate, run the issue-specific verification, and run focused checks.
 3. Require exact issue-specific verification and focused-check commands and key output. A reported pass without command evidence is insufficient.
 4. Require `X` to stop without committing.

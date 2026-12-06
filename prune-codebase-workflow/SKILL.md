@@ -27,7 +27,7 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 - Allow planning agents to run concurrently in waves permitted by the agent limit. Give each a distinct output file.
 - Run implementation plans in parallel, each in its own Git worktree created from its baseline. Advance each plan independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each plan's worktree and branch once its commit is integrated.
-- Use a fresh implementer agent and a fresh reviewer agent for every plan. Spawn both as non-forked subagents on the main agent's model: the implementer with the highest available effort, the reviewer with effort `high`.
+- Use a fresh implementer agent and a fresh reviewer agent for every plan. Spawn both as non-forked subagents on the main agent's model: the implementer with effort `medium` or the closest equivalent, the reviewer with effort `high`.
 - Reuse the original implementer agent for review resolution.
 - Do not let planning, implementation, or reviewer agents commit, push, or modify Git history.
 - Require removal verification and focused checks after implementation and again after review-driven changes.
@@ -66,7 +66,7 @@ Begin solution planning only after the Phase 1 discovery completion gate is sati
 
 For `N` accepted candidates:
 
-1. Assign exactly one planning subagent to each candidate using the planning prompt contract. Spawn each as a non-forked subagent on the main agent's model with effort `xhigh`.
+1. Assign exactly one planning subagent to each candidate using the planning prompt contract. Spawn each as a non-forked subagent on the main agent's model with effort `medium` or the closest equivalent.
 2. Give each agent the manifest entry, relevant repository paths, repository instructions, required dead-code vocabulary, and a unique plan path.
 3. Require planning only. Agents may edit only their assigned plan file.
 4. Require each plan to contain:
@@ -97,7 +97,7 @@ Start plans in manifest order. For each plan, complete 3A and spawn its implemen
 
 ### 3B. Implement
 
-1. Spawn a fresh non-forked implementer agent `X` on the main agent's model with the highest available effort, using the implementer prompt contract. Give it the plan's worktree path.
+1. Spawn a fresh non-forked implementer agent `X` on the main agent's model with effort `medium` or the closest equivalent, using the implementer prompt contract. Give it the plan's worktree path.
 2. Require `X` to implement the accepted plan end to end, remove the elements and their dead closure, update affected durable docs, add regression coverage, run the removal verification, and run focused checks.
 3. Require exact verification and focused-check commands with key output. A reported pass without command evidence is insufficient.
 4. Require `X` to stop without committing.
