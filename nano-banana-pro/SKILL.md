@@ -1,11 +1,11 @@
 ---
 name: nano-banana-pro
-description: Generate/edit images with Nano Banana Pro (Gemini 3 Pro Image). Use for image create/modify requests incl. edits. Supports text-to-image + image-to-image; 1K/2K/4K; use --input-image.
+description: Generate/edit images with Nano Banana 2.1 (gemini-nano-banana-2.1), the latest Nano Banana model. Use for image create/modify requests incl. edits. Supports text-to-image + image-to-image; 1K/2K/4K; --aspect-ratio; use --input-image.
 ---
 
-# Nano Banana Pro Image Generation & Editing
+# Nano Banana Image Generation & Editing
 
-Generate new images or edit existing ones using Google's Nano Banana Pro API (Gemini 3 Pro Image).
+Generate new images or edit existing ones using Google's Nano Banana 2.1 model (`gemini-nano-banana-2.1`) through the Gemini Interactions API. The model id is the `MODEL` constant in `scripts/generate_image.py`.
 
 ## Usage
 
@@ -13,12 +13,12 @@ Run the script using absolute path (do NOT cd to skill directory first):
 
 **Generate new image:**
 ```bash
-uv run ~/.codex/skills/nano-banana-pro/scripts/generate_image.py --prompt "your image description" --filename "output-name.png" [--resolution 1K|2K|4K] [--api-key KEY]
+uv run ~/.codex/skills/nano-banana-pro/scripts/generate_image.py --prompt "your image description" --filename "output-name.png" [--resolution 1K|2K|4K] [--aspect-ratio 16:9] [--api-key KEY]
 ```
 
 **Edit existing image:**
 ```bash
-uv run ~/.codex/skills/nano-banana-pro/scripts/generate_image.py --prompt "editing instructions" --filename "output-name.png" --input-image "path/to/input.png" [--resolution 1K|2K|4K] [--api-key KEY]
+uv run ~/.codex/skills/nano-banana-pro/scripts/generate_image.py --prompt "editing instructions" --filename "output-name.png" --input-image "path/to/input.png" [--resolution 1K|2K|4K] [--aspect-ratio 16:9] [--api-key KEY]
 ```
 
 **Important:** Always run from the user's current working directory so images are saved where the user is working, not in the skill directory.
@@ -36,7 +36,7 @@ Goal: fast iteration without burning time on 4K until the prompt is correct.
 
 ## Resolution Options
 
-The Gemini 3 Pro Image API supports three resolutions (uppercase K required):
+Nano Banana 2.1 supports three resolutions (uppercase K required):
 
 - **1K** (default) - ~1024px resolution
 - **2K** - ~2048px resolution
@@ -47,6 +47,10 @@ Map user requests to API parameters:
 - "low resolution", "1080", "1080p", "1K" → `1K`
 - "2K", "2048", "normal", "medium resolution" → `2K`
 - "high resolution", "high-res", "hi-res", "4K", "ultra" → `4K`
+
+## Aspect Ratio
+
+Pass `--aspect-ratio` (for example `16:9`, `3:2`, `4:5`, `1:1`) when the image must fit a known frame. Without the flag, the model selects the ratio.
 
 ## API Key
 

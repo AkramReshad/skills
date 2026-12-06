@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
-#     "google-genai>=1.0.0",
+#     "google-genai>=3.7.0",
 #     "pillow>=10.0.0",
 # ]
 # ///
 """
-Generate images using Google's Nano Banana Pro (Gemini 3 Pro Image) API.
+Generate images using Google's Nano Banana 2.1 (gemini-nano-banana-2.1) API.
 
 Usage:
-    uv run generate_image.py --prompt "your image description" --filename "output.png" [--resolution 1K|2K|4K] [--api-key KEY]
+    uv run generate_image.py --prompt "your image description" --filename "output.png" [--resolution 1K|2K|4K] [--aspect-ratio 16:9] [--api-key KEY]
 """
 
 import argparse
+import base64
+import mimetypes
 import os
 import sys
+from io import BytesIO
 from pathlib import Path
+
+MODEL = "gemini-nano-banana-2.1"
 
 
 def get_api_key(provided_key: str | None) -> str | None:
@@ -28,7 +33,7 @@ def get_api_key(provided_key: str | None) -> str | None:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate images using Nano Banana Pro (Gemini 3 Pro Image)"
+        description=f"Generate images using Nano Banana 2.1 ({MODEL})"
     )
     parser.add_argument(
         "--prompt", "-p",
@@ -51,6 +56,10 @@ def main():
         help="Output resolution: 1K (default), 2K, or 4K"
     )
     parser.add_argument(
+        "--aspect-ratio", "-a",
+        help="Optional aspect ratio (e.g., 16:9, 3:2, 4:5, 1:1)"
+    )
+    parser.add_argument(
         "--api-key", "-k",
         help="Gemini API key (overrides GEMINI_API_KEY env var)"
     )
@@ -68,7 +77,6 @@ def main():
 
     # Import here after checking API key to avoid slow import on error
     from google import genai
-    from google.genai import types
     from PIL import Image as PILImage
 
     # Initialise client
@@ -79,11 +87,12 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Load input image if provided
-    input_image = None
+    model_input: str | list[dict[str, str]] = args.prompt
     output_resolution = args.resolution
     if args.input_image:
         try:
-            input_image = PILImage.open(args.input_image)
+            image_bytes = Path(args.input_image).read_bytes()
+            input_image = PILImage.open(BytesIO(image_bytes))
             print(f"Loaded input image: {args.input_image}")
 
             # Auto-detect resolution if not explicitly set by user
@@ -102,61 +111,49 @@ def main():
             print(f"Error loading input image: {e}", file=sys.stderr)
             sys.exit(1)
 
-    # Build contents (image first if editing, prompt only if generating)
-    if input_image:
-        contents = [input_image, args.prompt]
+        mime_type = mimetypes.guess_type(args.input_image)[0] or "image/png"
+        model_input = [
+            {"type": "text", "text": args.prompt},
+            {
+                "type": "image",
+                "data": base64.b64encode(image_bytes).decode("utf-8"),
+                "mime_type": mime_type,
+            },
+        ]
         print(f"Editing image with resolution {output_resolution}...")
     else:
-        contents = args.prompt
         print(f"Generating image with resolution {output_resolution}...")
 
+    response_format = {"type": "image", "image_size": output_resolution}
+    if args.aspect_ratio:
+        response_format["aspect_ratio"] = args.aspect_ratio
+
     try:
-        response = client.models.generate_content(
-            model="gemini-3-pro-image-preview",
-            contents=contents,
-            config=types.GenerateContentConfig(
-                response_modalities=["TEXT", "IMAGE"],
-                image_config=types.ImageConfig(
-                    image_size=output_resolution
-                )
-            )
+        interaction = client.interactions.create(
+            model=MODEL,
+            input=model_input,
+            response_format=response_format,
         )
 
-        # Process response and convert to PNG
-        image_saved = False
-        for part in response.parts:
-            if part.text is not None:
-                print(f"Model response: {part.text}")
-            elif part.inline_data is not None:
-                # Convert inline data to PIL Image and save as PNG
-                from io import BytesIO
-
-                # inline_data.data is already bytes, not base64
-                image_data = part.inline_data.data
-                if isinstance(image_data, str):
-                    # If it's a string, it might be base64
-                    import base64
-                    image_data = base64.b64decode(image_data)
-
-                image = PILImage.open(BytesIO(image_data))
-
-                # Ensure RGB mode for PNG (convert RGBA to RGB with white background if needed)
-                if image.mode == 'RGBA':
-                    rgb_image = PILImage.new('RGB', image.size, (255, 255, 255))
-                    rgb_image.paste(image, mask=image.split()[3])
-                    rgb_image.save(str(output_path), 'PNG')
-                elif image.mode == 'RGB':
-                    image.save(str(output_path), 'PNG')
-                else:
-                    image.convert('RGB').save(str(output_path), 'PNG')
-                image_saved = True
-
-        if image_saved:
-            full_path = output_path.resolve()
-            print(f"\nImage saved: {full_path}")
-        else:
+        generated_image = interaction.output_image
+        if not generated_image:
             print("Error: No image was generated in the response.", file=sys.stderr)
             sys.exit(1)
+
+        image = PILImage.open(BytesIO(base64.b64decode(generated_image.data)))
+
+        # Ensure RGB mode for PNG (convert RGBA to RGB with white background if needed)
+        if image.mode == 'RGBA':
+            rgb_image = PILImage.new('RGB', image.size, (255, 255, 255))
+            rgb_image.paste(image, mask=image.split()[3])
+            rgb_image.save(str(output_path), 'PNG')
+        elif image.mode == 'RGB':
+            image.save(str(output_path), 'PNG')
+        else:
+            image.convert('RGB').save(str(output_path), 'PNG')
+
+        full_path = output_path.resolve()
+        print(f"\nImage saved: {full_path}")
 
     except Exception as e:
         print(f"Error generating image: {e}", file=sys.stderr)
