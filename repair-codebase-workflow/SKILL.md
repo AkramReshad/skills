@@ -1,6 +1,6 @@
 ---
 name: repair-codebase-workflow
-description: "Orchestrate codebase repairs end to end: run improve-codebase-quality across every domain, write an ordered issue manifest, then implement each nonempty domain/severity group in its own parallel worktree through a fresh implementer, focused checks, independent review, finding resolution, closure review, and a scoped repair(domain) commit, then one full repository gate after every group is integrated. Use only when explicitly invoked as $repair-codebase-workflow or by name. Do not invoke automatically for related codebase work."
+description: "Orchestrate codebase repairs end to end: run improve-codebase-quality across every domain, write an ordered issue manifest, then implement each nonempty domain/severity group in its own parallel worktree through a fresh implementer, focused checks, independent review, finding resolution, closure review, and a scoped repair(domain) commit. Use only when explicitly invoked as $repair-codebase-workflow or by name. Do not invoke automatically for related codebase work."
 ---
 
 # Repair Codebase Workflow

@@ -1,6 +1,6 @@
 ---
 name: codebase-workflow
-description: "Shared core of the codebase improvement workflows (align, clarify, cover, deepen, optimize, prune, streamline, surface, tighten): per-domain discovery into an ordered opportunity manifest, then parallel-worktree implementation, verification, focused checks, independent review, finding resolution, closure review, scoped commits, and one full repository gate. Use only when one of those <variant>-codebase-workflow skills directs you here. Do not invoke directly or automatically."
+description: "Shared core of the codebase improvement workflows (align, clarify, cover, deepen, optimize, prune, streamline, surface, tighten): per-domain discovery into an ordered opportunity manifest, then parallel-worktree implementation, verification, focused checks, independent review, finding resolution, closure review, and scoped commits. Use only when one of those <variant>-codebase-workflow skills directs you here. Do not invoke directly or automatically."
 ---
 
 # Codebase Workflow
