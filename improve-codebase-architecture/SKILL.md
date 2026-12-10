@@ -30,17 +30,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: deepening
+- `<<subject>>`: architecture
+- `<<named thing>>`: module or flow
+- `<<friction>>`: friction
+- `<<proposal hold>>`: Do NOT propose interfaces yet.
+- `<<design tree>>`: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive
+- `<<naming subject>>`: a deepened module
+- `<<review kind>>`: architecture
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow** — interface nearly as complex as the implementation?
@@ -48,31 +59,20 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where do tightly-coupled modules leak across their seams?
 - Which parts of the codebase are untested, or hard to test through their current interface?
 
+#### `<<exploration method>>`
+
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of deepening opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Problem** — why the current architecture is causing friction
 - **Solution** — plain English description of what would change
 - **Benefits** — explained in terms of locality and leverage, and also in how tests would improve
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for architecture.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the module or flow after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the friction is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
+none
 
-Do NOT propose interfaces yet. Ask the user: "Which of these would you like to explore?"
+#### `<<design alternatives>>`
 
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Naming a deepened module after a domain concept not in `UBIQUITOUS_LANGUAGE.md`?** Add the term there only when it is meaningful to product/business/domain experts, preserve the existing table style, and update the last-updated date.
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future architecture reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
 - **Want to explore alternative interfaces for the deepened module?** See [INTERFACE-DESIGN.md](INTERFACE-DESIGN.md).

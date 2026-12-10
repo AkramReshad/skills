@@ -1,0 +1,7 @@
+interface:
+  display_name: "Improve Codebase"
+  short_description: "Shared process of the improve-codebase subject skills"
+  default_prompt: "Use an improve-codebase-<subject> skill; it runs $improve-codebase with its own values."
+
+policy:
+  allow_implicit_invocation: false

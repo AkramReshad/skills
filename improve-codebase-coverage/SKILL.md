@@ -31,17 +31,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: coverage
+- `<<subject>>`: coverage
+- `<<named thing>>`: contract or flow
+- `<<friction>>`: coverage gap
+- `<<proposal hold>>`: Do NOT propose implementation details yet.
+- `<<design tree>>`: contract, callers, test surface, edge cases, error modes, mutations, and verification
+- `<<naming subject>>`: a contract
+- `<<review kind>>`: coverage
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Which behaviours do callers rely on that no test exercises?
 - Where would a changed result, effect, or ordering pass every existing test?
@@ -51,15 +62,14 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where do tests run code but make no assertion that could fail?
 - Where do tests reach past the interface into internals, leaving the caller's contract untested?
 
+#### `<<exploration method>>`
+
 Start from tool output. Inspect the repository for configured coverage and mutation testing and use them. If none exists, choose the best tools for the repository's languages and run them without adding them to the project's dependencies or configuration. Treat uncovered code and surviving mutants as candidates, not proof. Explore for what these tools cannot see: executed code whose behaviour no assertion checks, and contracts callers rely on across modules.
 
 Apply the **contract-walkthrough**, **mutation**, **caller-reliance**, **edge**, **error-mode**, **regression**, **assertion-strength**, and **interface-surface** tests in [COVERAGE.md](COVERAGE.md). Require a concrete contract a caller relies on; a coverage percentage or an unexecuted line alone is not a candidate. Trace callers and existing tests before declaring a gap.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of coverage opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Contract** — the behaviour callers rely on and the callers that rely on it
 - **Problem** — which mutation of the contract would pass every existing test
 - **Evidence** — concrete callers, existing tests, and the mutation that survives them
@@ -67,20 +77,10 @@ Present a numbered list of coverage opportunities. For each candidate:
 - **Benefits** — explained in terms of contracts protected and mutations caught
 - **Verification** — how each new test would be shown to pass on current code and fail under mutation
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for coverage.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the contract or flow after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the coverage gap is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
+none
 
-Do NOT propose implementation details yet. Ask the user: "Which of these would you like to explore?"
+#### `<<design alternatives>>`
 
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — contract, callers, test surface, edge cases, error modes, mutations, and verification.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Naming a contract after a domain concept not in `UBIQUITOUS_LANGUAGE.md`?** Add the term there only when it is meaningful to product/business/domain experts, preserve the existing table style, and update the last-updated date.
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future coverage reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
 - **Want to explore alternative test designs for the chosen contract?** See [COVERAGE-DESIGN.md](COVERAGE-DESIGN.md).

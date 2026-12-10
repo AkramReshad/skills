@@ -33,17 +33,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: typing
+- `<<subject>>`: typing
+- `<<named thing>>`: type or value
+- `<<friction>>`: typing friction
+- `<<proposal hold>>`: Do NOT propose implementation details yet.
+- `<<design tree>>`: value flow, entry, boundary parse, declared types, escapes, invariants, and verification
+- `<<naming subject>>`: a type
+- `<<review kind>>`: typing
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Where do `Any`, unchecked `unknown`, untyped dictionaries, or raw JSON flow through code that treats them as known shapes?
 - Where do casts, non-null assertions, or type conversions claim a type that no check establishes?
@@ -54,15 +65,14 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where do ignore comments or suppressions hide disagreements the checker would otherwise report?
 - Where do type guards or assertions claim a narrowing they do not check?
 
+#### `<<exploration method>>`
+
 Start from tool output. Inspect the repository for its type checkers and typing standard and use them at the repository's configured strictness. If none exists, choose the best checker for the repository's languages and run it without adding it to the project's dependencies or configuration. Measure findings against the repository's own typing standard; do not raise it. Treat checker output as candidates, not proof. Explore for what checkers cannot see: casts and assertions that satisfy the checker but are false at runtime, and boundaries without runtime parsing.
 
 Apply the **type-walkthrough**, **truth**, **boundary-parse**, **escape**, **narrowing**, **nullability**, **precision**, **propagation**, and **suppression** tests in [TYPING.md](TYPING.md). Require a concrete value flow where the declared type can disagree with the runtime value; checker strictness preference alone is not a candidate. Trace entries, conversions, and uses before attributing the defect to one location.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of typing opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Value flow** — the entry, the conversions it passes through, and its uses
 - **Problem** — where the declared type and the runtime value can disagree
 - **Evidence** — concrete escapes, casts, unparsed boundaries, or inference paths establishing the defect
@@ -70,21 +80,10 @@ Present a numbered list of typing opportunities. For each candidate:
 - **Benefits** — explained in terms of type truth, boundary parsing, and checker coverage
 - **Verification** — how the type checker and boundary parse tests would establish the declared types and preserved invariants
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for typing.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the type or value after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the typing friction is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
-
-Do NOT propose implementation details yet. Ask the user: "Which of these would you like to explore?"
-
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — value flow, entry, boundary parse, declared types, escapes, invariants, and verification.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Naming a type after a domain concept not in `UBIQUITOUS_LANGUAGE.md`?** Add the term there only when it is meaningful to product/business/domain experts, preserve the existing table style, and update the last-updated date.
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
 - **Establishing a durable typing contract, such as checker strictness for a module?** Record it only when the user accepts the contract and the repository has an appropriate durable location.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future typing reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
+
+#### `<<design alternatives>>`
+
 - **Want to explore alternative typing designs for the chosen value flow?** See [TYPING-DESIGN.md](TYPING-DESIGN.md).

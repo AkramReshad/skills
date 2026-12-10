@@ -32,17 +32,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: dead-code
+- `<<subject>>`: dead code
+- `<<named thing>>`: element or flow
+- `<<friction>>`: dead code
+- `<<proposal hold>>`: Do NOT propose implementation details yet.
+- `<<design tree>>`: element, entry points, static and dynamic references, flags, dead closure, invariants, and verification
+- `<<naming subject>>`: none
+- `<<review kind>>`: dead-code
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Which files, exports, or functions have no remaining importers or callers?
 - Which branches depend on conditions that can never be true on any live path?
@@ -52,15 +63,14 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Which routes, jobs, commands, or handlers are defined but never registered or scheduled?
 - Which configuration keys, constants, or types does nothing read?
 
+#### `<<exploration method>>`
+
 Start from tool output. Inspect the repository for configured dead-code analysis and use it. If none exists, choose the best analyzer for the repository's languages and run it without adding it to the project's dependencies or configuration. Treat analyzer output as candidates, not proof. Explore for what analyzers cannot see: dynamic references, cross-language references, consumers outside the repository, and settled flags.
 
 Apply the **reachability**, **reference**, **condition**, **flag**, **test-only**, **dynamic-reference**, and **residue** tests in [DEAD-CODE.md](DEAD-CODE.md). Require a concrete reachability trace; unfamiliar code or low usage alone is not a candidate. Trace entry points, references, and dynamic lookups before declaring an element dead.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of dead-code opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Element** — what would be removed and its dead closure
 - **Problem** — why no live entry point reaches it
 - **Evidence** — missing references, impossible conditions, settled flag values, and the dynamic-reference search
@@ -68,19 +78,10 @@ Present a numbered list of dead-code opportunities. For each candidate:
 - **Benefits** — explained in terms of code no longer read, maintained, built, or tested
 - **Verification** — how the removal and preserved live behaviour would be checked
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for dead code.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the element or flow after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the dead code is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
+none
 
-Do NOT propose implementation details yet. Ask the user: "Which of these would you like to explore?"
+#### `<<design alternatives>>`
 
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — element, entry points, static and dynamic references, flags, dead closure, invariants, and verification.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future dead-code reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
 - **Want to explore alternative removal designs for the chosen element?** See [DEAD-CODE-DESIGN.md](DEAD-CODE-DESIGN.md).

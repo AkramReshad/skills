@@ -34,18 +34,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
+
+- `<<opportunity kind>>`: readability
+- `<<subject>>`: readability
+- `<<named thing>>`: operation or decision
+- `<<friction>>`: friction
+- `<<proposal hold>>`: Do NOT propose implementation details yet.
+- `<<design tree>>`: representative reading task, responsibilities, state, ordering, contracts, invariants, and verification
+- `<<naming subject>>`: an operation or decision
+- `<<review kind>>`: readability
+
+#### `<<extra reading>>`
+
 - Relevant `notes/` for the repo or workspace
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
-
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<exploration questions>>`
 
 - Where does understanding one decision require retaining unrelated responsibilities or details?
 - Where do branches interact across a function, so an earlier flag changes the meaning of later code?
@@ -55,13 +65,12 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where do names, dense expressions, or hidden effects make behaviour difficult to explain?
 - Where do helpers fragment one coherent operation and force the reader to reconstruct it across calls?
 
+#### `<<exploration method>>`
+
 Apply the **change-context**, **reading-walkthrough**, **responsibility**, **state**, **ordering**, **abstraction-level**, **naming**, and **extraction** tests in [READABILITY.md](READABILITY.md). Require concrete friction in representative reading tasks; aesthetic preference alone is not a candidate. Trace relevant callers, helpers, and tests before attributing difficulty to the implementation. Function length and complexity metrics may guide exploration; each candidate must explain the actual comprehension burden.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of readability opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Reading task** — which question a maintainer needs to answer or decision they need to change
 - **Problem** — what must be remembered, inferred, revisited, or reconstructed to understand the behaviour
 - **Evidence** — concrete branches, state changes, ordering dependencies, names, or call paths establishing the friction
@@ -69,20 +78,10 @@ Present a numbered list of readability opportunities. For each candidate:
 - **Benefits** — explained in terms of local reasoning and reduced cognitive load
 - **Verification** — how the same reading task and preserved invariants would be checked
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for readability.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the operation or decision after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the friction is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
+none
 
-Do NOT propose implementation details yet. Ask the user: "Which of these would you like to explore?"
+#### `<<design alternatives>>`
 
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — representative reading task, responsibilities, state, ordering, contracts, invariants, and verification.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Naming an operation or decision after a domain concept not in `UBIQUITOUS_LANGUAGE.md`?** Add the term there only when it is meaningful to product/business/domain experts, preserve the existing table style, and update the last-updated date.
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future readability reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
 - **Want to explore alternative implementations for the chosen candidate?** See [READABILITY-DESIGN.md](READABILITY-DESIGN.md).

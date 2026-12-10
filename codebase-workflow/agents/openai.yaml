@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codebase Workflow"
+  short_description: "Shared core of the codebase improvement workflows"
+  default_prompt: "Use a <variant>-codebase-workflow skill; it runs $codebase-workflow with its own values."
+
+policy:
+  allow_implicit_invocation: false

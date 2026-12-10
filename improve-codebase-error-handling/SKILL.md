@@ -33,17 +33,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: error-handling
+- `<<subject>>`: error handling
+- `<<named thing>>`: failure or flow
+- `<<friction>>`: failure-handling friction
+- `<<proposal hold>>`: Do NOT propose implementation details yet.
+- `<<design tree>>`: failure path, origin, owning layer, error shape, cause preservation, invariants, and verification
+- `<<naming subject>>`: a failure or error shape
+- `<<review kind>>`: error-handling
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Where does a handler return a default, empty collection, zero, `None`, or stale value that the observer cannot distinguish from success?
 - Where is a failure logged and then discarded, so the caller continues as if the operation succeeded?
@@ -54,13 +65,12 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where do retries, fallbacks, or partial results hide that an operation failed?
 - Where do boundaries accept external input without surfacing parse or validation failures?
 
+#### `<<exploration method>>`
+
 Apply the **failure-walkthrough**, **substitution**, **cause**, **shape**, **ownership**, **catch-scope**, **fallback**, and **partial-result** tests in [ERROR-HANDLING.md](ERROR-HANDLING.md). Require a concrete failure path from origin to observer; a missing handler or stylistic preference alone is not a candidate. Trace callers, handlers, and observers before attributing the defect to one location.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of error-handling opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Failure path** — the origin, the handlers it passes through, and the observer
 - **Problem** — what the observer receives instead of an explicit failure in the standard shape with its cause
 - **Evidence** — concrete handlers, conversions, catches, or call paths establishing the defect
@@ -68,21 +78,10 @@ Present a numbered list of error-handling opportunities. For each candidate:
 - **Benefits** — explained in terms of explicitness, cause preservation, shape consistency, and ownership
 - **Verification** — how the injected failure and preserved invariants would be checked
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for error handling.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the failure or flow after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the failure-handling friction is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
-
-Do NOT propose implementation details yet. Ask the user: "Which of these would you like to explore?"
-
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — failure path, origin, owning layer, error shape, cause preservation, invariants, and verification.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Naming a failure or error shape after a domain concept not in `UBIQUITOUS_LANGUAGE.md`?** Add the term there only when it is meaningful to product/business/domain experts, preserve the existing table style, and update the last-updated date.
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
 - **Establishing a durable error contract, such as a standard error shape for a domain?** Record it only when the user accepts the contract and the repository has an appropriate durable location.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future error-handling reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
+
+#### `<<design alternatives>>`
+
 - **Want to explore alternative handling designs for the chosen failure path?** See [ERROR-HANDLING-DESIGN.md](ERROR-HANDLING-DESIGN.md).

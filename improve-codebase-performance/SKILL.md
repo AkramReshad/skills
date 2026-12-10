@@ -32,17 +32,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: optimization
+- `<<subject>>`: performance
+- `<<named thing>>`: workload or flow
+- `<<friction>>`: performance friction
+- `<<proposal hold>>`: Do NOT propose implementation details yet.
+- `<<design tree>>`: representative workload, invariants, cost model, optimization mechanism, lifecycle, trade-offs, and verification
+- `<<naming subject>>`: none
+- `<<review kind>>`: performance
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Where does cost multiply per row, request, instrument, provider, test, build, or page render?
 - Where do database, filesystem, network, or process round trips occur inside loops?
@@ -53,13 +64,12 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where are independent operations serialized on the critical path?
 - Which common paths create disproportionate allocations, intermediate collections, or data movement?
 
+#### `<<exploration method>>`
+
 Apply the **amplification**, **scaling**, **redundant-work**, **lifecycle**, **round-trip**, **work-conservation**, **critical-path**, **reuse**, and **resource-shape** tests in [OPTIMIZING.md](OPTIMIZING.md). Do not wait for the user to name a bottleneck. Do not require a full workload run when static evidence establishes the mechanism. Use targeted measurements when evidence is ambiguous or candidates need ranking.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of optimization opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Workload** — which execution path pays the cost
 - **Problem** — the cost center, amplification or scaling mechanism, and why it matters
 - **Evidence** — concrete code structure, cost model, operational signal, or targeted measurement
@@ -67,20 +77,10 @@ Present a numbered list of optimization opportunities. For each candidate:
 - **Benefits** — which cost would fall and how scaling or resource use would improve
 - **Verification** — how the mechanism and preserved invariants would be checked
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for performance.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the workload or flow after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the performance friction is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
-
-Do NOT propose implementation details yet. Ask the user: "Which of these would you like to explore?"
-
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — representative workload, invariants, cost model, optimization mechanism, lifecycle, trade-offs, and verification.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behavior?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
 - **Establishing a durable performance contract or budget?** Record it only when the user accepts the contract and the repository has an appropriate durable location.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future performance reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
+
+#### `<<design alternatives>>`
+
 - **Want to explore alternative optimizations for the chosen cost center?** See [OPTIMIZATION-DESIGN.md](OPTIMIZATION-DESIGN.md).

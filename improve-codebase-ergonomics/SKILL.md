@@ -32,17 +32,28 @@ This skill is _informed_ by the project's domain language and architecture docs.
 
 ## Process
 
-### 1. Explore
+This skill holds what is specific to this subject. The process itself lives in the `improve-codebase` skill, installed beside this skill at `../improve-codebase/`.
 
-Read existing documentation first:
+1. Read the `improve-codebase` skill's `SKILL.md` completely.
+2. Run its process as written, substituting the values below for its `<<placeholders>>`.
+3. If `improve-codebase` is unavailable, stop and report the missing dependency.
 
-- `UBIQUITOUS_LANGUAGE.md` at the workspace root
-- `{repo}/docs/codebase_domains.md`
-- `{repo}/docs/codebase_architecture.md`
+### Subject values
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+- `<<opportunity kind>>`: ergonomics
+- `<<subject>>`: ergonomics
+- `<<named thing>>`: location or usage path
+- `<<friction>>`: friction
+- `<<proposal hold>>`: Do NOT propose detailed organization or usage designs yet.
+- `<<design tree>>`: representative tasks, constraints, current organization or usage, the canonical path, convenience, what behaviour and ownership survive
+- `<<naming subject>>`: a canonical location or usage path
+- `<<review kind>>`: ergonomics
 
-Then walk the codebase. Use subagents only when the user explicitly asks for parallel agent work. Don't follow rigid heuristics — explore organically and note where you experience friction:
+#### `<<extra reading>>`
+
+none
+
+#### `<<exploration questions>>`
 
 - Where does finding one concept require bouncing between surprising locations or unrelated names?
 - Where do multiple files, exports, or import paths appear equally canonical?
@@ -51,33 +62,22 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Where do helpers, fixtures, builders, commands, or configuration surfaces make correct usage hard to discover?
 - Which routine changes require unnecessary context switches or edits across unrelated files?
 
+#### `<<exploration method>>`
+
 Apply the **task walkthrough**, **canonical-path**, **organization**, **discoverability**, **ceremony**, **choice**, **common-path**, and **residue** tests in [ERGONOMICS.md](ERGONOMICS.md). Require concrete friction in representative tasks; aesthetic preference alone is not a candidate.
 
-### 2. Present candidates
+#### `<<candidate fields>>`
 
-Present a numbered list of ergonomics opportunities. For each candidate:
-
-- **Files** — which files/modules are involved
 - **Task** — which representative developer action pays the friction
 - **Problem** — why the current organization or usage surface causes friction
 - **Solution** — plain English description of what would change
 - **Benefits** — explained in terms of organization, convenience, discoverability, ceremony, and cognitive load
 - **Verification** — how task simplification and preserved behaviour would be checked
 
-**Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and [LANGUAGE.md](LANGUAGE.md) vocabulary for ergonomics.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the location or usage path after that concept instead of inventing a file-shaped name.
+#### `<<durable rule>>`
 
-**Architecture doc conflicts**: if a candidate contradicts repo architecture docs or conventions, only surface it when the friction is real enough to warrant revisiting the documented shape. Mark it clearly and explain what changed.
+none
 
-Do NOT propose detailed organization or usage designs yet. Ask the user: "Which of these would you like to explore?"
+#### `<<design alternatives>>`
 
-### 3. Grilling loop
-
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — representative tasks, constraints, current organization or usage, the canonical path, convenience, what behaviour and ownership survive.
-
-Doc updates happen only when the user has asked for implementation or explicitly authorizes doc edits:
-
-- **Naming a canonical location or usage path after a domain concept not in `UBIQUITOUS_LANGUAGE.md`?** Add the term there only when it is meaningful to product/business/domain experts, preserve the existing table style, and update the last-updated date.
-- **Sharpening a fuzzy domain term during the conversation?** Update `UBIQUITOUS_LANGUAGE.md` or its flagged ambiguities only with user agreement.
-- **Changing repo structure, module ownership, or architecture behaviour?** Update `{repo}/docs/codebase_domains.md` and `{repo}/docs/codebase_architecture.md` when the change affects those docs.
-- **User rejects the candidate with a load-bearing reason?** Offer to record it in the relevant architecture/conventions docs only when future ergonomics reviews would otherwise re-suggest the same thing. Skip ephemeral reasons and self-evident ones.
 - **Want to explore alternative organization or usage designs for the chosen candidate?** See [ERGONOMIC-DESIGN.md](ERGONOMIC-DESIGN.md).
