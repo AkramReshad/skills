@@ -20,6 +20,14 @@ Run the workflow as the main agent. Retain <<decision area>> decisions, sequenci
 
 Invocation authorizes the subagents required by this workflow. Respect repository instructions and user scope throughout.
 
+## Precedence
+
+When instructions conflict, the higher source wins:
+
+1. The user's prompt when invoking the workflow. It overrides everything below.
+2. The repository workflow instructions in `.codebase_workflows/<<commit prefix>>/instructions.md`, when the file exists.
+3. This workflow and the skills it uses.
+
 ## Required skills and references
 
 1. Use `<<discovery skill>>` for discovery, vocabulary, <<discovery skill scope>>.
@@ -46,11 +54,12 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 ## Phase 0: Establish control
 
 1. Read repository instructions, starting docs, architecture/domain language, conventions, notes, and relevant runbooks.
-2. Inspect `git status`, current branch, HEAD, and recent commits.
-3. Record pre-existing modified, deleted, and untracked paths. Treat them as user-owned unless the workflow creates them.
-4. Determine the repository's full gate from its instructions. Prefer the declared aggregate command. If none exists, compose formatting, linting, type checking, tests, and builds appropriate to the repository. Determine the focused checks: type checking, linting, and the tests covering changed code.
-5. Use `.codebase_workflows/<<commit prefix>>/manifest.md` in the workflow checkout as the manifest path. Create the folder when it is absent.
-6. Record the current branch as the workflow branch and its HEAD as the workflow base. Candidate commits integrate onto the workflow branch.
+2. Read `.codebase_workflows/<<commit prefix>>/instructions.md` when it exists. Only the main agent reads it; never give the file or its path to a subagent. Take from it the tools, commands, and limits this repository requires: verification and focused-check commands, the full gate, how many candidates or agents run at once, how many candidates a run accepts, and constraints on what agents may run. The workflow never creates or edits this file.
+3. Inspect `git status`, current branch, HEAD, and recent commits.
+4. Record pre-existing modified, deleted, and untracked paths. Treat them as user-owned unless the workflow creates them.
+5. Determine the repository's full gate from its instructions. Prefer the declared aggregate command. If none exists, compose formatting, linting, type checking, tests, and builds appropriate to the repository. Determine the focused checks: type checking, linting, and the tests covering changed code.
+6. Use `.codebase_workflows/<<commit prefix>>/manifest.md` in the workflow checkout as the manifest path. Create the folder when it is absent.
+7. Record the current branch as the workflow branch and its HEAD as the workflow base. Candidate commits integrate onto the workflow branch.
 
 ## Phase 1: Discover opportunities
 

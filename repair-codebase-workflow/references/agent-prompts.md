@@ -1,11 +1,11 @@
 ---
 read_when: Read before spawning implementation, review, resolution, or closure agents for the repair-codebase workflow.
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 ---
 
 # Agent Prompt Contracts
 
-Replace bracketed fields with task-specific facts. Give agents repository paths and raw artifacts. Avoid supplying expected conclusions.
+Replace bracketed fields with task-specific facts. Give agents repository paths and raw artifacts. Avoid supplying expected conclusions. Fill `[CONSTRAINTS]` and the verification and focused-check commands from the repository workflow instructions when they exist; write `none` for `[CONSTRAINTS]` when they set none.
 
 ## Implementer X
 
@@ -23,6 +23,7 @@ Pre-existing user paths: [PATHS]
 Group-owned scope: [SCOPE]
 Required issue-specific verification: [VERIFICATION]
 Required focused checks: [COMMAND]
+Constraints to follow: [CONSTRAINTS]
 
 Read repository instructions, the manifest, relevant architecture/domain docs, and the complete improve-codebase-quality vocabulary, source issue file, fix guidance, and accepted non-issues. Trace the current implementation and tests. Validate the trigger, consequence, and root cause of every source issue in this domain/severity group. Work only in [WORKTREE_PATH]. Inspect current status/diff before editing. Decide each fix from the manifest entries and the traced code, then implement every source issue in the group end to end using the simplest repo-native design. Handle the entire group in this assignment; do not delegate individual issues to additional agents. Preserve unrelated and pre-existing changes. Update affected durable docs and regression coverage. If repository reality invalidates a manifest entry, stop and report the evidence before diverging.
 
@@ -44,6 +45,7 @@ Group-owned diff/files: [DIFF_OR_PATHS]
 Repository instructions: [INSTRUCTION_PATHS]
 Reported issue-specific verification: [VERIFICATION_EVIDENCE]
 Reported focused-check evidence: [EVIDENCE]
+Constraints to follow: [CONSTRAINTS]
 
 Review read-only. Do not edit, stage, commit, or push. Review only the group-owned diff. Read surrounding code only to judge the change. Report only defects in changed code or defects the change introduces; pre-existing issues outside the diff are out of scope. Review every source issue in this domain/severity group within this assignment; do not delegate individual issues to additional agents. Verify every source issue is resolved and the implementation matches the manifest entries, repository contracts, callers, tests, migrations, runtime behavior, and failure modes. Inspect the actual diff and relevant surrounding code. Run read-only or non-mutating checks when useful.
 

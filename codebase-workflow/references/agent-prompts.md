@@ -5,7 +5,7 @@ last_updated: 2026-12-10
 
 # Agent Prompt Contracts
 
-Replace bracketed fields with task-specific facts. Replace each `<<placeholder>>` with the invoking variant's value from its `SKILL.md` or `references/variant-prompts.md`, following the substitution rules in the workflow's Variant values section. Give agents repository paths and raw artifacts. Avoid supplying expected conclusions.
+Replace bracketed fields with task-specific facts. Replace each `<<placeholder>>` with the invoking variant's value from its `SKILL.md` or `references/variant-prompts.md`, following the substitution rules in the workflow's Variant values section. Give agents repository paths and raw artifacts. Avoid supplying expected conclusions. Fill `[CONSTRAINTS]` and the verification and focused-check commands from the repository workflow instructions when they exist; write `none` for `[CONSTRAINTS]` when they set none.
 
 ## Discovery agent
 
@@ -44,6 +44,7 @@ Pre-existing user paths: [PATHS]
 Candidate-owned scope: [SCOPE]
 Required <<verification>>: [COMMAND_OR_METHOD]
 Required focused checks: [COMMAND]
+Constraints to follow: [CONSTRAINTS]
 
 Read repository instructions, the manifest, relevant architecture/domain docs, and the complete <<discovery skill>> vocabulary and <<design references>> references. <<implementer trace>> <<apply tests>> Work only in [WORKTREE_PATH]. Inspect current status/diff before editing. Decide the design from the manifest entry and the traced code, then implement the candidate end to end using the simplest repo-native design. <<implementer rules>> If repository reality invalidates the manifest entry, stop and report the evidence before diverging.
 
@@ -64,6 +65,7 @@ Candidate-owned diff/files: [DIFF_OR_PATHS]
 Repository instructions: [INSTRUCTION_PATHS]
 Reported <<verification>>: [EVIDENCE]
 Reported focused-check evidence: [EVIDENCE]
+Constraints to follow: [CONSTRAINTS]
 
 Review read-only. Do not edit, stage, commit, or push. Review only the candidate-owned diff. Read surrounding code only to judge the change. Report only defects in changed code or defects the change introduces; pre-existing issues outside the diff are out of scope. <<reviewer verification>> Inspect the actual diff and relevant surrounding code. Run read-only or non-mutating checks when useful.
 

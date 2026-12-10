@@ -29,6 +29,14 @@ The shared skills are not invoked directly. Each states that it runs only when a
 
 Each run writes its manifest to `.codebase_workflows/<commit prefix>/manifest.md` in the target repository, created from the workflow's `references/manifest-template.md`. `repair-codebase-workflow` uses `.codebase_workflows/repair/`. A run overwrites the manifest left by an earlier run with the same prefix. The workflows never stage or commit the folder and do not delete it; ignoring it in Git and in linters is configured per repository.
 
+## Repository workflow instructions
+
+A repository can hold `.codebase_workflows/<commit prefix>/instructions.md` to state the tools, commands, limits, and constraints a workflow must use there, such as a specific mutation tool or a cap on parallel candidates. The file is written by the repository's maintainers; the workflows never create or edit it.
+
+Only the main agent reads the file. It applies the instructions through the commands, limits, and `Constraints to follow` line it puts in subagent prompts.
+
+Precedence, highest first: the user's prompt when invoking the workflow, the repository workflow instructions, then the workflow and the skills it uses.
+
 ## Repair
 
 `repair-codebase-workflow` is the original workflow and covers every quality category. The variant workflows were extracted from it one subject at a time. It stays standalone because its structure differs from the variants:
