@@ -41,7 +41,7 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 3. Record pre-existing modified, deleted, and untracked paths. Treat them as user-owned unless the workflow creates them.
 4. Determine the repository's full gate from its instructions. Prefer the declared aggregate command. If none exists, compose formatting, linting, type checking, tests, and builds appropriate to the repository. Determine the focused checks: type checking, linting, and the tests covering changed code.
 5. Determine planning placement from repository instructions. Prefer `planning/project/` when it owns durable plans. Create no parallel planning taxonomy.
-6. Record the current branch as the workflow branch. Group commits integrate onto it.
+6. Record the current branch as the workflow branch and its HEAD as the workflow base. Group commits integrate onto the workflow branch.
 
 ## Phase 1: Discover and validate all issues
 
@@ -161,4 +161,6 @@ Finish only when every validated issue has a committed repair or evidence that a
 
 After all completion conditions are satisfied:
 
-1. Push the completed branch.
+1. Squash every workflow commit since the workflow base into one commit on the workflow branch, using `repair: <succinct summary>` with one body line per squashed commit subject. Include no pre-existing user changes.
+2. Confirm the squashed commit's tree is identical to the tree that passed the full gate.
+3. Push the completed branch.
