@@ -26,7 +26,7 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 - Delete workflow-created planning docs when they are no longer needed. Never stage or commit them.
 - Run groups in parallel, each in its own Git worktree created from its baseline. Advance each group independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each group's worktree and branch once its commit is integrated.
-- Use a fresh implementer agent and a fresh reviewer agent for every group. Spawn both as non-forked subagents on the main agent's model: the implementer with effort `medium` or the closest equivalent, the reviewer with effort `high`.
+- Use a fresh implementer agent and a fresh reviewer agent for every group. Spawn both as non-forked subagents on the main agent's model with effort `medium` or the closest equivalent.
 - Reuse the original implementer agent for review resolution.
 - Do not let implementation or reviewer agents commit, push, or modify Git history.
 - Require focused checks after implementation and again after review-driven changes.
@@ -87,7 +87,7 @@ Start domain/severity groups in manifest order. For each group, complete 3A and 
 ### 3C. Review
 
 1. Mark the group `reviewing`.
-2. Spawn a fresh non-forked reviewer agent `Y` on the main agent's model with effort `high`, using the reviewer prompt contract.
+2. Spawn a fresh non-forked reviewer agent `Y` on the main agent's model with effort `medium` or the closest equivalent, using the reviewer prompt contract.
 3. Give `Y` the group's worktree path, the group's manifest entries, baseline HEAD, current group-owned diff, repository instructions, and focused-check evidence.
 4. Require a read-only, findings-first review. `Y` must not edit files.
 5. Scope `Y` to the group-owned diff. `Y` reads surrounding code only to judge the change and reports only defects in changed code or defects the change introduces. Pre-existing issues outside the diff are out of scope.
@@ -133,7 +133,7 @@ Severity meanings:
 
 After every group is integrated onto the workflow branch and its worktree removed, run the repository's full gate on the workflow branch as main agent. Record the exact command and key output.
 
-If the full gate fails, spawn one subagent to fix it. That subagent keeps working until the full gate passes.
+If the full gate fails, spawn one non-forked subagent on the main agent's model with effort `medium` or the closest equivalent to fix it. That subagent keeps working until the full gate passes.
 
 ## Failure and revision handling
 
