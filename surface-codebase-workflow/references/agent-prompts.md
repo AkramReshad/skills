@@ -1,6 +1,6 @@
 ---
-read_when: Read before spawning discovery, planning, implementation, review, resolution, or closure agents for the surface-codebase workflow.
-last_updated: 2026-10-23
+read_when: Read before spawning discovery, implementation, review, resolution, or closure agents for the surface-codebase workflow.
+last_updated: 2026-12-09
 ---
 
 # Agent Prompt Contracts
@@ -35,50 +35,23 @@ Before recording a candidate, read the other manifest sections. If another secti
 Discovery only. Edit only [SECTION] of [MANIFEST_PATH]. Do not change other sections, production code, Git state, or commits. Run the Markdown residue scan and git diff --check for the manifest. Return the section, accepted candidates, and counts of rejected and deferred candidates.
 ```
 
-## Planning agent
-
-```text
-Explore codebase error-handling candidate [INDEX]: [TITLE].
-
-Repository: [ROOT]
-Manifest entry: [ENTRY]
-Output file: [PLAN_PATH]
-
-Read repository instructions, the manifest, relevant architecture/domain docs, and the complete improve-codebase-error-handling vocabulary and error-handling-design references. Trace the failure path, origin, handlers, observer, callers, and tests. Apply the failure-walkthrough, substitution, cause, shape, ownership, catch-scope, fallback, and partial-result tests.
-
-Write a standalone solution plan containing:
-- failure path and current failure walkthrough;
-- concrete evidence and defect category;
-- constraints, preserved success-path behaviour, and ownership;
-- owning layer, error shape, and cause preservation;
-- recommended handling change and affected implementation;
-- fallbacks, partial results, absence states, ordering, and error modes;
-- exact phased file and caller migration;
-- handlers, catches, fallbacks, and documentation to remove;
-- tests to add, replace, and delete;
-- failure-injection verification and correctness gate;
-- alternatives, risks, residual handling burden, decisions, and acceptance criteria.
-
-Planning only. Edit only [PLAN_PATH]. Do not change production code, other plans, Git state, or commits. Planning detail may exceed source-file line guidance when it prevents rediscovery; remove repetition. Run the Markdown residue scan and git diff --check for the file. Return the path, core recommendation, and verification.
-```
-
 ## Implementer X
 
 ```text
-Implement accepted codebase error-handling plan [INDEX]: [TITLE].
+Implement accepted codebase error-handling candidate [INDEX]: [TITLE].
 
 Repository: [ROOT]
 Worktree: [WORKTREE_PATH]
-Plan: [PLAN_PATH]
+Manifest entry: [ENTRY]
 Manifest: [MANIFEST_PATH]
 Baseline HEAD: [SHA]
 Baseline failure walkthrough: [EVIDENCE]
 Pre-existing user paths: [PATHS]
-Plan-owned scope: [SCOPE]
+Candidate-owned scope: [SCOPE]
 Required failure-injection verification: [COMMAND_OR_METHOD]
 Required focused checks: [COMMAND]
 
-Read repository instructions and every document required by the plan. Work only in [WORKTREE_PATH]. Inspect current status/diff before editing. Implement the plan end to end using the simplest repo-native design. Preserve unrelated and pre-existing changes, success-path behaviour, domain meaning, and accepted ownership. Remove handlers the plan replaces. Update affected durable docs and regression coverage. If repository reality invalidates a material plan decision, stop and report the evidence before diverging.
+Read repository instructions, the manifest, relevant architecture/domain docs, and the complete improve-codebase-error-handling vocabulary and error-handling-design references. Trace the failure path, origin, handlers, observer, callers, and tests. Apply the failure-walkthrough, substitution, cause, shape, ownership, catch-scope, fallback, and partial-result tests. Work only in [WORKTREE_PATH]. Inspect current status/diff before editing. Decide the design from the manifest entry and the traced code, then implement the candidate end to end using the simplest repo-native design. Preserve unrelated and pre-existing changes, success-path behaviour, domain meaning, and accepted ownership. Remove handlers the candidate replaces. Update affected durable docs and regression coverage. If repository reality invalidates the manifest entry, stop and report the evidence before diverging.
 
 Run targeted checks while working, then run [COMMAND_OR_METHOD] and [COMMAND] against the final tree. Fix failures within scope. Report exact commands and key output, including evidence that the injected failure reaches its observer explicitly, in the standard error shape, with its cause. Do not run the full gate. Do not stage, commit, push, rewrite history, or perform destructive Git operations. Return changed files, acceptance evidence, failure-injection verification, focused-check result, and any blocker.
 ```
@@ -86,19 +59,19 @@ Run targeted checks while working, then run [COMMAND_OR_METHOD] and [COMMAND] ag
 ## Reviewer Y
 
 ```text
-Review the implementation of codebase error-handling plan [INDEX]: [TITLE].
+Review the implementation of codebase error-handling candidate [INDEX]: [TITLE].
 
 Repository: [ROOT]
 Worktree: [WORKTREE_PATH]
-Plan: [PLAN_PATH]
+Manifest entry: [ENTRY]
 Baseline HEAD: [SHA]
 Baseline failure walkthrough: [EVIDENCE]
-Plan-owned diff/files: [DIFF_OR_PATHS]
+Candidate-owned diff/files: [DIFF_OR_PATHS]
 Repository instructions: [INSTRUCTION_PATHS]
 Reported failure-injection verification: [EVIDENCE]
 Reported focused-check evidence: [EVIDENCE]
 
-Review read-only. Do not edit, stage, commit, or push. Review only the plan-owned diff. Read surrounding code only to judge the change. Report only defects in changed code or defects the change introduces; pre-existing issues outside the diff are out of scope. Verify the implementation against the accepted plan, failure path, defect evidence, owning layer, error shape, cause preservation, preserved success-path behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that replaced handlers are removed and that the verification injects the failure at its origin and asserts what the observer receives. Inspect the actual diff and relevant surrounding code. Run read-only or non-mutating checks when useful.
+Review read-only. Do not edit, stage, commit, or push. Review only the candidate-owned diff. Read surrounding code only to judge the change. Report only defects in changed code or defects the change introduces; pre-existing issues outside the diff are out of scope. Verify the implementation against the manifest entry, failure path, defect evidence, owning layer, error shape, cause preservation, preserved success-path behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that replaced handlers are removed and that the verification injects the failure at its origin and asserts what the observer receives. Inspect the actual diff and relevant surrounding code. Run read-only or non-mutating checks when useful.
 
 Report findings first, ordered critical, high, medium, low. For each finding include:
 - severity;
@@ -113,14 +86,14 @@ Use critical for security/data-loss/destructive-deploy failures; high for correc
 ## Resolution feedback to X
 
 ```text
-Resolve the independent review for plan [INDEX]: [TITLE].
+Resolve the independent review for candidate [INDEX]: [TITLE].
 
 Review findings:
 [FINDINGS]
 
 Address every finding with a recorded disposition: fix it, or rebut it with concrete code/test/failure-walkthrough evidence proving it is not a real issue. Deferral is not a disposition.
 
-Bare disagreement is insufficient. Preserve the accepted plan, success-path behaviour, domain meaning, accepted ownership, and unrelated user changes. Add or adjust regression coverage for valid behavioural findings. After the final edit, rerun targeted checks, the failure-injection verification [COMMAND_OR_METHOD], and the focused checks [COMMAND]. Do not run the full gate, commit, or push.
+Bare disagreement is insufficient. Preserve the manifest entry's intent, success-path behaviour, domain meaning, accepted ownership, and unrelated user changes. Add or adjust regression coverage for valid behavioural findings. After the final edit, rerun targeted checks, the failure-injection verification [COMMAND_OR_METHOD], and the focused checks [COMMAND]. Do not run the full gate, commit, or push.
 
 Return, for each finding: disposition, rationale, files changed, and verification. Include exact final failure-injection and focused-check evidence.
 ```
@@ -128,7 +101,7 @@ Return, for each finding: disposition, rationale, files changed, and verificatio
 ## Closure review with Y
 
 ```text
-Verify closure of the review findings for plan [INDEX]: [TITLE].
+Verify closure of the review findings for candidate [INDEX]: [TITLE].
 
 Original findings:
 [FINDINGS]
@@ -145,10 +118,10 @@ Review read-only. Confirm whether each finding is fixed or convincingly rebutted
 
 ## Main-agent acceptance record
 
-For each plan, retain these facts until commitment:
+For each candidate, retain these facts until commitment:
 
 ```text
-Plan: [INDEX] [TITLE]
+Candidate: [INDEX] [TITLE]
 Baseline: [SHA]
 Worktree: [WORKTREE_PATH]
 Failure path: [PATH]
