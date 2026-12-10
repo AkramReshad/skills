@@ -27,7 +27,7 @@ The shared skills are not invoked directly. Each states that it runs only when a
 
 ## Working folder
 
-Each run writes its manifest to `.codebase_workflows/<commit prefix>/manifest.md` in the target repository, created from the workflow's `references/manifest-template.md`. `repair-codebase-workflow` uses `.codebase_workflows/repair/`. A run overwrites the manifest left by an earlier run with the same prefix. The workflows never stage or commit the folder and do not delete it; ignoring it in Git and in linters is configured per repository.
+Each run writes its manifest to `.codebase_workflows/<commit prefix>/manifest.md` in the target repository, created from the workflow's `references/manifest-template.md`. `repair-codebase-workflow` uses `.codebase_workflows/repair/`. A run overwrites the manifest left by an earlier run with the same prefix. Each candidate's or group's Git worktree lives under `.codebase_workflows/<commit prefix>/worktrees/` and is removed once its commit is integrated. The workflows never stage or commit the folder and do not delete it; ignoring it in Git and in linters is configured per repository.
 
 ## Repository workflow instructions
 

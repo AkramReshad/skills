@@ -31,7 +31,7 @@ When instructions conflict, the higher source wins:
 - Process all validated source issues regardless of severity.
 - Keep persistent review artifacts ignored and uncommitted. Do not delete accepted non-issues.
 - Keep the manifest in `.codebase_workflows/repair/`. Never stage or commit it.
-- Run groups in parallel, each in its own Git worktree created from its baseline. Advance each group independently as its agents return. Integrate commits onto the workflow branch one at a time.
+- Run groups in parallel, each in its own Git worktree under `.codebase_workflows/repair/worktrees/`, created from its baseline. Advance each group independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each group's worktree and branch once its commit is integrated.
 - Use a fresh implementer agent and a fresh reviewer agent for every group. Spawn both as non-forked subagents on the main agent's model with effort `medium` or the closest equivalent.
 - Reuse the original implementer agent for review resolution.
@@ -73,7 +73,7 @@ Start domain/severity groups in manifest order. For each group, complete 3A and 
 ### 3A. Baseline
 
 1. Record the current HEAD as the group baseline.
-2. Create the group's worktree and branch from the baseline. Run all implementation, verification, focused-check, and commit work for this group in that worktree.
+2. Create the group's worktree under `.codebase_workflows/repair/worktrees/` and its branch from the baseline. Run all implementation, verification, focused-check, and commit work for this group in that worktree.
 3. Identify the files owned by this group and note overlap with other in-flight groups.
 4. Revalidate every source issue in the group against the current tree. If a preceding repair resolved an issue, verify that outcome, record it as resolved, and remove its local issue entry. Continue with all remaining issues in the same group. If every issue is already resolved, remove the group's worktree and branch and end the group without creating an empty commit.
 5. Mark the group `implementing` in the manifest.

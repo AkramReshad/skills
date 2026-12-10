@@ -40,7 +40,7 @@ When instructions conflict, the higher source wins:
 - Preserve user and pre-existing changes. Never include unrelated work in a workflow commit.
 - Keep the manifest in `.codebase_workflows/<<commit prefix>>/`. Never stage or commit it.
 - Run discovery through one forked subagent per domain in `docs/codebase_domains.md`, excluding the documentation domain. Run them concurrently in waves permitted by the agent limit. Give each its own manifest section. The main agent orchestrates discovery only.
-- Run accepted candidates in parallel, each in its own Git worktree created from its baseline. Advance each candidate independently as its agents return. Integrate commits onto the workflow branch one at a time.
+- Run accepted candidates in parallel, each in its own Git worktree under `.codebase_workflows/<<commit prefix>>/worktrees/`, created from its baseline. Advance each candidate independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each candidate's worktree and branch once its commit is integrated.
 - Use a fresh implementer agent and a fresh reviewer agent for every candidate. Spawn both as non-forked subagents on the main agent's model with effort `medium` or the closest equivalent.
 - Reuse the original implementer agent for review resolution.
@@ -89,7 +89,7 @@ Start candidates in manifest order. For each candidate, complete 3A and spawn it
 ### 3A. Baseline
 
 1. Record the current HEAD as the candidate baseline.
-2. Create the candidate's worktree and branch from the baseline. Run all implementation, verification, focused-check, and commit work for this candidate in that worktree.
+2. Create the candidate's worktree under `.codebase_workflows/<<commit prefix>>/worktrees/` and its branch from the baseline. Run all implementation, verification, focused-check, and commit work for this candidate in that worktree.
 3. Identify the files owned by this candidate and note overlap with other in-flight candidates.
 4. <<baseline step>>
 5. Mark the candidate `implementing` in the manifest.
