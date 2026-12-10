@@ -19,17 +19,14 @@ Manifest section: [SECTION]
 
 Read repository instructions, docs/codebase_domains.md, relevant architecture docs, and the complete <<discovery skill>> skill and references. Establish the domain's <<discovery subject>> across its scope and key files, and trace them through callers, dependencies, and tests. <<apply tests>> Examine the entire domain and leave no area unexplored.
 
-Record under [SECTION] only:
+Record under [SECTION] only, in the section format the manifest already contains:
 - areas examined, with concrete <<discovery evidence>> evidence;
-- every credible candidate, with an accept, reject, or defer decision and reason;
-- <<candidate fields>>
-- files and domains involved;
-- stable domain slug;
+- every credible candidate, with an accept, reject, or defer decision and reason, and every field of the candidate block;
 - status `planned` for accepted candidates, in execution order.
 
 Before recording a candidate, read the other manifest sections. If another section already records the same opportunity, reference that entry instead of recording a duplicate.
 
-Discovery only. Edit only [SECTION] of [MANIFEST_PATH]. Do not change other sections, production code, Git state, or commits. Run the Markdown residue scan and git diff --check for the manifest. Return the section, accepted candidates, and counts of rejected and deferred candidates.
+Discovery only. Edit only [SECTION] of [MANIFEST_PATH]. Do not change other sections, production code, Git state, or commits. Return the section, accepted candidates, and counts of rejected and deferred candidates.
 ```
 
 ## Implementer X

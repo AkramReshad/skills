@@ -12,9 +12,8 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 ## Required skills and references
 
 1. Use `improve-codebase-quality` for complete domain review, vocabulary, issue validation, accepted non-issues, and fix guidance.
-2. Use `doc-creator` for the issue manifest when available. Repository planning conventions override its default `docs/` placement.
-3. Before spawning any workflow subagent, read [references/agent-prompts.md](references/agent-prompts.md) completely and use its contracts.
-4. If `improve-codebase-quality` is unavailable, stop and report the missing dependency.
+2. Before spawning any workflow subagent, read [references/agent-prompts.md](references/agent-prompts.md) completely and use its contracts.
+3. If `improve-codebase-quality` is unavailable, stop and report the missing dependency.
 
 ## Invariants
 
@@ -22,8 +21,8 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 - Preserve user and pre-existing changes. Never include unrelated work in a repair commit.
 - Assign agents per nonempty domain/severity group, such as `ingestion/critical` or `ingestion/high`. Each assignment covers every source issue in that group. Never spawn an agent per source issue.
 - Process all validated source issues regardless of severity.
-- Keep persistent review artifacts ignored and uncommitted. Do not delete accepted non-issues during planning cleanup.
-- Delete workflow-created planning docs when they are no longer needed. Never stage or commit them.
+- Keep persistent review artifacts ignored and uncommitted. Do not delete accepted non-issues.
+- Keep the manifest in `.codebase_workflows/repair/`. Never stage or commit it.
 - Run groups in parallel, each in its own Git worktree created from its baseline. Advance each group independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each group's worktree and branch once its commit is integrated.
 - Use a fresh implementer agent and a fresh reviewer agent for every group. Spawn both as non-forked subagents on the main agent's model with effort `medium` or the closest equivalent.
@@ -40,20 +39,14 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 2. Inspect `git status`, current branch, HEAD, and recent commits.
 3. Record pre-existing modified, deleted, and untracked paths. Treat them as user-owned unless the workflow creates them.
 4. Determine the repository's full gate from its instructions. Prefer the declared aggregate command. If none exists, compose formatting, linting, type checking, tests, and builds appropriate to the repository. Determine the focused checks: type checking, linting, and the tests covering changed code.
-5. Determine planning placement from repository instructions. Prefer `planning/project/` when it owns durable plans. Create no parallel planning taxonomy.
+5. Use `.codebase_workflows/repair/manifest.md` in the workflow checkout as the manifest path. Create the folder when it is absent.
 6. Record the current branch as the workflow branch and its HEAD as the workflow base. Group commits integrate onto the workflow branch.
 
 ## Phase 1: Discover and validate all issues
 
 1. Apply `improve-codebase-quality` as the main agent, coordinating its domain reviewers and separate validation agents. Complete both passes for every domain before implementation.
 2. Retain every validated issue, including existing valid issues. Do not limit findings or select one or two candidates. Reconcile duplicates and accepted non-issues personally.
-3. Write one issue manifest containing:
-   - all validated issues, ordered by severity and implementation dependencies;
-   - stable issue IDs, source issue-file paths, files and domains involved;
-   - category, severity, evidence, concrete trigger, and consequence;
-   - validated Industry Standard Fix guidance and verification;
-   - stable domain slug for each issue;
-   - domain/severity group and workflow status.
+3. Write the issue manifest at the manifest path from [references/manifest-template.md](references/manifest-template.md). Overwrite an existing manifest. Record every validated issue, ordered by severity and implementation dependencies, with every field of the template's issue block.
 4. Use `planned`, `implementing`, `reviewing`, `resolving`, and `complete` as manifest statuses.
 5. If the user requested proposal review before execution, pause after the manifest. Otherwise continue through all validated issues. Respect any explicitly scoped exclusions.
 6. Keep `code_review/` ignored and uncommitted, including issue files and `non-issues.md`. The discovery skill's prohibition on implementation and commits applies to discovery; the following phases authorize implementation and scoped commits.
@@ -120,7 +113,7 @@ Severity meanings:
 
 1. Derive a concise stable domain slug from the manifest, such as `ingestion-control`, `backfill`, `market-data`, `data-sources`, or `chart-persistence`.
 2. Verify every source issue in the group is resolved, remove its entry from the local domain issue file, and mark the group `complete` in the manifest. Keep unresolved findings and accepted non-issues intact.
-3. In the group's worktree, stage only implementation files and affected durable docs. Do not stage planning docs or `code_review/` artifacts.
+3. In the group's worktree, stage only implementation files and affected durable docs. Do not stage the manifest or `code_review/` artifacts.
 4. Review the staged diff.
 5. Commit with `repair(<domain>): <succinct message>`.
 6. Rebase the group's commit onto the current workflow branch. Resolve conflicts while preserving newer changes. If the rebase changed the base, rerun the issue-specific verification and focused checks in the worktree.
@@ -156,7 +149,7 @@ Finish only when every validated issue has a committed repair or evidence that a
 - durable docs reflect implemented behaviour where affected;
 - local issue files reflect remaining findings and accepted non-issues;
 - `code_review/` artifacts are absent from commits;
-- workflow-created planning docs are deleted and absent from commits;
+- the manifest is absent from commits;
 - pre-existing user changes remain intact.
 
 After all completion conditions are satisfied:

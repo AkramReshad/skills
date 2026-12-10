@@ -25,6 +25,10 @@ A shared skill marks every subject-specific part with a `<<placeholder>>`. The v
 
 The shared skills are not invoked directly. Each states that it runs only when a variant or subject skill directs an agent to it.
 
+## Working folder
+
+Each run writes its manifest to `.codebase_workflows/<commit prefix>/manifest.md` in the target repository, created from the workflow's `references/manifest-template.md`. `repair-codebase-workflow` uses `.codebase_workflows/repair/`. A run overwrites the manifest left by an earlier run with the same prefix. The workflows never stage or commit the folder and do not delete it; ignoring it in Git and in linters is configured per repository.
+
 ## Repair
 
 `repair-codebase-workflow` is the original workflow and covers every quality category. The variant workflows were extracted from it one subject at a time. It stays standalone because its structure differs from the variants:

@@ -9,7 +9,7 @@ This is the workflow every `<variant>-codebase-workflow` skill runs. A variant s
 
 ## Variant values
 
-The invoking variant skill defines a value for every `<<placeholder>>` in this file and in [references/agent-prompts.md](references/agent-prompts.md). Its `SKILL.md` holds the values used here; its `references/variant-prompts.md` holds the values used in the prompt contracts.
+The invoking variant skill defines a value for every `<<placeholder>>` in this file, in [references/agent-prompts.md](references/agent-prompts.md), and in [references/manifest-template.md](references/manifest-template.md). Its `SKILL.md` holds the values used here; its `references/variant-prompts.md` holds the values used in the prompt contracts.
 
 - Substitute each value wherever its placeholder appears.
 - A placeholder whose value is a list stands for every item in that list.
@@ -23,15 +23,14 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 ## Required skills and references
 
 1. Use `<<discovery skill>>` for discovery, vocabulary, <<discovery skill scope>>.
-2. Use `doc-creator` for the opportunity manifest when available. Repository planning conventions override its default `docs/` placement.
-3. Before spawning any workflow subagent, read [references/agent-prompts.md](references/agent-prompts.md) and the variant's `references/variant-prompts.md` completely and use their contracts.
-4. If `<<discovery skill>>` is unavailable, stop and report the missing dependency.
+2. Before spawning any workflow subagent, read [references/agent-prompts.md](references/agent-prompts.md) and the variant's `references/variant-prompts.md` completely and use their contracts.
+3. If `<<discovery skill>>` is unavailable, stop and report the missing dependency.
 
 ## Invariants
 
 - Give the main agent full initiative within the user's authorized repository and workflow.
 - Preserve user and pre-existing changes. Never include unrelated work in a workflow commit.
-- Delete workflow-created planning docs when they are no longer needed. Never stage or commit them.
+- Keep the manifest in `.codebase_workflows/<<commit prefix>>/`. Never stage or commit it.
 - Run discovery through one forked subagent per domain in `docs/codebase_domains.md`, excluding the documentation domain. Run them concurrently in waves permitted by the agent limit. Give each its own manifest section. The main agent orchestrates discovery only.
 - Run accepted candidates in parallel, each in its own Git worktree created from its baseline. Advance each candidate independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each candidate's worktree and branch once its commit is integrated.
@@ -50,7 +49,7 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 2. Inspect `git status`, current branch, HEAD, and recent commits.
 3. Record pre-existing modified, deleted, and untracked paths. Treat them as user-owned unless the workflow creates them.
 4. Determine the repository's full gate from its instructions. Prefer the declared aggregate command. If none exists, compose formatting, linting, type checking, tests, and builds appropriate to the repository. Determine the focused checks: type checking, linting, and the tests covering changed code.
-5. Determine planning placement from repository instructions. Prefer `planning/project/` when it owns durable plans. Create no parallel planning taxonomy.
+5. Use `.codebase_workflows/<<commit prefix>>/manifest.md` in the workflow checkout as the manifest path. Create the folder when it is absent.
 6. Record the current branch as the workflow branch and its HEAD as the workflow base. Candidate commits integrate onto the workflow branch.
 
 ## Phase 1: Discover opportunities
@@ -58,9 +57,9 @@ Invocation authorizes the subagents required by this workflow. Respect repositor
 The main agent orchestrates discovery only. It does not search the codebase, assess candidates, or edit the manifest after creating it.
 
 1. Read `docs/codebase_domains.md`. If it is absent, stop and report the missing domain map.
-2. Create the opportunity manifest at the planning placement with one empty section per domain. Exclude the documentation domain.
+2. Create the opportunity manifest at the manifest path from [references/manifest-template.md](references/manifest-template.md), with one empty section per domain. Exclude the documentation domain. Overwrite an existing manifest.
 3. Spawn one forked discovery subagent per section using the discovery prompt contract. Run them concurrently in waves permitted by the agent limit.
-4. Each subagent applies `<<discovery skill>>` to its entire domain and leaves no area unexplored. It records, under its own section only, the areas examined with <<discovery evidence>> evidence, every credible candidate with an accept, reject, or defer decision and reason, the candidate fields defined in the contract, and a stable domain slug.
+4. Each subagent applies `<<discovery skill>>` to its entire domain and leaves no area unexplored. It records, under its own section only, the areas examined with <<discovery evidence>> evidence, every credible candidate with an accept, reject, or defer decision and reason, the candidate fields defined in the manifest template, and a stable domain slug.
 5. Before recording a candidate, each subagent checks the other sections and references an existing entry instead of recording a duplicate.
 6. Discovery is complete when every subagent has returned and recorded its section.
 7. Accepted candidates run in manifest order: domain order, then the order each subagent recorded them.
@@ -130,7 +129,7 @@ Severity meanings:
 
 1. Derive a concise stable domain slug from the manifest, such as `ingestion-control`, `backfill`, `market-data`, `data-sources`, `api-client`, or `chart-persistence`.
 2. Mark the candidate `complete` in the manifest.
-3. In the candidate's worktree, stage only implementation files and affected durable docs. Do not stage planning docs.
+3. In the candidate's worktree, stage only implementation files and affected durable docs. Do not stage the manifest.
 4. Review the staged diff.
 5. Commit with `<<commit prefix>>(<domain>): <succinct message>`.
 6. Rebase the candidate's commit onto the current workflow branch. Resolve conflicts while preserving newer changes. If the rebase changed the base, rerun <<verification>> and focused checks in the worktree.
@@ -165,7 +164,7 @@ Finish only when every accepted candidate has its own committed implementation a
 - the workflow branch passed the full gate after every candidate was integrated;
 - commits are scoped and integrated onto the workflow branch;
 - no workflow-created worktrees or branches remain;
-- workflow-created planning docs are deleted and absent from commits;
+- the manifest is absent from commits;
 - pre-existing user changes remain intact.
 
 After all completion conditions are satisfied:
