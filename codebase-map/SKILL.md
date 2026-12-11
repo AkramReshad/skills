@@ -36,7 +36,7 @@ Use these inputs in this order:
 
 1. existing `docs/codebase_architecture.md`, if present
 2. `docs/codebase_domains.md`, if present
-3. `code_review/*_issues.md`, if present
+3. `.codebase_workflows/code_review/*_issues.md`, if present
 4. the codebase itself
 
 The job is usually an update, not a rewrite.
@@ -51,7 +51,7 @@ If `docs/codebase_architecture.md` does not exist, do a full mapping and create 
 - Do not collapse existing canonical domains unless two are clearly duplicates.
 - If `docs/codebase_domains.md` exists, treat it as the canonical domain seed file.
 - If `docs/codebase_domains.md` does not exist, do a full mapping and create it.
-- When `code_review/*_issues.md` exists, derive the initial domain list from those filenames by removing `_issues.md`.
+- When `.codebase_workflows/code_review/*_issues.md` exists, derive the initial domain list from those filenames by removing `_issues.md`.
 - If repo evidence establishes a new domain under the Domain Additions and Splits criteria below, add it.
 - Keep domain names repo-native. Do not replace them with generic labels.
 - Prefer readable display names in `docs/codebase_domains.md`, not slug-only names.
@@ -138,7 +138,7 @@ Look for `docs/codebase_domains.md`.
 - If present, use it to anchor the domain sections.
 - If missing, create it before finishing.
 
-If `code_review/*_issues.md` exists, use those filenames to seed or confirm the domain list.
+If `.codebase_workflows/code_review/*_issues.md` exists, use those filenames to seed or confirm the domain list.
 Make the canonical domain doc readable and actionable for future runs.
 Use a markdown table with:
 
@@ -249,7 +249,7 @@ Use this when no strong existing structure is present:
 - `docs/` - supporting documentation
 - `docs/codebase_domains.md` - canonical domain seed
 - `notes/` - agent memory / implementation notes
-- `code_review/` - review artifacts
+- `.codebase_workflows/code_review/` - review artifacts
 
 ---
 

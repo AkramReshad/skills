@@ -29,7 +29,7 @@ When instructions conflict, the higher source wins:
 - Preserve user and pre-existing changes. Never include unrelated work in a repair commit.
 - Assign agents per nonempty domain/severity group, such as `ingestion/critical` or `ingestion/high`. Each assignment covers every source issue in that group. Never spawn an agent per source issue.
 - Process all validated source issues regardless of severity.
-- Keep persistent review artifacts ignored and uncommitted. Do not delete accepted non-issues.
+- Keep persistent review artifacts uncommitted. Do not delete accepted non-issues.
 - Keep the manifest in `.codebase_workflows/repair/`. Never stage or commit it.
 - Run groups in parallel, each in its own Git worktree under `.codebase_workflows/repair/worktrees/`, created from its baseline. Advance each group independently as its agents return. Integrate commits onto the workflow branch one at a time.
 - Remove each group's worktree and branch once its commit is integrated.
@@ -58,7 +58,7 @@ When instructions conflict, the higher source wins:
 3. Write the issue manifest at the manifest path from [references/manifest-template.md](references/manifest-template.md). Overwrite an existing manifest. Record every validated issue, ordered by severity and implementation dependencies, with every field of the template's issue block.
 4. Use `planned`, `implementing`, `reviewing`, `resolving`, and `complete` as manifest statuses.
 5. If the user requested proposal review before execution, pause after the manifest. Otherwise continue through all validated issues. Respect any explicitly scoped exclusions.
-6. Keep `code_review/` ignored and uncommitted, including issue files and `non-issues.md`. The discovery skill's prohibition on implementation and commits applies to discovery; the following phases authorize implementation and scoped commits.
+6. Keep `.codebase_workflows/code_review/` uncommitted, including issue files and `non-issues.md`. The discovery skill's prohibition on implementation and commits applies to discovery; the following phases authorize implementation and scoped commits.
 
 ## Phase 2: Form domain/severity groups
 
@@ -122,7 +122,7 @@ Severity meanings:
 
 1. Derive a concise stable domain slug from the manifest, such as `ingestion-control`, `backfill`, `market-data`, `data-sources`, or `chart-persistence`.
 2. Verify every source issue in the group is resolved, remove its entry from the local domain issue file, and mark the group `complete` in the manifest. Keep unresolved findings and accepted non-issues intact.
-3. In the group's worktree, stage only implementation files and affected durable docs. Do not stage the manifest or `code_review/` artifacts.
+3. In the group's worktree, stage only implementation files and affected durable docs. Do not stage the manifest or `.codebase_workflows/code_review/` artifacts.
 4. Review the staged diff.
 5. Commit with `repair(<domain>): <succinct message>`.
 6. Rebase the group's commit onto the current workflow branch. Resolve conflicts while preserving newer changes. If the rebase changed the base, rerun the issue-specific verification and focused checks in the worktree.
@@ -157,7 +157,7 @@ Finish only when every validated issue has a committed repair or evidence that a
 - issue-specific verification proves each repaired issue is resolved;
 - durable docs reflect implemented behaviour where affected;
 - local issue files reflect remaining findings and accepted non-issues;
-- `code_review/` artifacts are absent from commits;
+- `.codebase_workflows/code_review/` artifacts are absent from commits;
 - the manifest is absent from commits;
 - pre-existing user changes remain intact.
 

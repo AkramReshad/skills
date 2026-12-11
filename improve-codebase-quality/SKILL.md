@@ -39,13 +39,13 @@ Read existing documentation first:
 
 If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
 
-Also read existing `code_review/non-issues.md` and domain issue files.
+Also read existing `.codebase_workflows/code_review/non-issues.md` and domain issue files.
 
 Use the current checkout. Do not fetch, reset, clean, configure runtimes, copy skills, or refresh architecture/domain documentation.
 
 Use `docs/codebase_domains.md` as the canonical domain/persona config. Preserve its domain names, personas, scope, and anchor paths. Read matching domain sections in `docs/codebase_architecture.md` for additional paths and context. When domain configuration is absent, derive review partitions and appropriate personas from the existing architecture and code without writing those docs. Keep a separate test-focused domain when the repo has a substantial test surface.
 
-Create `code_review/` and an empty `code_review/non-issues.md` when absent. Ensure `/code_review/` is ignored in the target repository's `.gitignore`. Never stage, commit, or push review artifacts. If any are already tracked, report that ignore rules do not untrack them; leave the index unchanged unless the user authorizes untracking.
+Create `.codebase_workflows/code_review/` and an empty `.codebase_workflows/code_review/non-issues.md` when absent. Never stage, commit, or push review artifacts.
 
 ### 2. Review every domain
 
@@ -66,7 +66,7 @@ Exclude error handling: silent substitution, dropped failures, lost causes, inco
 
 Require concrete evidence and consequence. Respect repo-local conventions and accepted product decisions. Keep reviewing after finding high-severity issues; retain all validated issues without a candidate quota. Do not duplicate existing valid findings or re-flag accepted non-issues unless their revisit trigger is met or code changed materially.
 
-Write `code_review/{domain_slug}_issues.md`, updating the current file in place. Derive slugs from domain names: lowercase, replace `&` with `and`, replace other non-alphanumeric runs with underscores, trim surrounding underscores. Reuse established filenames when present.
+Write `.codebase_workflows/code_review/{domain_slug}_issues.md`, updating the current file in place. Derive slugs from domain names: lowercase, replace `&` with `and`, replace other non-alphanumeric runs with underscores, trim surrounding underscores. Reuse established filenames when present.
 
 Use this format for new issue files:
 
@@ -105,7 +105,7 @@ For every existing and newly found issue:
 
 - Validate it fully in the current code before proposing a fix.
 - Remove it if resolved, disproven, duplicated, or excluded error handling; retain the canonical finding for duplicates.
-- Move explicitly accepted concerns into `code_review/non-issues.md` with a short reason and revisit trigger. Do not infer user acceptance from severity or implementation cost.
+- Move explicitly accepted concerns into `.codebase_workflows/code_review/non-issues.md` with a short reason and revisit trigger. Do not infer user acceptance from severity or implementation cost.
 - For each still-valid issue, add or update **Industry Standard Fix:** with a concrete approach, affected code, relevant constraints, and verification. Explain the approach beyond a one-line suggestion.
 - No shortcuts, hacks, or workarounds. Do not implement; the user will implement later.
 

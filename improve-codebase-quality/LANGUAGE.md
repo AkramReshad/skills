@@ -28,4 +28,4 @@ Evidence that a proposed fix resolves its issue while preserving required behavi
 - **Validate every finding.** Trace current code, callers, and relevant dependencies before retaining an issue or proposing a fix.
 - **Persistent issue hygiene.** Keep valid issues, remove resolved or disproven issues, reconcile duplicates, and preserve accepted non-issues.
 - **Verification matches the mechanism.** Specify observable checks for the failure and required preserved behaviour.
-- **Review artifacts stay local.** Keep `code_review/` ignored and uncommitted.
+- **Review artifacts stay local.** Keep `.codebase_workflows/code_review/` uncommitted.

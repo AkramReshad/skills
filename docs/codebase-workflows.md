@@ -43,7 +43,7 @@ Precedence, highest first: the user's prompt when invoking the workflow, the rep
 
 - The main agent runs `improve-codebase-quality` across every domain, with that skill's own reviewers and validation agents, in place of one discovery agent per domain.
 - The unit of work is a domain/severity group (`critical`, `high`, `remaining`), where a variant's unit is one accepted candidate.
-- It keeps `code_review/` issue files, revalidates each source issue before implementation, and removes resolved entries at commit.
+- It keeps `.codebase_workflows/code_review/` issue files, revalidates each source issue before implementation, and removes resolved entries at commit.
 
 ## Adding a variant workflow
 
