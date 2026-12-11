@@ -181,9 +181,8 @@ After all completion conditions are satisfied:
 1. Squash every workflow commit since the workflow base into one commit on the workflow branch, using `<<commit prefix>>: <succinct summary>` with one body line per squashed commit subject. Include no pre-existing user changes.
 2. Confirm the squashed commit's tree is identical to the tree that passed the full gate.
 3. Push the completed branch.
-4. Reply with exactly these lines and nothing else. The `Notable findings` line is optional: include it only when the run found something worth knowing that the other lines do not show, and omit it otherwise.
+4. Reply with exactly these lines and nothing else, as plain text with each on its own line. The `Notable findings` line is optional: include it only when the run found something worth knowing that the other lines do not show, and omit it otherwise.
 
-   ```text
    <<commit prefix>> workflow complete.
    Commit: <sha> <subject>, pushed to <branch>
    Domains examined: <n>
@@ -191,4 +190,3 @@ After all completion conditions are satisfied:
    Review findings: <n> fixed, <n> rebutted
    Full gate: <command> passed
    Notable findings: <up to three short sentences>
-   ```
