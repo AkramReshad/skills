@@ -17,6 +17,9 @@ description: Create a concise learning note in the current workspace's notes/ di
 2. Create a new Markdown file under `notes/` in the current workspace.
 3. Use a descriptive, snake_case filename (e.g., `admin_routing_and_ai_toggle.md`).
 4. Write short, succinct, actionable content that future AI agents can use. Each note should capture one focused learning or reusable insight in a few bullets, at most 150 words. Split distinct insights into separate notes.
+5. Write every note in ASD-STE100 Simplified Technical English. Use sentences of at most 20 words, the active voice, the simple present or simple past tense, and only the modal verbs can, must, and will. Do not use semicolons, contractions, Latin abbreviations, perfect or progressive tenses, phrasal verbs, or noun clusters of more than 3 nouns. Write 1 instruction in each sentence.
+6. After writing the notes, run `scripts/ste_lint_notes.py` from this skill's directory on each note file that you created or updated, from the workspace root: `python3 <skill directory>/scripts/ste_lint_notes.py notes/<file>.md ...`. The script runs `ste-lint` and does not apply the `exclude` patterns of the workspace config. Fix every reported problem and run the script again. Repeat until the exit code is 0. Do not finish with a note that fails.
+7. After the lint passes, reread each note as a human reader. Each note must read as natural, grammatical English. Each sentence must have a clear subject and verb, use full words, and make sense without the other notes or the session history. Linter-driven rewrites often produce broken English that still passes: clipped fragments, dropped articles (a, an, the), strings of nouns, and unclear references. Rewrite every such sentence in plain, complete wording, then run the lint script again. A note passes only when the linter reports no problems and a person can understand it on the first read.
 
 ## Example Output Template
 

@@ -1,7 +1,12 @@
 from pathlib import Path
 
 INSTRUCTIONS = (
-    "After writing the notes, run Prettier with --write on the note files you created or updated, "
+    "Write every note in ASD-STE100 Simplified Technical English. After writing the notes, run "
+    "scripts/ste_lint_notes.py from the workspace-notes skill directory on each note file you created or updated, "
+    "fix every problem it reports, and run it again until it exits with code 0. "
+    "Then reread each note: it must be natural, grammatical English that a person understands on the first read, "
+    "with complete sentences and articles. Rewrite broken or clipped wording that passes the linter, and lint again. "
+    "Then run Prettier with --write on the note files you created or updated, "
     "using the workspace's Prettier configuration."
 )
 
