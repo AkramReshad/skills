@@ -5,7 +5,7 @@ description: Operate Android emulators with `android-use` / `agentctl`. Trigger 
 
 # Android Agent Platform
 
-Last updated: 2026-04-26
+Last updated: 2026-12-12
 
 ## Defaults
 
@@ -21,7 +21,26 @@ Last updated: 2026-04-26
 - Also check Make/package scripts named for Android verification.
 - Do not hardcode machine paths into commands when repo config or scripts exist.
 
-## Session Flow
+## Choose the workflow
+
+- For repeated interactive commands, start the daemon and use a normal session.
+- For repeated YAML runs during development, use the warm pool below. It manages its own sessions. Skip standalone `ready` for this workflow.
+- For verification, run the repository gate unchanged. Keep its isolated `--ephemeral` pool and cleanup.
+- Check `android-use --json pool status` before launching devices. Account for other live emulators, CPU and memory. Use `--max-emulators 1` for serial development runs when resources are tight. Release your development pool before starting an isolated gate.
+
+## Interactive sessions
+
+For repeated commands, use the same app directory and exported environment throughout. Check daemon status first. Start it if absent.
+
+```bash
+export ANDROID_USE_DAEMON=1
+android-use --json daemon status
+android-use --json daemon start
+```
+
+The daemon accelerates repeated state, wait, assertion, API, log and UI calls. Commands run in the foreground if it is absent or busy. It exits after five idle minutes. Restart your daemon after platform updates. In separate shell invocations, set `ANDROID_USE_DAEMON=1` on each call.
+
+Use an existing session by ID when appropriate. For a new interactive workflow run
 
 ```bash
 android-use ready
@@ -32,12 +51,14 @@ android-use assert --jsonpath '$.network_errors' --empty
 
 Later commands auto-use the current active session. If multiple active sessions exist, pass `--session <id>`.
 
+Prefer `android-use wait` to shell polling. Startup, trip and playback fields support change notifications. The CLI handles targeted reads and legacy server fallback automatically.
+
 ## Generic Primitives
 
 ```bash
 android-use call POST /control/reset
 android-use call POST /viewer/override --body '{"state":"present"}'
-android-use logcat --package --since 2m
+android-use logcat --package --since 2m --lines 200
 android-use events --since 2m
 android-use mark "before pickup trigger"
 android-use gps set --lat 33.776 --lng -118.244
@@ -48,18 +69,22 @@ android-use artifact bundle
 
 `call` is app-agnostic. Route names and domain semantics belong to the target repo.
 
+Logcat applies the time and line limits on the device before it filters by package. Increase the line window if the package has few recent messages.
+
 ## Step Runner
 
 Use repo-owned YAML for repeatable flows:
 
 ```bash
-android-use run scripts/android-use/smoke-active-ride.yml
+android-use run scripts/android-use/e2e-full-trip-lifecycle.yml
 ```
 
 Supported step actions:
 - `call`
 - `wait`
 - `assert`
+- `capture`
+- `restart`
 - `gps`
 - `screenshot`
 - `collect`
@@ -105,41 +130,42 @@ Repo-local config can define:
 - SDK paths
 - known snapshots
 
-## Repo-Specific Flows
+## Warm development pool
 
-For repo-specific Android flows, use scripts in the repo:
-
-```bash
-<repo>/scripts/android-use/
-```
-
-For `nemtadplayer`, use:
+From `nemtadplayer`, repeat the following command against the provisioned snapshot. Substitute `scripts/android-use/e2e-process-restart-recovery.yml` for restart recovery.
 
 ```bash
-make smoke-playback
-make smoke-active-ride
-make reset-local-scenario
+android-use --profile context-dev --json pool run --reuse --snapshot provisioned scripts/android-use/e2e-full-trip-lifecycle.yml
 ```
 
-or the direct scripts:
+Check `data.slots[].warm_reused`. The first run can start a read-only emulator. Later runs verify readiness and reset the scenario before reuse. A failed warm check triggers snapshot restore. Keep the same AVD, profile, snapshot and app settings. Use `--session <id>` from the slot for inspection. Collect diagnostics before another run resets the scenario.
 
-```bash
-scripts/android-use/smoke-playback.sh
-scripts/android-use/smoke-active-ride.sh
-scripts/android-use/reset-local-scenario.sh
-```
+Only stop a pool you own. If a shared pool is in use, choose a separate `ANDROID_AGENT_PLATFORM_HOME` for your workflow and keep it set through cleanup.
+
+## Execution profiles and player gates
+
+Use `android-use --json execution` for effective settings and `android-use --json accel-check` for acceleration diagnostics. The global `--profile context-dev` selects app provisioning. `ANDROID_USE_EXECUTION_PROFILE` selects the host settings.
+
+- `local` is the Mac default.
+- `ci` runs headless on hardware-accelerated hosts such as Linux with KVM.
+- `codex-cloud` opts into one software emulator. Snapshot restore failed on the tested Codex VM. Use that VM for compilation and unit tests and a hardware-accelerated host for the full device gate.
+
+From `nemtadplayer`, use `make e2e` for the isolated device suite, `make strict-gate` for full verification, or `make reset-local-scenario` to clear the current scenario. See `docs/ops/automation_emulator_platform.md` for provisioning and snapshot setup.
 
 ## Failure Triage
 
-- Start with `android-use state --json`, `android-use events --since 2m`, and `android-use logcat --package --since 2m`.
+- Start with `android-use state --json`, `android-use events --since 2m`, and `android-use logcat --package --since 2m --lines 200`.
 - If auth/state looks stale after snapshot restore, relaunch through `android-use ready` or `android-use app stop && android-use app launch`.
 - If Appium commands fail, run `android-use doctor`; prefer API/state primitives unless UI evidence is needed.
 - Before mutating more state after a failure, run `android-use artifact collect`.
 
 ## Finish
 
-End the session when done:
+Release only resources you started. For an interactive session, use `android-use session end --session <id>`. For a development pool, use `android-use --profile context-dev pool stop` in its original platform home. Leave pre-existing sessions and pools running.
+
+If you started the daemon, stop it from the same directory and environment once commands finish.
 
 ```bash
-android-use session end
+android-use --json daemon stop
+unset ANDROID_USE_DAEMON
 ```
