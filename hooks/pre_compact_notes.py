@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 import clients
+from note_pass import run_note_pass
 from hook_activity import HookRun
 
 
@@ -37,7 +38,7 @@ def main(client, activity):
         activity.finish("skipped", reason="no_conversation_messages")
         hook_result("No user or assistant messages could be extracted from the transcript")
         return
-    created_count = client.run_note_pass(cwd, conversation, activity)
+    created_count = run_note_pass(client, cwd, conversation, activity)
     activity.finish(reason="notes_created" if created_count else "no_note_creations_reported")
     hook_result()
 

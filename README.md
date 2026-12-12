@@ -50,9 +50,12 @@ Keep client-neutral instructions in `SKILL.md`. Client-specific metadata can rem
 
 The open Agent Skills specification defines the portable core: YAML frontmatter with `name` and `description`, followed by Markdown instructions, with optional `scripts`, `references`, and `assets` directories.
 
-## Overnight workspace notes
+## Workspace notes
 
-The shared overnight workflow, consolidation implementation, and publishing regression tests live in
-[template_repo](https://github.com/AkramReshad/template_repo). Project callers reference
-`AkramReshad/template_repo/.github/workflows/reusable-notes-consolidation.yml@main`.
-This repository supplies the workspace-notes skill and shared Codex login-state helper.
+Run `python3.13 scripts/install-notes codex claude` from a persistent checkout. Select either client individually for a cloud image. The installer creates a hook environment, links both skills, and merges missing hooks into the client profile. Existing skill copies move to a backup directory in the client profile. Restart the client and trust the hooks if prompted.
+
+Provide the selected client's authentication, `TYPESAFE_API_KEY` (or the macOS Keychain entry), and `ste-lint` on PATH. With access to ContextHealth/workspace, install the linter using `uv tool install "git+https://github.com/ContextHealth/workspace#subdirectory=linters/ste100"`. Codex uses its catalog default unless you set `NOTES_CODEX_MODEL`. Jev receives note text for review and recent conversation context for retrieval.
+
+Before compaction the writer proposes zero or more notes. Jev reviews candidates and compares survivors with repository notes. Only selected text reaches an isolated rewrite call. The hook validates and publishes accepted Markdown under `notes/`. A temporary recovery journal under `$XDG_STATE_HOME/workspace-notes` (default `~/.local/state/workspace-notes`) lets the next run finish an interrupted publication. Prompt submission supplies relevant entries inline once per compaction window.
+
+Use `$prune-notes` for full cleanup. From the target repository, preview with `/path/to/skills/hooks/.venv/bin/python /path/to/skills/hooks/prune_notes.py --client codex --dry-run` or invoke the skill and request a preview. Full pruning can compare every pair of retained notes. Preview runs model calls without editing files. No scheduled workflow is required.

@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Link the two note skills and merge their hooks into a client profile."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+HOOKS = ROOT / "hooks"
+
+
+def install(client):
+    codex = client == "codex"
+    home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) if codex else Path.home() / ".claude"
+    skills = home / "skills"
+    skills.mkdir(parents=True, exist_ok=True)
+    for name in ("workspace-notes", "prune-notes"):
+        link = skills / name
+        if link.resolve() == ROOT / name:
+            continue
+        if link.exists() or link.is_symlink():
+            backup = Path(tempfile.mkdtemp(prefix="notes-backup-", dir=home)) / name
+            link.rename(backup)
+            print(f"Preserved existing {name} at {backup}")
+        link.symlink_to(ROOT / name, target_is_directory=True)
+    config = home / ("hooks.json" if codex else "settings.json")
+    if config.is_symlink():
+        config = config.resolve(strict=True)
+    settings = json.loads(config.read_text()) if config.exists() else {}
+    hooks = settings.setdefault("hooks", {})
+    toml = home / "config.toml"
+    inline = tomllib.loads(toml.read_text()).get("hooks", {}) if codex and toml.exists() else {}
+    changed = False
+    for event, groups in json.loads((HOOKS / "claude_hooks.json").read_text())["hooks"].items():
+        hook = groups[0]["hooks"][0]
+        script = Path(shlex.split(hook["command"])[1]).name
+        command = shlex.join([str(HOOKS / ".venv/bin/python"), str(HOOKS / script), "--client", client])
+        found = False
+        for source in (hooks, inline):
+            for group in source.get(event, []):
+                for entry in group.get("hooks", []):
+                    try:
+                        args = shlex.split(entry.get("command", ""))
+                    except ValueError:
+                        continue
+                    if len(args) != 4 or args[2:] != ["--client", client]:
+                        continue
+                    python, path = (Path(arg).expanduser() for arg in args[:2])
+                    if path.name != script or python != path.parent / ".venv/bin/python":
+                        continue
+                    found = True
+                    if path.resolve() == HOOKS / script and python.exists():
+                        continue
+                    if source is inline:
+                        raise RuntimeError(f"Replace the stale {event} command in {toml} with {command} and rerun.")
+                    entry["command"] = command
+                    changed = True
+        if found:
+            continue
+        hook["command"] = command
+        hooks.setdefault(event, []).extend(groups)
+        changed = True
+    if changed:
+        with tempfile.NamedTemporaryFile(mode="w", dir=home, delete=False) as output:
+            json.dump(settings, output, indent=2)
+            output.write("\n")
+        Path(output.name).replace(config)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("clients", nargs="+", choices=("codex", "claude"))
+    args = parser.parse_args()
+    if not shutil.which("ste-lint"):
+        parser.error("Install ste-lint on PATH first")
+    python = HOOKS / ".venv/bin/python"
+    if not python.exists():
+        subprocess.run([sys.executable, "-m", "venv", HOOKS / ".venv"], check=True)
+    subprocess.run([python, "-m", "pip", "install", "-r", HOOKS / "requirements.txt"], check=True)
+    for client in args.clients:
+        install(client)

@@ -58,21 +58,7 @@ def typesafe_batch(messages, notes, api_key):
         }
         for index, (_path, content) in enumerate(notes)
     }
-    body = json.dumps(
-        {"model": "jev-latest", "state": {"messages": messages}, "questions": questions}
-    ).encode("utf-8")
-    request = urllib.request.Request(
-        API_URL,
-        data=body,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        method="POST",
-    )
-    context = ssl.create_default_context(cafile=certifi.where())
-    with urllib.request.urlopen(request, timeout=120, context=context) as response:
-        result = json.load(response)
-    answers = result.get("answers")
-    if not isinstance(answers, dict):
-        raise RuntimeError("TypeSafe returned no answers")
+    answers = ask_jev({"messages": messages}, questions, api_key)
     relevant = []
     for index, note in enumerate(notes):
         answer = answers.get(f"note_{index}")
@@ -92,3 +78,22 @@ def typesafe_request(messages, notes, api_key):
         for start in range(0, len(notes), NOTE_BATCH_SIZE)
         for note in typesafe_batch(messages, notes[start:start + NOTE_BATCH_SIZE], api_key)
     ]
+
+
+def ask_jev(state, questions, api_key):
+    body = json.dumps(
+        {"model": "jev-latest", "state": state, "questions": questions}
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        API_URL,
+        data=body,
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    context = ssl.create_default_context(cafile=certifi.where())
+    with urllib.request.urlopen(request, timeout=120, context=context) as response:
+        result = json.load(response)
+    answers = result.get("answers")
+    if not isinstance(answers, dict):
+        raise RuntimeError("TypeSafe returned no answers")
+    return answers

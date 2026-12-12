@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prune Notes"
+  short_description: "Review and consolidate repository notes with Jev"
