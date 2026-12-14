@@ -56,7 +56,7 @@ def main(client, activity):
         if not messages or messages[-1] != {"role": "user", "text": prompt.strip()}:
             messages.append({"role": "user", "text": prompt.strip()})
     activity.update(phase="checking_relevance", message_count=len(messages))
-    relevant = typesafe_request(messages, notes, api_key)
+    relevant, failures = typesafe_request(messages, notes, api_key)
     if relevant:
         save_included_notes(state, already_included | {path.name for path, _ in relevant})
     context = ""
@@ -70,7 +70,9 @@ def main(client, activity):
             "hookEventName": "UserPromptSubmit",
             "additionalContext": context,
         }
-    activity.finish(reason="context_returned" if context else "no_relevant_notes",
+    reason = "context_returned" if context else "no_relevant_notes"
+    activity.finish("partial" if failures else "completed",
+                    reason="batch_failure" if failures else reason, failed_batches=failures,
                     selected_notes=[str(path) for path, _ in relevant],
                     selected_count=len(relevant), context_characters=len(context))
     print(json.dumps(result))

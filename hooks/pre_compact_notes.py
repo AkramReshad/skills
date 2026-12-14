@@ -38,8 +38,12 @@ def main(client, activity):
         activity.finish("skipped", reason="no_conversation_messages")
         hook_result("No user or assistant messages could be extracted from the transcript")
         return
-    created_count = run_note_pass(client, cwd, conversation, activity)
-    activity.finish(reason="notes_created" if created_count else "no_note_creations_reported")
+    changes = run_note_pass(client, cwd, conversation, activity)
+    created_count = len(changes["created_notes"])
+    reason = "notes_created" if created_count else "no_note_creations_reported"
+    failed = bool(changes["failed_batches"])
+    activity.finish("partial" if failed else "completed", reason="batch_failure" if failed else reason,
+                    created_count=created_count, **changes)
     hook_result()
 
 

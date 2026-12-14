@@ -154,7 +154,7 @@ class NotesTests(unittest.TestCase):
         with patch("sys.stdin", stdin), patch("sys.stdout", output), \
              patch.object(retrieval, "state_path", return_value=self.root / "state"), \
              patch.object(retrieval, "typesafe_api_key"), \
-             patch.object(retrieval, "typesafe_request", side_effect=lambda messages, items, key: items):
+             patch.object(retrieval, "typesafe_request", side_effect=lambda messages, items, key: (items, [])):
             retrieval.main(self.client, Mock())
             stdin.seek(0)
             retrieval.main(self.client, Mock())
