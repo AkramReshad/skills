@@ -41,8 +41,10 @@ def main(client, activity):
     changes = run_note_pass(client, cwd, conversation, activity)
     created_count = len(changes["created_notes"])
     reason = "notes_created" if created_count else "no_note_creations_reported"
-    failed = bool(changes["failed_batches"])
-    activity.finish("partial" if failed else "completed", reason="batch_failure" if failed else reason,
+    failed = bool(changes["failed_batches"] or changes["failed_notes"])
+    if failed:
+        reason = "batch_failure" if changes["failed_batches"] else "validation_failure"
+    activity.finish("partial" if failed else "completed", reason=reason,
                     created_count=created_count, **changes)
     hook_result()
 

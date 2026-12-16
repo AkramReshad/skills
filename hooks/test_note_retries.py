@@ -112,3 +112,38 @@ class RetryTests(unittest.TestCase):
         result = note_pass.review(Mock(), self.root, [{"filename": "c.md", "content": "c"}])
         self.assertEqual(result["failed_batches"][0]["phase"], "comparison")
         self.assertEqual(note_pass.snapshot(self.folder), {"a.md": "a", "b.md": "b"})
+
+    def test_exhausted_validation_keeps_successful_notes_and_logs_silently(self):
+        transcript = self.root / "transcript"
+        transcript.touch()
+        event = {"hook_event_name": "PreCompact", "cwd": str(self.root), "transcript_path": str(transcript)}
+        client, activity = Mock(), Mock()
+        client.conversation_from_transcript.return_value = [{"text": "task"}]
+        drafts = [{"filename": f"{n}.md", "content": f"# Title\n- Lesson {n}."} for n in "abc"]
+        client.generate.side_effect = [{"notes": drafts}, drafts[1], drafts[1]]
+        self.open.side_effect = [response({"0": {"type": "choice", "choice": action}})
+                                 for action in ["keep"] * 3 + ["separate"] * 2]
+        good = Mock(returncode=0)
+        bad = Mock(returncode=1, stdout="noun-cluster", stderr="")
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(json.dumps(event))), patch("sys.stdout", output), \
+             patch.object(note_pass.subprocess, "run", side_effect=[good, bad, bad, bad, good]):
+            pre_compact_notes.main(client, activity)
+        self.assertEqual(json.loads(output.getvalue()), {"continue": True})
+        self.assertEqual(activity.finish.call_args.args, ("partial",))
+        details = activity.finish.call_args.kwargs
+        self.assertEqual(details["reason"], "validation_failure")
+        self.assertEqual(details["failed_notes"], [{"filename": "b.md", "error": "noun-cluster"}])
+        self.assertEqual(set(note_pass.snapshot(self.folder)), {"a.md", "c.md"})
+
+    def test_invalid_merge_preserves_both_sources_during_pruning(self):
+        for name in "abc":
+            (self.folder / f"{name}.md").write_text(name)
+        self.open.side_effect = [response({"0": {"type": "choice", "choice": action}})
+                                 for action in ["keep", "keep", "discard", "merge"]]
+        client = Mock()
+        client.generate.return_value = {"content": "missing title"}
+        result = note_pass.review(client, self.root)
+        self.assertEqual(client.generate.call_count, 3)
+        self.assertEqual(result["failed_notes"][0]["filename"], "b.md")
+        self.assertEqual(note_pass.snapshot(self.folder), {"a.md": "a", "b.md": "b"})
