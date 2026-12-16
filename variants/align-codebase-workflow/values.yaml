@@ -1,0 +1,67 @@
+decision_area: |-
+  contract
+discovery_skill: |-
+  improve-codebase-contracts
+discovery_skill_scope: |-
+  contract traces, drift classification, contract discipline, and contract design
+commit_prefix: |-
+  contracts
+verification: |-
+  contract verification
+discovery_evidence: |-
+  code or contract-trace
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, competing sources of truth, shared boundary contracts, and incompatible ownership
+baseline_step: |-
+  Record the baseline contract trace and the drift it shows using the candidate's verification surface.
+baseline_evidence: |-
+  baseline contract trace
+implementer_requirement: |-
+  implement the candidate end to end, remove duplicated definitions the candidate replaces, update affected durable docs, add regression coverage, run the contract verification, and run focused checks
+implementer_evidence: |-
+  exact verification and focused-check commands with key output
+severity_high: |-
+  functional defect, likely regression, broken contract, ownership violation, remaining drift, competing source of truth, false contract claim, or failure to deliver the accepted candidate.
+severity_medium: |-
+  runtime-parse, versioning, documentation, observability, or test weakness with plausible impact.
+invariants: |-
+  - Preserve producer output, domain meaning, and documented ownership unless the accepted candidate explicitly changes them.
+  - Do not accept renamed types, added shared types, or new definitions without verified consumer agreement with real producer output.
+failure_handling: |-
+  - If contract verification does not parse real producer output or compares only hand-written fixtures, revise the verification design before accepting the implementation.
+  - If implementation requires changing producer output, changing domain ownership, or introducing a seam beyond the accepted scope, report the required scope change before proceeding.
+completion_conditions: |-
+  - every targeted consumer agrees with real producer output, verified by contract verification;
+  - producer output, domain meaning, and accepted ownership remain intact;
+  - durable architecture/convention docs reflect implemented contracts and sources of truth where affected;
+kind: |-
+  codebase contract-consistency
+discovery_subject: |-
+  boundary contracts, with their producers and consumers,
+apply_tests: |-
+  Apply the contract-trace, source-of-truth, field, optionality, enum, error-shape, runtime-parse, version, and unused-field tests.
+design_references: |-
+  contracts-design
+implementer_trace: |-
+  Trace the boundary contract, the producer's definition and output, every consumer, callers, and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes, producer output, domain meaning, and accepted ownership. Remove duplicated definitions the candidate replaces. Update affected durable docs and regression coverage.
+implementer_report: |-
+  Report exact commands and key output, including evidence that each targeted consumer parses real producer output and agrees field by field.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, boundary contract, drift evidence, source of truth, preserved producer output and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that replaced definitions are removed and that the verification parses real producer output with the consumer's schema or parser.
+rebuttal_evidence: |-
+  code/test/contract-trace
+preserved: |-
+  producer output, domain meaning, accepted ownership
+closure_confirmation: |-
+  Confirm every targeted consumer still agrees with real producer output.
+candidate_fields: |-
+  - boundary contract, producer, consumers, drift category, and evidence;
+  - proposed consumer correction and source of truth;
+  - preserved producer output and ownership;
+  - contract verification and test impact;
+record_fields: |-
+  Boundary contract: [CONTRACT]
+  Drift and category: [DRIFT + CATEGORY]
+  Baseline contract trace: [EVIDENCE]

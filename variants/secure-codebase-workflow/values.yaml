@@ -1,0 +1,71 @@
+decision_area: |-
+  security
+discovery_skill: |-
+  improve-codebase-security
+discovery_skill_scope: |-
+  policy interpretation, control ownership, and security regression testing
+commit_prefix: |-
+  security
+verification: |-
+  security regression tests
+discovery_evidence: |-
+  policy and code
+reconcile_list: |-
+  shared enforcement points, policy ownership, overlapping tests, and dependencies between controls
+baseline_step: |-
+  Record the established policy, current control and test coverage, and observed outcomes for restricted and permitted cases using the candidate's isolated verification plan. Mark unavailable results pending in the baseline and implementer prompt. Require the implementer to supply them against unchanged baseline code before production edits. Record those results before review.
+baseline_evidence: |-
+  policy, control, coverage and baseline results
+implementer_requirement: |-
+  implement the accepted control or coverage change, verify both outcomes with existing or new assertions in one or more tests, run the security regression tests and focused checks, and update affected durable documentation
+implementer_evidence: |-
+  exact safe commands, sanitized baseline and final outcomes for both cases, and focused-check results
+severity_high: |-
+  weakened enforcement, broken authorized use, or failure to deliver the accepted protection.
+severity_medium: |-
+  plausible regression from incomplete coverage, configuration drift, or misleading audit evidence.
+invariants: |-
+  - Preserve policy ownership, authorized behaviour, existing protections and required audit events. Never infer new permissions or restrictions from a proposed change.
+  - Use repository artifacts and isolated local tests with synthetic data. Exclude live probing, external services and real credentials from security verification.
+  - Keep sensitive values out of all artifacts, including prompts, command arguments, manifests, logs, diffs and reports. Refer to controls by file and symbol.
+  - Before every handoff, including review and closure, provide paths and sanitized evidence. For sensitive changes, replace raw patches with locally redacted diffs covering additions, deletions and context. Reviewers verify the change locally with output filtered before display.
+  - Check repository-supplied commands, including the full gate, for isolation and safe output before execution. If a required command would expose sensitive values or require live access, pause for an approved safe verification plan. Apply these constraints to every agent, including gate repair.
+failure_handling: |-
+  - If the policy is ambiguous or the change needs a new policy decision, pause the run before integration, retain the candidate worktree and status, and ask the user for the missing decision. On clarification, revise the entry and restart the candidate cycle with a fresh implementer using the recorded baseline. Preserve existing work.
+  - If the baseline already meets policy, revisit the candidate. A coverage-only candidate must establish a missing assertion and leave production behaviour unchanged.
+  - If tests bypass the real control, pass for an unrelated reason, or cannot run in isolation, revise verification before proceeding.
+completion_conditions: |-
+  - every targeted control satisfies its established policy in the restricted case and preserves the permitted case, including observable effects;
+  - regression tests exercise the actual enforcement point and all recorded evidence is sanitized;
+kind: |-
+  codebase security
+discovery_subject: |-
+  established security policies and controls
+apply_tests: |-
+  Apply SECURITY.md to repository artifacts and isolated local fixtures only. Use synthetic data, omit sensitive values from every artifact, and never probe live systems. During workflow discovery, record decisions in the manifest without starting the interactive design discussion.
+design_references: |-
+  SECURITY.md and SECURITY-DESIGN.md
+implementer_trace: |-
+  Identify the policy source, control owner, supported callers, configuration and observable effects.
+implementer_rules: |-
+  Preserve unrelated changes, authorized behaviour and existing safeguards. Run new cases against the baseline before production edits. Keep coverage-only changes confined to tests, fixtures and affected documentation. Stop if policy needs clarification.
+implementer_report: |-
+  Give safe commands and sanitized before/after results for restricted and permitted cases, including effects and focused checks.
+reviewer_verification: |-
+  Compare the diff to the cited policy and baseline. Verify both outcomes through the real control, allowing existing tests or a single test with both assertions. Check that fixtures and evidence contain only synthetic values. Use isolated local checks only and filter sensitive output before display, including removed lines.
+rebuttal_evidence: |-
+  sanitized policy, code or test
+preserved: |-
+  the established policy, existing safeguards, authorized behaviour, evidence redaction and test isolation
+closure_confirmation: |-
+  Confirm both cases still exercise the control and preserve the required effects. Filter sensitive output before display and keep checks isolated.
+candidate_fields: |-
+  - policy source, protected resource or data, and required behaviour;
+  - control owner, enforcement point and affected callers;
+  - control or coverage gap, evidence and impact;
+  - proposed outcome, scope and preserved behaviour;
+  - isolated restricted and permitted cases, expected effects and verification command or method;
+record_fields: |-
+  Policy and enforcement point: [SOURCE + SYMBOL]
+  Gap and impact: [CONTROL OR COVERAGE + EFFECT]
+  Baseline restricted and permitted cases: [SANITIZED RESULTS]

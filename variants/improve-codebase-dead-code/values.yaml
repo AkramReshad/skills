@@ -1,0 +1,38 @@
+opportunity_kind: |-
+  dead-code
+subject: |-
+  dead code
+named_thing: |-
+  element or flow
+friction: |-
+  dead code
+proposal_hold: |-
+  Do NOT propose implementation details yet.
+design_tree: |-
+  element, entry points, static and dynamic references, flags, dead closure, invariants, and verification
+naming_subject: null
+review_kind: |-
+  dead-code
+extra_reading: null
+exploration_questions: |-
+  - Which files, exports, or functions have no remaining importers or callers?
+  - Which branches depend on conditions that can never be true on any live path?
+  - Which flags are permanently on or off in every environment?
+  - Which elements are referenced only by their own tests?
+  - Which aliases, shims, wrappers, or compatibility paths have lost their last user?
+  - Which routes, jobs, commands, or handlers are defined but never registered or scheduled?
+  - Which configuration keys, constants, or types does nothing read?
+exploration_method: |-
+  Start from tool output. Inspect the repository for configured dead-code analysis and use it. If none exists, choose the best analyzer for the repository's languages and run it without adding it to the project's dependencies or configuration. Treat analyzer output as candidates, not proof. Explore for what analyzers cannot see: dynamic references, cross-language references, consumers outside the repository, and settled flags.
+
+  Apply the **reachability**, **reference**, **condition**, **flag**, **test-only**, **dynamic-reference**, and **residue** tests in [DEAD-CODE.md](DEAD-CODE.md). Require a concrete reachability trace; unfamiliar code or low usage alone is not a candidate. Trace entry points, references, and dynamic lookups before declaring an element dead.
+candidate_fields: |-
+  - **Element** — what would be removed and its dead closure
+  - **Problem** — why no live entry point reaches it
+  - **Evidence** — missing references, impossible conditions, settled flag values, and the dynamic-reference search
+  - **Solution** — plain English description of what would change
+  - **Benefits** — explained in terms of code no longer read, maintained, built, or tested
+  - **Verification** — how the removal and preserved live behaviour would be checked
+durable_rule: null
+design_alternatives: |-
+  - **Want to explore alternative removal designs for the chosen element?** See [DEAD-CODE-DESIGN.md](DEAD-CODE-DESIGN.md).

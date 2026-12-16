@@ -1,0 +1,126 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["jinja2==3.1.6", "ruamel.yaml==0.18.16"]
+# ///
+
+"""Compile codebase skills and check the committed installation tree."""
+
+import argparse
+import re
+import tempfile
+from pathlib import Path
+
+from jinja2 import Environment, StrictUndefined, meta
+from ruamel.yaml import YAML
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "generated"
+YAML_READER = YAML(typ="safe", pure=True)
+ENV = Environment(undefined=StrictUndefined, trim_blocks=True, keep_trailing_newline=True)
+
+
+def templates(family):
+    directory = ROOT / "templates" / family
+    files = {}
+    keys = set()
+    for path in sorted(directory.rglob("*.j2")):
+        source = path.read_text(encoding="utf-8")
+        keys.update(meta.find_undeclared_variables(ENV.parse(source)))
+        files[path.relative_to(directory).with_suffix("")] = ENV.from_string(source)
+    return files, keys
+
+
+def render(source, files, keys, subjects):
+    values = YAML_READER.load(source / "values.yaml")
+    if keys != values.keys():
+        missing = sorted(keys - values.keys())
+        unknown = sorted(values.keys() - keys)
+        raise SystemExit(f"{source.name}: missing {missing}, unknown {unknown}")
+    if "discovery_skill" in keys and values["discovery_skill"] not in subjects:
+        raise SystemExit(f"{source.name}: invalid discovery_skill")
+    for name, value in values.items():
+        if value is None:
+            # Optional values must be guarded in the template.
+            values[name] = ENV.undefined(name=name)
+        elif not isinstance(value, str) or not value.strip():
+            raise SystemExit(f"{source.name}: invalid value for {name}")
+
+    for path, template in files.items():
+        body = template.render(values)
+        if path == Path("SKILL.md"):
+            intro = (source / "intro.md").read_text(encoding="utf-8")
+            body = intro.rstrip() + "\n\n" + body
+        yield path, body
+
+
+def compile_skills():
+    families = {name: templates(name) for name in ("codebase-workflow", "improve-codebase")}
+    result = {}
+    sources = sorted(p for p in (ROOT / "variants").iterdir() if p.is_dir())
+    subjects = {p.name for p in sources if p.name.startswith("improve-codebase-")}
+    for source in sources:
+        name = source.name
+        assets = {
+            path.relative_to(source): path.read_text(encoding="utf-8")
+            for path in source.rglob("*")
+            if path.is_file() and path.suffix in {".md", ".yaml"} and path.name not in {"intro.md", "values.yaml"}
+        }
+        if name not in {"repair-codebase-workflow", "improve-codebase-quality"}:
+            family = "codebase-workflow" if name.endswith("-workflow") else "improve-codebase"
+            for path, body in render(source, *families[family], subjects):
+                if path in assets:
+                    raise SystemExit(f"{name}: asset shadows template {path}")
+                assets[path] = body
+
+        entry = assets[Path("SKILL.md")]
+        header = re.match(r"---\n(.*?)\n---\n", entry, re.DOTALL)
+        if not header:
+            raise SystemExit(f"{name}: invalid front matter")
+        metadata = YAML_READER.load(header[1])
+        description = metadata.get("description")
+        if not isinstance(description, str) or not description.strip():
+            raise SystemExit(f"{name}: missing description")
+        config = YAML_READER.load(assets[Path("agents/openai.yaml")])
+        if metadata["name"] != name or config["policy"]["allow_implicit_invocation"] is not False:
+            raise SystemExit(f"{name}: incorrect name or implicit invocation enabled")
+        for path, body in assets.items():
+            if re.search(r"<<[^<>\n]+>>|\{\{|\{%|\{#", body):
+                raise SystemExit(f"{name}/{path}: unresolved template syntax")
+            result[OUTPUT / name / path] = body.encode("utf-8")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="fail on stale files without writing")
+    args = parser.parse_args()
+    for tree in (ROOT / "templates", ROOT / "variants", OUTPUT):
+        if tree.is_symlink():
+            raise SystemExit(f"Unexpected symlink: {tree}")
+        for path in tree.rglob("*"):
+            if path.is_symlink():
+                raise SystemExit(f"Unexpected symlink: {path}")
+    expected = compile_skills()
+    if not expected:
+        raise SystemExit("No skills found")
+    stale = {p for p in OUTPUT.rglob("*") if p.is_file() and p.name != ".DS_Store"} - expected.keys()
+    for path, content in expected.items():
+        if path.is_file() and path.read_bytes() == content:
+            continue
+        if args.check:
+            stale.add(path)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=path.parent) as temp:
+                staged = Path(temp) / path.name
+                staged.write_bytes(content)
+                staged.replace(path)
+    if stale:
+        paths = "\n".join(str(p.relative_to(ROOT)) for p in sorted(stale))
+        raise SystemExit(f"Rebuild with scripts/build-skills and remove obsolete outputs:\n{paths}")
+    print(f"{len(expected)} files {'checked' if args.check else 'built'}")
+
+
+if __name__ == "__main__":
+    main()

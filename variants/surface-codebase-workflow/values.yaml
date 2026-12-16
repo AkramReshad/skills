@@ -1,0 +1,67 @@
+decision_area: |-
+  error-handling
+discovery_skill: |-
+  improve-codebase-error-handling
+discovery_skill_scope: |-
+  failure walkthroughs, defect classification, handling discipline, and handling design
+commit_prefix: |-
+  error-handling
+verification: |-
+  failure-injection verification
+discovery_evidence: |-
+  code or failure-walkthrough
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, competing error shapes, shared failure paths, and incompatible ownership
+baseline_step: |-
+  Record the baseline failure walkthrough and what the observer receives using the candidate's verification surface.
+baseline_evidence: |-
+  baseline failure walkthrough
+implementer_requirement: |-
+  implement the candidate end to end, remove handlers the candidate replaces, update affected durable docs, add regression coverage, run the failure-injection verification, and run focused checks
+implementer_evidence: |-
+  exact verification and focused-check commands with key output
+severity_high: |-
+  functional defect, likely regression, broken contract, ownership violation, silent failure, lost cause, false error-handling claim, or failure to deliver the accepted candidate.
+severity_medium: |-
+  error-shape consistency, documentation, observability, or test weakness with plausible impact.
+invariants: |-
+  - Preserve success-path behaviour, domain meaning, and documented ownership unless the accepted candidate explicitly changes them.
+  - Do not accept added handlers, logging, or new error types without verified explicit failure surfacing at the observer.
+failure_handling: |-
+  - If failure-injection verification cannot trigger the failure at its origin or asserts only handler internals, revise the verification design before accepting the implementation.
+  - If implementation requires changing domain ownership, introducing a seam, or changing success-path behaviour beyond the accepted scope, report the required scope change before proceeding.
+completion_conditions: |-
+  - every targeted failure reaches its observer explicitly, in the standard error shape, with its cause, verified by failure injection;
+  - success-path behaviour, domain meaning, and accepted ownership remain intact;
+  - durable architecture/convention docs reflect implemented error contracts where affected;
+kind: |-
+  codebase error-handling
+discovery_subject: |-
+  failure paths, from origin through handlers to observer,
+apply_tests: |-
+  Apply the failure-walkthrough, substitution, cause, shape, ownership, catch-scope, fallback, and partial-result tests.
+design_references: |-
+  error-handling-design
+implementer_trace: |-
+  Trace the failure path, origin, handlers, observer, callers, and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes, success-path behaviour, domain meaning, and accepted ownership. Remove handlers the candidate replaces. Update affected durable docs and regression coverage.
+implementer_report: |-
+  Report exact commands and key output, including evidence that the injected failure reaches its observer explicitly, in the standard error shape, with its cause.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, failure path, defect evidence, owning layer, error shape, cause preservation, preserved success-path behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that replaced handlers are removed and that the verification injects the failure at its origin and asserts what the observer receives.
+rebuttal_evidence: |-
+  code/test/failure-walkthrough
+preserved: |-
+  success-path behaviour, domain meaning, accepted ownership
+closure_confirmation: |-
+  Confirm the targeted failure still reaches its observer explicitly, in the standard error shape, with its cause.
+candidate_fields: |-
+  - failure path, current observer outcome, defect category, and evidence;
+  - proposed handling change, owning layer, and error shape;
+  - preserved success-path behaviour and ownership;
+  - failure-injection verification and test impact;
+record_fields: |-
+  Failure path: [PATH]
+  Defect and category: [DEFECT + CATEGORY]
+  Baseline failure walkthrough: [EVIDENCE]

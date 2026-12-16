@@ -1,0 +1,35 @@
+opportunity_kind: |-
+  ergonomics
+subject: |-
+  ergonomics
+named_thing: |-
+  location or usage path
+friction: |-
+  friction
+proposal_hold: |-
+  Do NOT propose detailed organization or usage designs yet.
+design_tree: |-
+  representative tasks, constraints, current organization or usage, the canonical path, convenience, what behaviour and ownership survive
+naming_subject: |-
+  a canonical location or usage path
+review_kind: |-
+  ergonomics
+extra_reading: null
+exploration_questions: |-
+  - Where does finding one concept require bouncing between surprising locations or unrelated names?
+  - Where do multiple files, exports, or import paths appear equally canonical?
+  - Where do common tasks require repeated setup, arguments, conversions, or sequencing that do not express intent?
+  - Where are callers forced to understand or choose details irrelevant to the common task?
+  - Where do helpers, fixtures, builders, commands, or configuration surfaces make correct usage hard to discover?
+  - Which routine changes require unnecessary context switches or edits across unrelated files?
+exploration_method: |-
+  Apply the **task walkthrough**, **canonical-path**, **organization**, **discoverability**, **ceremony**, **choice**, **common-path**, and **residue** tests in [ERGONOMICS.md](ERGONOMICS.md). Require concrete friction in representative tasks; aesthetic preference alone is not a candidate.
+candidate_fields: |-
+  - **Task** — which representative developer action pays the friction
+  - **Problem** — why the current organization or usage surface causes friction
+  - **Solution** — plain English description of what would change
+  - **Benefits** — explained in terms of organization, convenience, discoverability, ceremony, and cognitive load
+  - **Verification** — how task simplification and preserved behaviour would be checked
+durable_rule: null
+design_alternatives: |-
+  - **Want to explore alternative organization or usage designs for the chosen candidate?** See [ERGONOMIC-DESIGN.md](ERGONOMIC-DESIGN.md).

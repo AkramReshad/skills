@@ -1,0 +1,68 @@
+decision_area: |-
+  readability
+discovery_skill: |-
+  improve-codebase-readability
+discovery_skill_scope: |-
+  reading walkthroughs, responsibilities, state, ordering, contracts, invariants, and verification design
+commit_prefix: |-
+  readability
+verification: |-
+  reading-task verification
+discovery_evidence: |-
+  code or reading-walkthrough
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, shared reading paths, and incompatible ownership
+baseline_step: |-
+  Record the baseline reading walkthrough and its friction evidence using the candidate's verification surface. Include relevant callers and helpers.
+baseline_evidence: |-
+  baseline reading walkthrough
+implementer_requirement: |-
+  implement the candidate end to end, update affected durable docs, add regression coverage where behavioural invariants lack protection, run the reading-task verification, and run focused checks
+implementer_evidence: |-
+  a before-and-after reading walkthrough with code references, plus exact focused-check commands and key output
+severity_high: |-
+  functional defect, likely regression, broken contract, ownership violation, material readability regression, or failure to deliver the accepted candidate.
+severity_medium: |-
+  cognitive-load, navigation, contract, documentation, observability, or test weakness with plausible impact.
+invariants: |-
+  - Preserve runtime behaviour, domain meaning, and documented ownership unless the user explicitly accepts a broader change.
+  - Do not accept aesthetic preference, file movement, helper addition, or line-count reduction without demonstrated improvement in the complete reading task.
+  - Report readability evidence and correctness evidence separately. Use the before-and-after reading walkthrough to assess comprehension and focused checks and the final full gate to verify preserved behaviour.
+failure_handling: |-
+  - If reading-task verification does not establish improved comprehension or relies on a brittle syntax/line-count assertion, revise the verification design before accepting the implementation.
+  - If implementation requires changing domain ownership, introducing a seam, or changing runtime behaviour beyond the accepted scope, report the required scope change before proceeding.
+completion_conditions: |-
+  - the same reading task has a demonstrated improvement in comprehension, accounting for added calls, contracts, and navigation;
+  - runtime behaviour, domain meaning, and accepted ownership remain intact;
+  - durable architecture/convention docs reflect implemented contracts where affected;
+kind: |-
+  codebase readability
+discovery_subject: |-
+  major reading tasks and code paths
+apply_tests: |-
+  Apply the change-context, reading-walkthrough, responsibility, state, ordering, abstraction-level, naming, and extraction tests.
+design_references: |-
+  readability-design
+implementer_trace: |-
+  Trace the reading task, current implementation, callers, helpers, and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes, runtime behaviour, domain meaning, and accepted ownership. Update affected durable docs and add regression coverage where behavioural invariants lack protection. Walk the same reading task before and after the change, including relevant callers and helpers.
+implementer_report: |-
+  Report the reading walkthrough with code references separately from exact focused-check commands and key output. Explain how the reading task became easier, accounting for added calls, contracts, and navigation.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, reading task, friction evidence, preserved behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Repeat the reading task against the baseline and final code. Assess the claimed improvement yourself, including added calls, contracts, and navigation. Verify that the walkthrough addresses the identified friction and that correctness evidence protects the preserved behaviour.
+rebuttal_evidence: |-
+  code/test/reading-walkthrough
+preserved: |-
+  runtime behaviour, domain meaning, accepted ownership
+closure_confirmation: |-
+  Confirm the readability improvement still holds for the complete reading task.
+candidate_fields: |-
+  - reading task, current reading walkthrough, friction category, and evidence;
+  - proposed readability improvement and the context it would make easier to understand;
+  - preserved behaviour and ownership;
+  - reading-task verification and test impact;
+record_fields: |-
+  Reading task: [TASK]
+  Friction and category: [FRICTION + CATEGORY]
+  Baseline reading walkthrough: [EVIDENCE]

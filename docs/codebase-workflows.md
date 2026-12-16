@@ -1,29 +1,21 @@
 # Codebase Workflow Skills
 
-How the codebase improvement skills are split between shared skills and the skills that vary by subject.
+The installer links committed skills from `generated/`. Each workflow contains its full instructions, prompt contracts and manifest template. It delegates discovery to the named sibling skill. Bracketed fields such as `[DOMAIN]` still take facts from the current run.
 
-## Layout
+## Sources
 
-| Skill | Role |
-| --- | --- |
-| `codebase-workflow` | Shared workflow: per-domain discovery into an opportunity manifest, reconciliation, parallel-worktree implementation, review, resolution, closure, scoped commits, and one full gate. Holds the shared prompt contracts in `references/agent-prompts.md`. |
-| `<variant>-codebase-workflow` | Variant of `codebase-workflow`: align, clarify, cover, deepen, optimize, prune, secure, streamline, surface, tighten. Holds only variant values. |
-| `repair-codebase-workflow` | Standalone workflow. It does not use `codebase-workflow`. |
-| `improve-codebase` | Shared discovery process: explore, present candidates, grilling loop. |
-| `improve-codebase-<subject>` | Subject of `improve-codebase`: architecture, contracts, coverage, dead-code, ergonomics, error-handling, performance, readability, security, typing. Holds the glossary, principles, subject values, and reference files such as `LANGUAGE.md`. |
-| `improve-codebase-quality` | Standalone discovery skill used by `repair-codebase-workflow`. It does not use `improve-codebase`. |
+- `templates/codebase-workflow/` holds the shared workflow, prompts and manifest.
+- `templates/improve-codebase/` holds the shared discovery process.
+- `variants/<skill>/` holds the skill's front matter and introduction in `intro.md`, template values in `values.yaml`, client metadata and reference files.
+- `repair-codebase-workflow` and `improve-codebase-quality` have standalone sources under `variants/`. The build copies both unchanged.
 
-Each variant workflow names one subject skill as its discovery skill. `repair-codebase-workflow` uses `improve-codebase-quality`.
+## Build and verify
 
-## Placeholders
+Edit the sources, run `scripts/build-skills` with uv and commit the changed sources and generated files together. The script declares its build dependencies inline. Installation only needs the checkout and Bash.
 
-A shared skill marks every subject-specific part with a `<<placeholder>>`. The variant or subject skill that invokes it defines a value for each one.
+The build requires exactly the keys referenced by each family's Jinja templates. Use YAML block scalars for Markdown and `null` for optional text. Guard optional clauses with `{% if field is defined %}` and include punctuation and line breaks inside the guard. List values include their own Markdown bullets.
 
-- A variant workflow defines workflow values in its `SKILL.md` and prompt values in `references/variant-prompts.md`.
-- A subject skill defines its values in its `SKILL.md`.
-- A value of `none` removes the clause, list item, prompt line, or step that contains the placeholder. `deepen-codebase-workflow` uses this for verification and baseline evidence, which it does not have.
-
-The shared skills are not invoked directly. Each states that it runs only when a variant or subject skill directs an agent to it.
+Run `scripts/build-skills --check` to compare the expected files with the committed directory without writing. Remove obsolete outputs after reviewing the paths. CI runs this check and `python3 scripts/test-codebase-skills.py`.
 
 ## Working folder
 
@@ -47,8 +39,6 @@ Precedence, highest first: the user's prompt when invoking the workflow, the rep
 
 ## Adding a variant workflow
 
-1. Create or choose the `improve-codebase-<subject>` skill it discovers with.
-2. Create `<variant>-codebase-workflow/SKILL.md` with the variant values and `references/variant-prompts.md` with the prompt values. Define every placeholder the shared files use.
-3. Run `scripts/link-skills`.
-
-Change shared behaviour in `codebase-workflow` or `improve-codebase`. Add a placeholder only when variants need different text at that point.
+1. Create or choose the discovery skill under `variants/improve-codebase-<subject>/`.
+2. Copy a sibling workflow source into `variants/<verb>-codebase-workflow/`. Update the name, introduction, metadata and values, including the discovery skill and commit prefix.
+3. Run `scripts/build-skills`, inspect the generated diff and run `scripts/link-skills` for the desired clients.

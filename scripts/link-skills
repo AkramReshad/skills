@@ -4,12 +4,13 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: scripts/link-skills [--adopt] [--dry-run] [codex] [claude] [agent] [agents]
+Usage: scripts/link-skills [--adopt] [--dry-run] [--migrate-only] [codex] [claude] [agent] [agents]
 
 Create one symlink per repository skill in the selected personal skill directories.
 With no targets, links into all four supported directories.
 
   --adopt    Move existing entries to a timestamped backup before linking.
+  --migrate-only  Update existing codebase skill links from this checkout only.
   --dry-run  Print the operations without changing the filesystem.
 EOF
 }
@@ -17,12 +18,16 @@ EOF
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 adopt=0
 dry_run=0
+migrate_only=0
 targets=()
 
 while (($#)); do
   case "$1" in
     --adopt)
       adopt=1
+      ;;
+    --migrate-only)
+      migrate_only=1
       ;;
     --dry-run)
       dry_run=1
@@ -76,19 +81,31 @@ run() {
 
 backup_root="${SKILLS_BACKUP_ROOT:-$HOME/.skill-backups}/$(date +%Y%m%d-%H%M%S)-$$"
 linked=0
+removed=0
 unchanged=0
 conflicts=0
 shopt -s nullglob
-skill_files=("$repo_root"/*/SKILL.md)
+generated=("$repo_root"/generated/*/SKILL.md)
+skill_files=("$repo_root"/*/SKILL.md "${generated[@]}")
 
-if ((${#skill_files[@]} == 0)); then
-  printf 'No skills found in %s\n' "$repo_root" >&2
+if ((${#generated[@]} == 0)); then
+  printf 'No generated skills found in %s. Run scripts/build-skills.\n' "$repo_root" >&2
   exit 1
 fi
 
 for target in "${targets[@]}"; do
   destination_root="$(target_path "$target")"
-  run mkdir -p "$destination_root"
+  if (( ! migrate_only )); then
+    run mkdir -p "$destination_root"
+  fi
+
+  for retired in codebase-workflow improve-codebase; do
+    destination="$destination_root/$retired"
+    if [[ -L "$destination" && "$(readlink "$destination")" == "$repo_root/$retired" ]]; then
+      run unlink "$destination"
+      ((removed += 1))
+    fi
+  done
 
   for skill_file in "${skill_files[@]}"; do
     skill_dir="${skill_file%/SKILL.md}"
@@ -97,10 +114,32 @@ for target in "${targets[@]}"; do
 
     if [[ -L "$destination" ]]; then
       existing_link="$(readlink "$destination")"
+      if [[ "$skill_dir" == "$repo_root/generated/"* && "$existing_link" == "$repo_root/$skill_name" ]]; then
+        if (( dry_run )); then
+          printf 'DRY RUN: replace %q -> %q\n' "$destination" "$skill_dir"
+        else
+          (
+            temp="$(mktemp -d "$destination_root/.migrate.XXXXXXXX")"
+            trap 'if [[ -L "$temp/link" ]]; then unlink "$temp/link"; fi; rmdir "$temp"' EXIT
+            ln -s "$skill_dir" "$temp/link"
+            case "$OSTYPE" in
+              darwin*|*bsd*) mv -fh "$temp/link" "$destination" ;;
+              *) mv -fT "$temp/link" "$destination" ;;
+            esac
+          )
+        fi
+        ((linked += 1))
+        continue
+      fi
+      if (( migrate_only )); then
+        continue
+      fi
       if [[ "$existing_link" == "$skill_dir" ]]; then
         ((unchanged += 1))
         continue
       fi
+    elif (( migrate_only )); then
+      continue
     elif [[ ! -e "$destination" ]]; then
       run ln -s "$skill_dir" "$destination"
       ((linked += 1))
@@ -121,7 +160,7 @@ for target in "${targets[@]}"; do
   done
 done
 
-printf 'Linked: %d; already linked: %d; conflicts: %d\n' "$linked" "$unchanged" "$conflicts"
+printf 'Linked: %d; already linked: %d; conflicts: %d; retired: %d\n' "$linked" "$unchanged" "$conflicts" "$removed"
 if ((adopt && linked > 0)); then
   printf 'Backups, when needed: %s\n' "$backup_root"
 fi

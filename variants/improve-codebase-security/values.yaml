@@ -1,0 +1,36 @@
+opportunity_kind: |-
+  security
+subject: |-
+  security controls
+named_thing: |-
+  protected resource or action
+friction: |-
+  policy conflict
+proposal_hold: |-
+  Hold implementation details until the user selects a candidate.
+design_tree: |-
+  policy authority, protected resource, enforcement point, allowed use, failure behaviour, observable effects and verification
+naming_subject: |-
+  a protected resource or action
+review_kind: |-
+  security
+extra_reading: |-
+  - Repository security policies, data classifications, threat models and relevant operational runbooks
+exploration_questions: |-
+  - Which component owns identity, permission and tenant decisions for each protected action?
+  - How do existing controls preserve data classification across storage, responses, logs and audit events?
+  - Which configuration defaults, service permissions and build settings implement documented restrictions?
+  - What must happen when policy inputs are missing or a required control is unavailable?
+  - Which assertions verify the protected effect and continued authorized use?
+exploration_method: |-
+  Apply [SECURITY.md](SECURITY.md) to the scoped repository artifacts. Use isolated synthetic fixtures only. Keep sensitive values out of all evidence. Rank confirmed candidates by impact, affected scope and strength of evidence.
+candidate_fields: |-
+  - **Policy** — source, protected resource and required outcome
+  - **Control** — owner, enforcement point and affected callers
+  - **Evidence** — control or coverage gap, concrete references and impact
+  - **Outcome** — proposed improvement and behaviour to preserve
+  - **Verification** — paired cases and observable effects
+durable_rule: |-
+  - **Clarifying an accepted security policy?** Record its owner, scope and required effects in the repository's existing policy location only when authorized.
+design_alternatives: |-
+  - **Exploring alternative controls?** Use [SECURITY-DESIGN.md](SECURITY-DESIGN.md).

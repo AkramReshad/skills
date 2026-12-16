@@ -1,0 +1,68 @@
+decision_area: |-
+  coverage
+discovery_skill: |-
+  improve-codebase-coverage
+discovery_skill_scope: |-
+  contract walkthroughs, gap classification, coverage discipline, and test design
+commit_prefix: |-
+  coverage
+verification: |-
+  mutation verification
+discovery_evidence: |-
+  code or contract-walkthrough
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, shared test modules, shared fixtures, and incompatible ownership
+baseline_step: |-
+  Record the baseline contract walkthrough and the mutations existing tests miss using the candidate's verification surface.
+baseline_evidence: |-
+  baseline contract walkthrough
+implementer_requirement: |-
+  implement the candidate end to end, replace weak or misplaced tests the candidate names, update affected durable docs, run the mutation verification, and run focused checks
+implementer_evidence: |-
+  exact verification and focused-check commands with key output
+severity_high: |-
+  functional defect, likely regression, broken contract, ownership violation, production code change, test that passes under mutation, test that locks in a defect, false coverage claim, or failure to deliver the accepted candidate.
+severity_medium: |-
+  brittleness, test-surface, fixture, documentation, or test-runtime weakness with plausible impact.
+invariants: |-
+  - Preserve production behaviour, domain meaning, and documented ownership. Change no production code.
+  - Do not accept added tests, raised coverage percentages, or repeated assertions without verified mutation detection.
+failure_handling: |-
+  - If mutation verification cannot mutate the covered contract or a new test passes under mutation, revise the verification design before accepting the implementation.
+  - If current behaviour appears defective, report it instead of locking it in with a test.
+  - If testing the contract requires changing production code, domain ownership, or introducing a seam, report the required scope change before proceeding.
+completion_conditions: |-
+  - every targeted contract has a test that passes on current code and fails when the contract is mutated;
+  - production behaviour, domain meaning, and accepted ownership remain intact;
+  - durable architecture/convention docs reflect implemented test conventions where affected;
+kind: |-
+  codebase coverage
+discovery_subject: |-
+  contracts, from its interfaces and the callers that rely on them,
+apply_tests: |-
+  Apply the contract-walkthrough, mutation, caller-reliance, edge, error-mode, regression, assertion-strength, and interface-surface tests.
+design_references: |-
+  coverage-design
+implementer_trace: |-
+  Trace the contract, its interface, callers, and existing tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes, production behaviour, domain meaning, and accepted ownership. Do not change production code. Replace weak or misplaced tests the candidate names. Update affected durable docs. If current behaviour appears defective, stop and report it instead of locking it in with a test.
+implementer_report: |-
+  Report exact commands and key output, including evidence that each new test passes on current code and fails when its contract is mutated.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, contract, gap evidence, test surface, mutations caught, preserved production behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that production code is unchanged, replaced tests are removed, and each new test fails when its contract is mutated.
+rebuttal_evidence: |-
+  code/test/mutation
+preserved: |-
+  production behaviour, domain meaning, accepted ownership
+closure_confirmation: |-
+  Confirm each new test still passes on current code and fails when its contract is mutated.
+candidate_fields: |-
+  - contract, callers relying on it, gap category, and evidence;
+  - proposed tests, test surface, and the mutations they catch;
+  - preserved production behaviour and ownership;
+  - mutation verification and test impact;
+record_fields: |-
+  Contract: [CONTRACT]
+  Gap and category: [GAP + CATEGORY]
+  Baseline contract walkthrough: [EVIDENCE]

@@ -1,0 +1,39 @@
+opportunity_kind: |-
+  coverage
+subject: |-
+  coverage
+named_thing: |-
+  contract or flow
+friction: |-
+  coverage gap
+proposal_hold: |-
+  Do NOT propose implementation details yet.
+design_tree: |-
+  contract, callers, test surface, edge cases, error modes, mutations, and verification
+naming_subject: |-
+  a contract
+review_kind: |-
+  coverage
+extra_reading: null
+exploration_questions: |-
+  - Which behaviours do callers rely on that no test exercises?
+  - Where would a changed result, effect, or ordering pass every existing test?
+  - Which error modes, rejections, or fallbacks have no test?
+  - Which boundaries — empty, maximum, missing, duplicate, time, or precision edges — lack coverage?
+  - Which fixed defects have no regression test?
+  - Where do tests run code but make no assertion that could fail?
+  - Where do tests reach past the interface into internals, leaving the caller's contract untested?
+exploration_method: |-
+  Start from tool output. Inspect the repository for configured coverage and mutation testing and use them. If none exists, choose the best tools for the repository's languages and run them without adding them to the project's dependencies or configuration. Treat uncovered code and surviving mutants as candidates, not proof. Explore for what these tools cannot see: executed code whose behaviour no assertion checks, and contracts callers rely on across modules.
+
+  Apply the **contract-walkthrough**, **mutation**, **caller-reliance**, **edge**, **error-mode**, **regression**, **assertion-strength**, and **interface-surface** tests in [COVERAGE.md](COVERAGE.md). Require a concrete contract a caller relies on; a coverage percentage or an unexecuted line alone is not a candidate. Trace callers and existing tests before declaring a gap.
+candidate_fields: |-
+  - **Contract** — the behaviour callers rely on and the callers that rely on it
+  - **Problem** — which mutation of the contract would pass every existing test
+  - **Evidence** — concrete callers, existing tests, and the mutation that survives them
+  - **Solution** — plain English description of what would change
+  - **Benefits** — explained in terms of contracts protected and mutations caught
+  - **Verification** — how each new test would be shown to pass on current code and fail under mutation
+durable_rule: null
+design_alternatives: |-
+  - **Want to explore alternative test designs for the chosen contract?** See [COVERAGE-DESIGN.md](COVERAGE-DESIGN.md).

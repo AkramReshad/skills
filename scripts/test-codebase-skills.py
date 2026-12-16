@@ -1,0 +1,144 @@
+"""Exercise the compiler and installer against temporary copies of the skill sources."""
+
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SkillTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        for folder in ("variants", "templates"):
+            shutil.copytree(ROOT / folder, self.root / folder)
+        self.scripts = self.root / "scripts"
+        self.scripts.mkdir()
+        for script in ("build-skills", "link-skills"):
+            shutil.copy2(ROOT / "scripts" / script, self.scripts)
+        self.output = self.root / "generated"
+
+    def build(self, *args, error=None):
+        result = subprocess.run(
+            [self.scripts / "build-skills", *args], text=True, capture_output=True
+        )
+        if error:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(error, result.stderr)
+        else:
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_render(self):
+        self.build()
+        self.build("--check")
+        for source in (self.root / "variants").iterdir():
+            if not source.is_dir():
+                continue
+            skill = self.output / source.name
+            self.assertTrue((skill / "SKILL.md").is_file())
+            for path in skill.rglob("*.md"):
+                text = path.read_text()
+                self.assertNotIn("variant-prompts.md", text)
+                self.assertNotIn("- - ", text)
+                for link in re.findall(r"\]\(([^)]+)\)", text):
+                    if not link.startswith(("http:", "https:", "#")):
+                        self.assertTrue((path.parent / link.split("#")[0]).exists(), link)
+        deep = self.output / "deepen-codebase-workflow"
+        self.assertIn("4. Mark the candidate", (deep / "SKILL.md").read_text())
+        self.assertNotIn("[COMMAND_OR_METHOD]", (deep / "references/agent-prompts.md").read_text())
+        secure = self.output / "secure-codebase-workflow"
+        self.assertIn("Required security regression tests:", (secure / "references/agent-prompts.md").read_text())
+        self.assertIn("- policy source,", (secure / "references/manifest-template.md").read_text())
+        performance = self.output / "improve-codebase-performance/SKILL.md"
+        self.assertNotIn("**Naming ", performance.read_text())
+
+    def test_reject_invalid_values(self):
+        path = self.root / "variants/secure-codebase-workflow/values.yaml"
+        original = path.read_text()
+        for change, error in [
+            (original.replace("decision_area:", "typo:"), "missing ['decision_area']"),
+            (original.replace("improve-codebase-security", "improve-codebase-typo"), "invalid discovery_skill"),
+            (original + "extra: value\n", "unknown ['extra']"),
+            (original + "decision_area: duplicate\n", "duplicate key"),
+            (original.replace("  security\n", "  <<unresolved>>\n"), "unresolved"),
+        ]:
+            with self.subTest(error=error):
+                path.write_text(change)
+                self.build(error=error)
+                self.assertFalse(self.output.exists())
+
+    def test_front_matter(self):
+        intro = self.root / "variants/secure-codebase-workflow/intro.md"
+        original = intro.read_text()
+        intro.write_text(original.replace("---", "--", 1))
+        self.build(error="invalid front matter")
+        intro.write_text(original.replace("description:", "other:"))
+        self.build(error="missing description")
+
+    def test_check_is_read_only(self):
+        self.build()
+        changed = self.output / "secure-codebase-workflow/SKILL.md"
+        changed.write_text("stale")
+        extra = self.output / "extra.md"
+        extra.touch()
+        self.build("--check", error="extra.md")
+        self.assertEqual(changed.read_text(), "stale")
+        extra.unlink()
+        self.build("--check", error="secure-codebase-workflow/SKILL.md")
+        self.build()
+        self.build("--check")
+
+    def test_reject_symlinks(self):
+        self.build()
+        outside = self.root / "outside"
+        outside.write_text("unchanged")
+        for tree in ("variants", "generated"):
+            path = self.root / tree / "secure-codebase-workflow/agents/openai.yaml"
+            original = path.read_bytes()
+            path.unlink()
+            path.symlink_to(outside)
+            self.build(error="Unexpected symlink")
+            self.assertEqual(outside.read_text(), "unchanged")
+            path.unlink()
+            path.write_bytes(original)
+
+        self.output.rename(self.root / "outside-tree")
+        self.output.symlink_to(self.root / "outside-tree")
+        self.build(error="Unexpected symlink")
+
+    def test_link_migration(self):
+        self.build()
+        regular = self.root / "regular"
+        regular.mkdir()
+        (regular / "SKILL.md").touch()
+        links = self.root / "client/skills"
+        links.mkdir(parents=True)
+        name = "secure-codebase-workflow"
+        (self.root / name).mkdir()
+        (links / name).symlink_to(self.root / name)
+        retired = links / "codebase-workflow"
+        retired.symlink_to(self.root / retired.name)
+        foreign = links / "improve-codebase"
+        foreign.symlink_to(self.root / "elsewhere")
+        for flags in [("--dry-run", "--migrate-only"), ("--migrate-only",), (), ()]:
+            result = subprocess.run(
+                [self.scripts / "link-skills", "codex", *flags], text=True,
+                env=dict(os.environ, CODEX_HOME=str(links.parent)), capture_output=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(foreign.readlink(), self.root / "elsewhere")
+            dry = "--dry-run" in flags
+            self.assertEqual(retired.is_symlink(), dry)
+            self.assertEqual((links / name).readlink(), (self.root if dry else self.output) / name)
+            self.assertEqual((links / "improve-codebase-security").is_symlink(), not flags)
+            self.assertEqual((links / "regular").is_symlink(), not flags)
+
+
+if __name__ == "__main__":
+    unittest.main()

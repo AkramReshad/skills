@@ -1,0 +1,7 @@
+interface:
+  display_name: "Improve Codebase Security"
+  short_description: "Assess security controls and regression coverage"
+  default_prompt: "Use $improve-codebase-security to identify security control and coverage improvements."
+
+policy:
+  allow_implicit_invocation: false

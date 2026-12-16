@@ -1,0 +1,17 @@
+name: Codebase skills
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.9.21
+      - run: scripts/build-skills --check
+      - run: python3 scripts/test-codebase-skills.py

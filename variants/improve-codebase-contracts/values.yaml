@@ -1,0 +1,39 @@
+opportunity_kind: |-
+  contract-consistency
+subject: |-
+  contracts
+named_thing: |-
+  contract or field
+friction: |-
+  contract drift
+proposal_hold: |-
+  Do NOT propose implementation details yet.
+design_tree: |-
+  boundary contract, producer, consumers, source of truth, drift, compatibility, invariants, and verification
+naming_subject: |-
+  a contract or field
+review_kind: |-
+  contract
+extra_reading: null
+exploration_questions: |-
+  - Where does a consumer type, schema, or parser declare fields the producer does not emit, or omit fields it does?
+  - Where do field names, types, units, or formats differ between producer and consumer?
+  - Where do required and nullable fields disagree across the boundary?
+  - Where do enum or literal value sets differ between sides?
+  - Where do consumers parse error payloads in a shape the producer does not emit?
+  - Where is the same contract defined by hand on both sides instead of generated or derived from one definition?
+  - Where do consumers trust boundary data without parsing it at runtime?
+  - Where are deprecated or renamed fields handled on one side only?
+exploration_method: |-
+  Apply the **contract-trace**, **source-of-truth**, **field**, **optionality**, **enum**, **error-shape**, **runtime-parse**, **version**, and **unused-field** tests in [CONTRACTS.md](CONTRACTS.md). Require a concrete boundary contract with its producer and consumers; a naming preference or stylistic difference alone is not a candidate. Trace the producer's actual output, not only its declared type, before attributing drift to a consumer.
+candidate_fields: |-
+  - **Boundary contract** — the producer, its consumers, and the boundary they cross
+  - **Problem** — where the consumer disagrees with the producer and what happens when it meets real output
+  - **Evidence** — concrete definitions, serializers, parsers, or payloads establishing the drift
+  - **Solution** — plain English description of what would change
+  - **Benefits** — explained in terms of agreement, a single source of truth, and runtime parsing
+  - **Verification** — how real producer output and preserved invariants would be checked
+durable_rule: |-
+  - **Establishing a durable contract rule, such as which definition is generated from which?** Record it only when the user accepts the contract and the repository has an appropriate durable location.
+design_alternatives: |-
+  - **Want to explore alternative contract designs for the chosen boundary contract?** See [CONTRACTS-DESIGN.md](CONTRACTS-DESIGN.md).

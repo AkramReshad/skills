@@ -1,0 +1,63 @@
+decision_area: |-
+  performance
+discovery_skill: |-
+  improve-codebase-performance
+discovery_skill_scope: |-
+  evidence categories, cost models, optimization mechanisms, invariants, and verification design
+commit_prefix: |-
+  optimization
+verification: |-
+  mechanism-matched performance verification
+discovery_evidence: |-
+  code, cost-model, or measurement
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, incompatible workload assumptions, and shared cost centers
+baseline_step: |-
+  Record the candidate's baseline evidence using its verification surface. Use structural proof or cost-model evidence when a repeatable numeric baseline is unavailable or disproportionate.
+baseline_evidence: |-
+  baseline performance evidence
+implementer_requirement: |-
+  implement the candidate end to end, update affected durable docs, add regression coverage, run the mechanism-matched performance verification, and run focused checks
+implementer_evidence: |-
+  exact verification and focused-check commands with key output
+severity_high: |-
+  functional defect, likely regression, broken invariant, race, false performance claim, material cost regression, or failure to deliver the accepted candidate.
+severity_medium: |-
+  maintainability, observability, verification, residual-cost, or test weakness with plausible impact.
+invariants: |-
+  - Do not require wall-time measurements when structural proof or a more direct verification surface establishes the cost reduction.
+failure_handling: |-
+  - If performance verification is unstable, mismatched to the mechanism, or incapable of proving the accepted optimization, revise the verification design before accepting the implementation. Do not substitute a noisy timing assertion for direct evidence.
+completion_conditions: |-
+  - the targeted cost reduction is verified with evidence matched to its mechanism;
+  - all stated invariants remain satisfied;
+  - durable architecture/convention/performance docs reflect implemented behavior where affected;
+kind: |-
+  performance optimization
+discovery_subject: |-
+  major workloads and cost-bearing areas
+apply_tests: |-
+  Apply the amplification, scaling, redundant-work, lifecycle, round-trip, work-conservation, critical-path, reuse, and resource-shape tests.
+design_references: |-
+  optimization-design
+implementer_trace: |-
+  Trace the representative workload, current implementation, and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes. Preserve the candidate's invariants. Update affected durable docs and regression coverage.
+implementer_report: |-
+  Report exact commands and key output, including evidence that the targeted cost fell and invariants remained satisfied.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, representative workload, cost model, preserved invariants, repository contracts, callers, tests, migrations, runtime behavior, and failure modes. Confirm that the verification surface matches the optimization mechanism and that the evidence establishes the targeted cost reduction.
+rebuttal_evidence: |-
+  code/test/performance
+preserved: |-
+  its invariants
+closure_confirmation: |-
+  Confirm the targeted cost reduction still holds.
+candidate_fields: |-
+  - representative workload, cost center, evidence category, cost model, proposed optimization, and invariants;
+  - mechanism-matched verification surface and test impact;
+record_fields: |-
+  Workload: [WORKLOAD]
+  Cost center and model: [COST_CENTER + COST_MODEL]
+  Baseline performance evidence: [EVIDENCE]

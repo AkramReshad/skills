@@ -1,0 +1,50 @@
+decision_area: |-
+  architecture
+discovery_skill: |-
+  improve-codebase-architecture
+discovery_skill_scope: |-
+  deletion tests, dependency classification, and interface design
+commit_prefix: |-
+  deepening
+verification: null
+discovery_evidence: |-
+  code, dependency, or deletion-test
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, and incompatible ownership
+baseline_step: null
+baseline_evidence: null
+implementer_requirement: |-
+  implement the candidate end to end, update affected durable docs, add regression coverage, and run focused checks
+implementer_evidence: |-
+  exact focused-check commands and key output
+severity_high: |-
+  functional defect, likely regression, broken contract, race, or failure to deliver the accepted candidate.
+severity_medium: |-
+  maintainability, performance, observability, or test weakness with plausible impact.
+invariants: null
+failure_handling: null
+completion_conditions: |-
+  - durable architecture/convention docs reflect implemented ownership;
+kind: |-
+  architecture deepening
+discovery_subject: |-
+  major responsibilities, module boundaries, and dependency relationships
+apply_tests: |-
+  Apply the deletion test.
+design_references: |-
+  interface-design
+implementer_trace: |-
+  Trace the current implementation and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes. Update affected durable docs and regression coverage.
+implementer_report: |-
+  Report exact commands and key output.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, repository contracts, callers, tests, migrations, runtime behavior, and failure modes.
+rebuttal_evidence: |-
+  code/test
+preserved: null
+closure_confirmation: null
+candidate_fields: |-
+  - problem, proposed deepening, locality/leverage, and test impact;
+record_fields: null

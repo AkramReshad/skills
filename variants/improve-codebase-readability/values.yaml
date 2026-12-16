@@ -1,0 +1,38 @@
+opportunity_kind: |-
+  readability
+subject: |-
+  readability
+named_thing: |-
+  operation or decision
+friction: |-
+  friction
+proposal_hold: |-
+  Do NOT propose implementation details yet.
+design_tree: |-
+  representative reading task, responsibilities, state, ordering, contracts, invariants, and verification
+naming_subject: |-
+  an operation or decision
+review_kind: |-
+  readability
+extra_reading: |-
+  - Relevant `notes/` for the repo or workspace
+exploration_questions: |-
+  - Where does understanding one decision require retaining unrelated responsibilities or details?
+  - Where do branches interact across a function, so an earlier flag changes the meaning of later code?
+  - Where do variables change meaning, or several mutable values have to be tracked together?
+  - Where do fallback precedence, sequencing, or transaction rules exist only in execution order?
+  - Where does a workflow repeatedly switch between policy, orchestration, and low-level mechanics?
+  - Where do names, dense expressions, or hidden effects make behaviour difficult to explain?
+  - Where do helpers fragment one coherent operation and force the reader to reconstruct it across calls?
+exploration_method: |-
+  Apply the **change-context**, **reading-walkthrough**, **responsibility**, **state**, **ordering**, **abstraction-level**, **naming**, and **extraction** tests in [READABILITY.md](READABILITY.md). Require concrete friction in representative reading tasks; aesthetic preference alone is not a candidate. Trace relevant callers, helpers, and tests before attributing difficulty to the implementation. Function length and complexity metrics may guide exploration; each candidate must explain the actual comprehension burden.
+candidate_fields: |-
+  - **Reading task** — which question a maintainer needs to answer or decision they need to change
+  - **Problem** — what must be remembered, inferred, revisited, or reconstructed to understand the behaviour
+  - **Evidence** — concrete branches, state changes, ordering dependencies, names, or call paths establishing the friction
+  - **Solution** — plain English description of what would change
+  - **Benefits** — explained in terms of local reasoning and reduced cognitive load
+  - **Verification** — how the same reading task and preserved invariants would be checked
+durable_rule: null
+design_alternatives: |-
+  - **Want to explore alternative implementations for the chosen candidate?** See [READABILITY-DESIGN.md](READABILITY-DESIGN.md).

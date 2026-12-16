@@ -1,0 +1,67 @@
+decision_area: |-
+  dead-code
+discovery_skill: |-
+  improve-codebase-dead-code
+discovery_skill_scope: |-
+  reachability walkthroughs, dead-code classification, removal discipline, and removal design
+commit_prefix: |-
+  dead-code
+verification: |-
+  removal verification
+discovery_evidence: |-
+  code or reachability-walkthrough
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, overlapping removal sets, shared references, and incompatible ownership
+baseline_step: |-
+  Record the baseline reachability walkthrough and dynamic-reference evidence using the candidate's verification surface.
+baseline_evidence: |-
+  baseline reachability walkthrough
+implementer_requirement: |-
+  implement the candidate end to end, remove the elements and their dead closure, update affected durable docs, add regression coverage, run the removal verification, and run focused checks
+implementer_evidence: |-
+  exact verification and focused-check commands with key output
+severity_high: |-
+  functional defect, likely regression, broken contract, ownership violation, removed live code, unverified dynamic reference, false dead-code claim, or failure to deliver the accepted candidate.
+severity_medium: |-
+  residual dead closure, documentation, observability, or test weakness with plausible impact.
+invariants: |-
+  - Preserve live behaviour, domain meaning, and documented ownership unless the accepted candidate explicitly changes them.
+  - Do not accept a removal without a reachability walkthrough and a dynamic-reference check that rule out every live use.
+failure_handling: |-
+  - If removal verification cannot rule out a dynamic reference or relies only on static search, revise the verification design before accepting the implementation.
+  - If implementation requires changing domain ownership, introducing a seam, or changing live behaviour beyond the accepted scope, report the required scope change before proceeding.
+completion_conditions: |-
+  - every removed element is unreachable from every live entry point, verified by the reachability walkthrough and the dynamic-reference check;
+  - live behaviour, domain meaning, and accepted ownership remain intact;
+  - durable architecture/convention docs no longer describe removed elements;
+kind: |-
+  codebase dead-code
+discovery_subject: |-
+  elements and the entry points that reach them
+apply_tests: |-
+  Apply the reachability, reference, condition, flag, test-only, dynamic-reference, and residue tests.
+design_references: |-
+  dead-code-design
+implementer_trace: |-
+  Trace the element, entry points, static and dynamic references, callers, and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes, live behaviour, domain meaning, and accepted ownership. Remove the elements and their dead closure. Update affected durable docs and regression coverage.
+implementer_report: |-
+  Report exact commands and key output, including evidence that no live entry point reaches the removed elements and no dynamic reference resolves to them.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, element, reachability evidence, static and dynamic references, preserved live behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that the dead closure is removed and that the verification rules out every dynamic reference.
+rebuttal_evidence: |-
+  code/test/reachability-walkthrough
+preserved: |-
+  live behaviour, domain meaning, accepted ownership
+closure_confirmation: |-
+  Confirm no live entry point reaches the removed elements.
+candidate_fields: |-
+  - element, current reachability walkthrough, dead-code category, and evidence;
+  - proposed removal set and dead closure;
+  - preserved live behaviour and ownership;
+  - removal verification and test impact;
+record_fields: |-
+  Element: [ELEMENT]
+  Dead-code category: [CATEGORY]
+  Baseline reachability walkthrough: [EVIDENCE]

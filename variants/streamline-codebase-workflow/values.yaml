@@ -1,0 +1,68 @@
+decision_area: |-
+  ergonomics
+discovery_skill: |-
+  improve-codebase-ergonomics
+discovery_skill_scope: |-
+  task walkthroughs, friction classification, canonical-path discipline, and ergonomic design
+commit_prefix: |-
+  ergonomics
+verification: |-
+  representative-task verification
+discovery_evidence: |-
+  code or task-walkthrough
+reconcile_list: |-
+  overlaps, sequencing dependencies, naming, competing canonical paths, and incompatible ownership
+baseline_step: |-
+  Record the baseline task walkthrough and its friction evidence using the candidate's verification surface.
+baseline_evidence: |-
+  baseline task walkthrough
+implementer_requirement: |-
+  implement the candidate end to end, migrate representative callers, delete obsolete paths and residue, update affected durable docs, add regression coverage, run the representative-task verification, and run focused checks
+implementer_evidence: |-
+  exact verification and focused-check commands with key output
+severity_high: |-
+  functional defect, likely regression, broken contract, ownership violation, competing canonical path, false ergonomics claim, material residue, or failure to deliver the accepted candidate.
+severity_medium: |-
+  discoverability, ceremony, cognitive-load, documentation, observability, or test weakness with plausible impact.
+invariants: |-
+  - Preserve runtime behaviour, domain meaning, and documented ownership unless the accepted candidate explicitly changes them.
+  - Do not accept aesthetic preference, file movement, helper addition, or line-count reduction without verified friction reduction and a canonical path.
+failure_handling: |-
+  - If representative-task verification does not establish reduced friction or relies on a brittle syntax/line-count assertion, revise the verification design before accepting the implementation.
+  - If implementation requires changing ownership, introducing a seam, concentrating distributed invariants, or optimizing runtime cost beyond the accepted candidate, stop and report that the candidate crosses into architecture or performance work.
+completion_conditions: |-
+  - the representative task has a verified reduction in friction;
+  - one canonical path remains and obsolete residue is removed;
+  - runtime behaviour, domain meaning, and accepted ownership remain intact;
+  - durable architecture/convention docs reflect implemented organization and canonical usage where affected;
+kind: |-
+  codebase ergonomics
+discovery_subject: |-
+  representative tasks and the code organization and usage surfaces they traverse
+apply_tests: |-
+  Apply the task-walkthrough, canonical-path, organization, discoverability, ceremony, choice, common-path, and residue tests.
+design_references: |-
+  ergonomic-design
+implementer_trace: |-
+  Trace the representative task, current organization or usage surface, callers, and tests.
+implementer_rules: |-
+  Preserve unrelated and pre-existing changes, runtime behaviour, domain meaning, and accepted ownership. Migrate representative callers and delete obsolete paths and residue. Update affected durable docs and regression coverage.
+implementer_report: |-
+  Report exact commands and key output, including evidence that the representative task became easier and the canonical path is singular.
+reviewer_verification: |-
+  Verify the implementation against the manifest entry, representative task, friction evidence, canonical path, preserved behaviour and ownership, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Confirm that obsolete paths and residue are removed and that the verification surface matches the claimed friction reduction.
+rebuttal_evidence: |-
+  code/test/task-walkthrough
+preserved: |-
+  runtime behaviour, domain meaning, accepted ownership
+closure_confirmation: |-
+  Confirm the ergonomic improvement still holds with one canonical path and no material residue.
+candidate_fields: |-
+  - representative task, current surface, friction category, and evidence;
+  - proposed organization or convenience improvement and canonical path;
+  - preserved behaviour and ownership;
+  - representative-task verification and test impact;
+record_fields: |-
+  Representative task: [TASK]
+  Friction and category: [FRICTION + CATEGORY]
+  Baseline task walkthrough: [EVIDENCE]

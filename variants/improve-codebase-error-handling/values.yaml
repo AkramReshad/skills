@@ -1,0 +1,39 @@
+opportunity_kind: |-
+  error-handling
+subject: |-
+  error handling
+named_thing: |-
+  failure or flow
+friction: |-
+  failure-handling friction
+proposal_hold: |-
+  Do NOT propose implementation details yet.
+design_tree: |-
+  failure path, origin, owning layer, error shape, cause preservation, invariants, and verification
+naming_subject: |-
+  a failure or error shape
+review_kind: |-
+  error-handling
+extra_reading: null
+exploration_questions: |-
+  - Where does a handler return a default, empty collection, zero, `None`, or stale value that the observer cannot distinguish from success?
+  - Where is a failure logged and then discarded, so the caller continues as if the operation succeeded?
+  - Where do rethrows, wraps, or translations drop the original error or its context?
+  - Where does the same kind of failure surface as different types, statuses, codes, or payloads?
+  - Where do broad catches absorb failures the handler does not actually handle?
+  - Where is a failure handled below the layer with the context to decide, or passed through the layer that should decide?
+  - Where do retries, fallbacks, or partial results hide that an operation failed?
+  - Where do boundaries accept external input without surfacing parse or validation failures?
+exploration_method: |-
+  Apply the **failure-walkthrough**, **substitution**, **cause**, **shape**, **ownership**, **catch-scope**, **fallback**, and **partial-result** tests in [ERROR-HANDLING.md](ERROR-HANDLING.md). Require a concrete failure path from origin to observer; a missing handler or stylistic preference alone is not a candidate. Trace callers, handlers, and observers before attributing the defect to one location.
+candidate_fields: |-
+  - **Failure path** — the origin, the handlers it passes through, and the observer
+  - **Problem** — what the observer receives instead of an explicit failure in the standard shape with its cause
+  - **Evidence** — concrete handlers, conversions, catches, or call paths establishing the defect
+  - **Solution** — plain English description of what would change
+  - **Benefits** — explained in terms of explicitness, cause preservation, shape consistency, and ownership
+  - **Verification** — how the injected failure and preserved invariants would be checked
+durable_rule: |-
+  - **Establishing a durable error contract, such as a standard error shape for a domain?** Record it only when the user accepts the contract and the repository has an appropriate durable location.
+design_alternatives: |-
+  - **Want to explore alternative handling designs for the chosen failure path?** See [ERROR-HANDLING-DESIGN.md](ERROR-HANDLING-DESIGN.md).

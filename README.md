@@ -1,6 +1,6 @@
 # Personal Agent Skills
 
-This repository is the canonical source for personal skills. Each top-level skill directory follows the Agent Skills layout and contains a `SKILL.md` entrypoint. OpenAI-managed system skills are excluded.
+This repository is the canonical source for personal skills. Skills live at the top level and in `generated/`. The [codebase workflow guide](docs/codebase-workflows.md) describes how to edit and build the generated skills. OpenAI-managed system skills are excluded.
 
 ## Install
 
@@ -19,7 +19,7 @@ The linker supports these targets:
 | `agent` | `$HOME/.agent/skills` |
 | `agents` | `$HOME/.agents/skills` |
 
-Omit the targets to link all four locations.
+Omit the targets to link all four locations. The linker updates links from this checkout to the generated skills and removes obsolete links to the two shared templates. Use `./scripts/link-skills --migrate-only` to migrate existing links without installing additional skills.
 
 On a machine that already has local copies, adopt them once:
 
@@ -48,7 +48,9 @@ In a new session, ask `code-reviewer` to review the repository and specify the G
 
 Create and edit skills in this repository. The installed paths are symlinks, so every client reads the repository files directly.
 
-The regular workflow is:
+After pulling the migration to generated skills, run `scripts/link-skills --migrate-only` once per checkout to update installed links. For codebase skills, edit `templates/` or `variants/`, run `scripts/build-skills` and commit the generated changes alongside the sources.
+
+For top-level skills, use the following workflow.
 
 ```bash
 git pull --ff-only
