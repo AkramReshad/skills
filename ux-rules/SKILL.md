@@ -19,6 +19,13 @@ Never use eyebrow headers.
 - Prioritize decision-bearing values and classifications. Align comparable readings in labeled columns; preserve usable readings and meaningful states. Keep summaries focused on decision-bearing data; omit routine observation metadata, freshness decorations, and verbose ranges. Use standard, concise labels; show dates when the date itself is the event or decision-bearing value. Secondary text is rare. Remove explainers, repeated timestamps, instructional footers, and redundant subtitles; render essential context as readable labeled data. During screenshot review, verify that the data catches the eye first across every page touched by the task.
 - Treat a correction as evidence of a broader pattern. Check analogous copy and interactions across the affected flow, then fix the pattern.
 
+## Product language
+
+- Name the choice the user is making in their own vocabulary. For example, label a choice between Claude and Codex **AI Agent**. The SDK is an implementation detail.
+- Apply the same standard to labels, tooltips, accessible names, loading states, errors, notifications, and visible logs. Check messages supplied by services and saved history as well as static copy.
+- Show recognizable names for people and things. Keep internal IDs, tool names, raw exceptions, and protocol details in developer diagnostics. Preserve technical terms when they describe the user's work or a choice they control, such as an API key, model, or branch.
+- When something goes wrong, explain what happened to the user's work, what was preserved, and which actions are available now. Keep names, counts, limits, and reset times that help the user decide what to do.
+
 ## Build a component system
 
 Always build UI through abstracted components, starting with the first occurrence:
