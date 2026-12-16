@@ -30,6 +30,20 @@ On a machine that already has local copies, adopt them once:
 
 Adoption moves each conflicting entry into a timestamped directory under `$HOME/.skill-backups`, then creates the symlink. It does not delete the backup.
 
+## Standalone code review
+
+From the root of a trusted, persistent clone, link the coordinator and its 18 specialists.
+The coordinator can read role definitions from the Codex directory when it cannot select
+agents by name. Keep the TOML links even on a Claude Code machine for that fallback.
+
+```bash
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/agents" "$HOME/.claude/agents"
+ln -s "$PWD"/.codex/agents/*.toml "${CODEX_HOME:-$HOME/.codex}/agents/"
+ln -s "$PWD"/.claude/agents/*.md "$HOME/.claude/agents/"
+```
+
+In a new session, ask `code-reviewer` to review the repository and specify the Git range.
+
 ## Maintenance
 
 Create and edit skills in this repository. The installed paths are symlinks, so every client reads the repository files directly.
