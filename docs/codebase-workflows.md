@@ -7,10 +7,10 @@ How the codebase improvement skills are split between shared skills and the skil
 | Skill | Role |
 | --- | --- |
 | `codebase-workflow` | Shared workflow: per-domain discovery into an opportunity manifest, reconciliation, parallel-worktree implementation, review, resolution, closure, scoped commits, and one full gate. Holds the shared prompt contracts in `references/agent-prompts.md`. |
-| `<variant>-codebase-workflow` | Variant of `codebase-workflow`: align, clarify, cover, deepen, optimize, prune, streamline, surface, tighten. Holds only variant values. |
+| `<variant>-codebase-workflow` | Variant of `codebase-workflow`: align, clarify, cover, deepen, optimize, prune, secure, streamline, surface, tighten. Holds only variant values. |
 | `repair-codebase-workflow` | Standalone workflow. It does not use `codebase-workflow`. |
 | `improve-codebase` | Shared discovery process: explore, present candidates, grilling loop. |
-| `improve-codebase-<subject>` | Subject of `improve-codebase`: architecture, contracts, coverage, dead-code, ergonomics, error-handling, performance, readability, typing. Holds the glossary, principles, subject values, and reference files such as `LANGUAGE.md`. |
+| `improve-codebase-<subject>` | Subject of `improve-codebase`: architecture, contracts, coverage, dead-code, ergonomics, error-handling, performance, readability, security, typing. Holds the glossary, principles, subject values, and reference files such as `LANGUAGE.md`. |
 | `improve-codebase-quality` | Standalone discovery skill used by `repair-codebase-workflow`. It does not use `improve-codebase`. |
 
 Each variant workflow names one subject skill as its discovery skill. `repair-codebase-workflow` uses `improve-codebase-quality`.

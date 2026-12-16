@@ -1,6 +1,6 @@
 ---
 name: improve-codebase
-description: "Shared process of the improve-codebase-<subject> skills (architecture, contracts, coverage, dead-code, ergonomics, error-handling, performance, readability, typing): explore a codebase, present numbered candidates, then grill the chosen candidate with the user. Use only when one of those improve-codebase-<subject> skills directs you here. Do not invoke directly or automatically."
+description: "Shared process of the improve-codebase-<subject> skills (architecture, contracts, coverage, dead-code, ergonomics, error-handling, performance, readability, security, typing): explore a codebase, present numbered candidates, then grill the chosen candidate with the user. Use only when one of those improve-codebase-<subject> skills directs you here. Do not invoke directly or automatically."
 ---
 
 # Improve Codebase

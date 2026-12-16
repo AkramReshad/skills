@@ -1,0 +1,7 @@
+interface:
+  display_name: "Secure Codebase Workflow"
+  short_description: "Implement and verify repository security controls"
+  default_prompt: "Use $secure-codebase-workflow to discover, implement and verify codebase security improvements."
+
+policy:
+  allow_implicit_invocation: false
