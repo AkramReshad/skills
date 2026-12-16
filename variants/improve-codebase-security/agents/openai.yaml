@@ -1,7 +1,7 @@
 interface:
   display_name: "Improve Codebase Security"
-  short_description: "Assess security controls and regression coverage"
-  default_prompt: "Use $improve-codebase-security to identify security control and coverage improvements."
+  short_description: "Compare actor authority with observable effects"
+  default_prompt: "Use $improve-codebase-security to assess whether reads, changes and delegated actions stay within each actor’s authority."
 
 policy:
   allow_implicit_invocation: false

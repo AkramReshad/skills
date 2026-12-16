@@ -1,15 +1,15 @@
 opportunity_kind: |-
   security
 subject: |-
-  security controls
+  security
 named_thing: |-
   protected resource or action
 friction: |-
-  policy conflict
+  authority gap
 proposal_hold: |-
   Hold implementation details until the user selects a candidate.
 design_tree: |-
-  policy authority, protected resource, enforcement point, allowed use, failure behaviour, observable effects and verification
+  actor, authority, resource, trust boundary, protected effect, enforcement point, invariants and verification
 naming_subject: |-
   a protected resource or action
 review_kind: |-
@@ -17,19 +17,22 @@ review_kind: |-
 extra_reading: |-
   - Repository security policies, data classifications, threat models and relevant operational runbooks
 exploration_questions: |-
-  - Which component owns identity, permission and tenant decisions for each protected action?
-  - How do existing controls preserve data classification across storage, responses, logs and audit events?
-  - Which configuration defaults, service permissions and build settings implement documented restrictions?
-  - What must happen when policy inputs are missing or a required control is unavailable?
-  - Which assertions verify the protected effect and continued authorized use?
+  - Can an actor read data, change state or initiate work beyond their authority?
+  - Which domain relationships establish who may act on this resource?
+  - Which fields may each audience receive?
+  - Which component owns the decision before a change takes effect?
+  - Whose authority governs work handed to another component?
+  - When must permission still be valid?
+  - What observable result proves that permitted use remains intact?
 exploration_method: |-
-  Apply [SECURITY.md](SECURITY.md) to the scoped repository artifacts. Use isolated synthetic fixtures only. Keep sensitive values out of all evidence. Rank confirmed candidates by impact, affected scope and strength of evidence.
+  Apply the **authority test** and **boundary walkthrough** in [SECURITY.md](SECURITY.md). Check scope, audience, delegation, lifetime, effect and preservation. Establish the intended limit from explicit rules or corroborating domain evidence. Require a concrete excess effect. Defer ambiguous grants and keep coverage-only work in the coverage skill. Use isolated synthetic fixtures and sanitize all evidence.
 candidate_fields: |-
-  - **Policy** — source, protected resource and required outcome
-  - **Control** — owner, enforcement point and affected callers
-  - **Evidence** — control or coverage gap, concrete references and impact
-  - **Outcome** — proposed improvement and behaviour to preserve
-  - **Verification** — paired cases and observable effects
+  - **Boundary** — actor, action, resource, context and intended authority
+  - **Problem** — which protected effect exceeds that authority and its impact
+  - **Evidence** — basis for the limit and walkthrough from decision to observable effect
+  - **Solution** — plain English description of the correction and its owner
+  - **Benefits** — excess effect removed and legitimate behaviour preserved
+  - **Verification** — restricted and permitted outcomes before and after the change
 durable_rule: |-
   - **Clarifying an accepted security policy?** Record its owner, scope and required effects in the repository's existing policy location only when authorized.
 design_alternatives: |-

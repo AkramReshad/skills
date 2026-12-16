@@ -54,7 +54,7 @@ class SkillTests(unittest.TestCase):
         self.assertNotIn("[COMMAND_OR_METHOD]", (deep / "references/agent-prompts.md").read_text())
         secure = self.output / "secure-codebase-workflow"
         self.assertIn("Required security regression tests:", (secure / "references/agent-prompts.md").read_text())
-        self.assertIn("- policy source,", (secure / "references/manifest-template.md").read_text())
+        self.assertIn("- actor, action, resource, context and authority evidence", (secure / "references/manifest-template.md").read_text())
         performance = self.output / "improve-codebase-performance/SKILL.md"
         self.assertNotIn("**Naming ", performance.read_text())
 

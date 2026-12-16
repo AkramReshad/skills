@@ -32,11 +32,11 @@ Filled by the main agent in Phase 2: accepted candidate IDs in final order.
 - Decision: accept | reject | defer. [REASON]
 - Status: planned
 - Files and domains: [PATHS]
-- policy source, protected resource or data, and required behaviour;
-- control owner, enforcement point and affected callers;
-- control or coverage gap, evidence and impact;
-- proposed outcome, scope and preserved behaviour;
-- isolated restricted and permitted cases, expected effects and verification command or method;
+- actor, action, resource, context and authority evidence;
+- boundary walkthrough, enforcement owner and affected callers;
+- excess effect, category, observable evidence and impact;
+- proposed correction, legitimate effects and safeguards to preserve;
+- isolated restricted and permitted cases, expected outcomes and verification method;
 ```
 
 `Status` applies to accepted candidates only. Repeat the candidate block for every credible candidate in the domain, accepted candidates first, in execution order.

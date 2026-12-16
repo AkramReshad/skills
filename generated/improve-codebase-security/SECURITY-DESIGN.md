@@ -1,9 +1,23 @@
-# Security Control Design
+# Security Design
 
-For a selected candidate, state the policy source, owner, affected callers and paired cases from [SECURITY.md](SECURITY.md). Keep policy fixed across alternatives.
+Use this process when the user asks for alternative designs for a selected security candidate. Work locally unless the user explicitly authorizes parallel agents.
 
-For a control gap, compare correcting the existing enforcement point, reusing a shared repository control, and expressing the rule in an existing declarative policy layer where applicable. For each viable design, identify where the decision happens, what effects it governs, who owns it, how failures behave and which callers change.
+## 1. Frame the decision
 
-For a coverage gap, compare a focused control test with a boundary test through a supported caller. Choose the narrowest layer that observes the required effect and exercises the actual control.
+Show the [boundary walkthrough](SECURITY.md) in the project's vocabulary. Name the actor, grant, resource, effect, responsible component and [invariants](LANGUAGE.md). State the restricted and permitted outcomes every design must satisfy.
 
-Recommend the simplest design that satisfies both cases and preserves existing protections. Include the baseline evidence, expected final outcomes and isolated verification method. Leave unresolved policy decisions with the policy owner.
+## 2. Produce alternatives
+
+Use the same brief for each design, including file paths, callers, authority evidence, current effect and verification cases. Explore three distinct approaches locally or give each authorized agent one approach.
+
+1. Correct the decision at the existing enforcement point with the smallest change.
+2. Express the limit through a shared domain operation that already owns the decision.
+3. Narrow the data or delegated capability supplied to the component performing the effect.
+
+Discard designs that require changing the grant or violate domain ownership. Explain any constraint that rules out an approach.
+
+For each viable design, show the resulting walkthrough, the affected interfaces and callers, where authority is established, how both effects are checked, and what happens when authority cannot be established.
+
+## 3. Compare and recommend
+
+Compare the designs on the same restricted and permitted cases, consistency across callers, ownership, maintenance cost and compatibility. Recommend the simplest design that meets every invariant and explain why.

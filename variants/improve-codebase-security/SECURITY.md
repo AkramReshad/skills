@@ -1,28 +1,37 @@
-# Assessing Security Controls
+# Security
 
-Use [LANGUAGE.md](LANGUAGE.md) for evidence and decision terms. Work from repository code, configuration, documentation and isolated tests. Never probe deployed systems, use real credentials or copy sensitive values.
+Use the [authority test](LANGUAGE.md) for each representative operation. Work from repository contracts, existing controls and isolated tests with synthetic data. Keep sensitive values out of evidence. Exclude live probing and real credentials.
 
-## Establish the rule
+## Boundary walkthrough
 
-For each applicable area, cite the policy source and the component that enforces it. Follow the repository's ownership boundaries. Check shared middleware, inherited settings and existing test helpers before concluding a control or assertion is absent.
+1. State the actor, action, resource and context in domain terms. Identify the intended recipient of any information or work.
+2. Establish the authority limit. Cite an explicit rule when available. Otherwise use corroborating domain evidence such as an ownership contract and tests for the same operation. Explain the inference. A dedicated policy document is optional.
+3. Trace the decision through the responsible components to the observable effect. Account for shared controls and inherited configuration. Identify whose authority applies at each transition.
+4. Compare the expected and observed effects. Record which legitimate outcome must remain possible and how to verify both outcomes at the same interface.
 
-| Area | Evidence to compare |
-| --- | --- |
-| Identity and sessions | Required identity state, session lifecycle and expected behaviour on expiry |
-| Authorization and isolation | Approved roles, resource ownership, tenant scope and permitted effects |
-| Data handling | Classified fields, retention rules, serialization, log redaction and audit requirements |
-| Input handling | Declared input constraints, validation decisions and effects on stored state |
-| Configuration and delivery | Approved defaults, service privileges, dependency policies and build permissions |
-| Failure handling | Required behaviour when a dependency cannot provide a decision, including audit output |
+## Classify the gap
+
+| Effect | Test | Evidence to record |
+| --- | --- | --- |
+| Read | Audience | Recipient, permitted fields and actual projection |
+| Change | Scope | Authorized resource and resulting state |
+| Initiate work | Delegation | Granted operation and work accepted on the actor's behalf |
+| Continue work | Lifetime | When the grant must hold and when the decision takes effect |
+
+Use the effect test across all categories. A response status alone says little about committed state, delivered data or queued work.
 
 ## Decide
 
-- **Accept** a demonstrated control gap with a bounded correction and isolated verification. Accept coverage alone when an important policy outcome lacks a direct assertion. Identify which kind applies.
-- **Reject** when an existing control and tests already establish the outcome, the area is out of scope, or the proposal rests on preference alone.
-- **Defer** when policy sources conflict, intent or runtime context is unknown, or safe verification is unavailable. Record the specific missing decision or evidence.
+- **Accept** a concrete excess effect with a supported authority limit, a bounded correction and a way to verify both outcomes. Rank by impact and affected scope.
+- **Reject** when existing enforcement already guarantees the limit or the concern is speculative. A missing test alone belongs to coverage.
+- **Defer** when evidence conflicts, a product decision is required or isolated verification is unavailable. Record the missing fact.
 
-## Verify
+Keep the correction with the component that owns the decision. Preserve established grants and required audit behaviour. Escalate changes to the permission model or domain ownership separately.
 
-Specify the fixture, action, expected decision and observable effects for each case. Use the real control with synthetic inputs and local substitutes for external dependencies. Assert the relevant state or output directly. A generic error could come from unrelated setup.
+## Verification
 
-For example, if policy requires an audit event to retain an operation ID and omit a private field, pass a synthetic event through the actual audit formatter. Assert the private marker is absent from the emitted record and the operation ID is present. Dropping the whole event fails the second assertion.
+Use the same supported interface and synthetic resource before and after the change. Vary the relevant authority condition while keeping unrelated inputs fixed. Exercise the actual decision and observe its effects. Substitute only external dependencies at existing seams.
+
+The restricted assertion must fail on the baseline for the identified reason and pass after correction. The permitted assertion must pass on both versions. A setup failure or a blanket denial proves neither. Check all affected entry points named in the candidate.
+
+For example, a published directory entry may expose a display name to members and contact details to its owner. Verify the member view contains the name and omits the private field. Verify the owner view still includes the synthetic contact details. Removing the whole entry would fail the member assertion.
