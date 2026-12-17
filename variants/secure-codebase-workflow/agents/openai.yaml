@@ -1,6 +1,6 @@
 interface:
   display_name: "Secure Codebase Workflow"
-  short_description: "Enforce authority limits and verify permitted use"
+  short_description: "Enforce security invariants and verify legitimate use"
   default_prompt: "Use $secure-codebase-workflow to discover, implement and verify codebase security improvements."
 
 policy:

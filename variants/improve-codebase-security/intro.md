@@ -1,29 +1,29 @@
 ---
 name: improve-codebase-security
-description: "Find security improvements by comparing permitted authority with observable effects across trust boundaries. Use only when explicitly invoked as $improve-codebase-security or by name, including by secure-codebase-workflow. Do not invoke automatically for related codebase work."
+description: "Apply the adversarial invariant test to security guarantees, using the OWASP Top 10:2025 as a coverage guide. Use only when explicitly invoked as $improve-codebase-security or by name, including by secure-codebase-workflow. Do not invoke automatically for related codebase work."
 ---
 
 # Improve Codebase Security
 
-Surface **security opportunities** by comparing what an actor may do with the effects the system permits. The aim is to keep each read, change and delegated action within the actor's authority while preserving legitimate use.
+**Adversarial invariant test** — What must remain true about this system, even when someone deliberately tries to make it false?
+
+State each guarantee in domain terms. Identify what protects it, what evidence shows it falls short and what ordinary behaviour must survive the correction.
 
 ## Glossary
 
-Preserve the project's domain vocabulary. See [LANGUAGE.md](LANGUAGE.md) for definitions and examples.
+Preserve project vocabulary. See [LANGUAGE.md](LANGUAGE.md) for definitions and examples.
 
-- **Actor** — the person, service or job exercising authority.
-- **Authority** — the actions allowed on a resource in a particular context.
-- **Trust boundary** — where the identity, authority or audience changes.
-- **Protected effect** — information delivered, state changed or work initiated.
-- **Enforcement point** — where the system constrains the effect.
-- **Authority gap** — an observable effect outside the actor's authority.
-- **Invariant** — a legitimate effect or protection that must survive the change.
+- **Security invariant** — a property that must hold under the relevant adverse conditions.
+- **Asset** — the data, operation, service or trust relationship being protected.
+- **Trust boundary** — where the assumptions a component may rely on change.
+- **Control** — the mechanism responsible for upholding the invariant.
+- **Adverse case** — a bounded, synthetic condition that exercises the guarantee.
+- **Preservation case** — a legitimate outcome that must remain possible.
 
-Key principles (see [LANGUAGE.md](LANGUAGE.md) for the full list):
+## Key principles
 
-- **Authority test** — Can an actor read data, change state or initiate work beyond their authority?
-- **Boundary walkthrough** — Follow one operation from actor to protected effect. Account for every component acting on the actor's behalf.
-- **Effect test** — Judge the decision by what was disclosed, changed or initiated.
-- **Verification** — Repeat the walkthrough with restricted and permitted cases. Show that the excess effect is gone and the legitimate effect remains.
+- **Invariant walkthrough** — Connect the asset and guarantee to the responsible control and observable outcome.
+- **Supporting tests** — Select the questions in [SECURITY.md](SECURITY.md) that apply to this guarantee. Include the authority test when permissions matter.
+- **Verification** — Show that the adverse case now satisfies the invariant and the preservation case still works.
 
-Use `UBIQUITOUS_LANGUAGE.md` for actors and resources, and `docs/codebase_domains.md` and `docs/codebase_architecture.md` for ownership and trust boundaries.
+Use `UBIQUITOUS_LANGUAGE.md` for domain terms and `docs/codebase_domains.md` and `docs/codebase_architecture.md` for ownership and boundaries.

@@ -54,7 +54,17 @@ class SkillTests(unittest.TestCase):
         self.assertNotIn("[COMMAND_OR_METHOD]", (deep / "references/agent-prompts.md").read_text())
         secure = self.output / "secure-codebase-workflow"
         self.assertIn("Required security regression tests:", (secure / "references/agent-prompts.md").read_text())
-        self.assertIn("- actor, action, resource, context and authority evidence", (secure / "references/manifest-template.md").read_text())
+        manifest = (secure / "references/manifest-template.md").read_text()
+        self.assertIn("- asset, security invariant, adverse condition", manifest)
+        self.assertIn("adverse and preservation assertions", manifest)
+        discovery = self.output / "improve-codebase-security"
+        question = "What must remain true about this system, even when someone deliberately tries to make it false?"
+        for path in (secure / "SKILL.md", discovery / "SKILL.md", secure / "references/agent-prompts.md"):
+            self.assertIn(question, path.read_text())
+        guidance = (discovery / "SECURITY.md").read_text()
+        self.assertEqual(re.findall(r"^\| (A\d{2}) ", guidance, re.M), [f"A{i:02}" for i in range(1, 11)])
+        self.assertIn("**Authority test**", guidance)
+        self.assertIn("**availability test**", guidance)
         performance = self.output / "improve-codebase-performance/SKILL.md"
         self.assertNotIn("**Naming ", performance.read_text())
 

@@ -1,31 +1,23 @@
 # Security Language
 
-## Actor and authority
+## Security invariant
 
-An **actor** is the principal whose permission matters for a particular action. A user can request work that a service carries out. Record both identities and the scope delegated to the service. An autonomous maintenance job may have its own authority.
+A security invariant names an asset, the conditions in scope and an observable guarantee. State it so two reviewers can agree whether it holds. For example, a report job must stay within its configured memory budget even when every requested operation is authorized.
 
-**Authority** binds an actor to an action on a resource under specific conditions. A workspace editor may update a draft in that workspace. Publishing the draft is a separate action. Ownership, audience, tenant, grant lifetime and operation can each change the answer.
+**Confidentiality** concerns who learns information. **Integrity** concerns which data, decisions and effects remain trustworthy. **Availability** concerns continued service within defined operating limits. Also consider identity, origin, accountability and recovery where the domain depends on them.
 
-## Boundary and effect
+## Trust and ownership
 
-A **trust boundary** is a transition where identity, authority or audience changes. It can occur inside a process, for example when a private record becomes a public view.
+A **trust boundary** marks a change in assumptions about identity, data, code, resources or configuration. A **control** may live in application logic, configuration, build tooling or infrastructure. The **owner** is the component responsible for the guarantee. Account for controls supplied by other layers.
 
-A **protected effect** is what a recipient learns, what state changes or what work begins. Include secondary effects such as a notification or a queued action when the contract governs them.
+**Authority** defines which actions an actor may perform on a resource in a given context. For delegated work, distinguish the initiating actor from the service carrying out the task. Record the scope and lifetime of the grant when relevant.
 
-An **enforcement point** is the component that constrains an effect. A repository scope, a projection or a delegated permission can enforce a rule. A caller may rely on a guarantee provided elsewhere.
+## Invariant walkthrough
 
-## Evidence
+Connect the asset, invariant, supporting evidence, adverse condition, control and observable result. Establish the expected guarantee independently of the current implementation. Cite contracts, accepted standards, operational limits or corroborating domain evidence. Make inferred assumptions explicit.
 
-An **authority gap** requires a supported limit and evidence of an effect beyond it. A **boundary walkthrough** records the actor, action, resource, context, decision owner and resulting effect. Cite the evidence for the intended limit separately from the evidence for current behaviour.
+## Paired evidence
 
-An **invariant** is a guarantee to preserve, including legitimate access, required audit events, existing isolation and domain ownership.
+The **adverse case** exercises the condition under which the guarantee matters. The **preservation case** demonstrates continued useful behaviour. Both can be assertions on one artifact, such as a required audit event that contains an operation identifier and omits private fields.
 
-## Tests
-
-- **Authority test** — Can an actor read data, change state or initiate work beyond their authority?
-- **Scope test** — Does the decision cover this actor, action and resource in this context?
-- **Audience test** — Does each recipient receive only the information intended for that audience?
-- **Delegation test** — Does work performed on behalf of an actor stay within the authority granted for the task?
-- **Lifetime test** — Is the grant valid at the point the contract requires it?
-- **Effect test** — Do the observable results agree with the decision?
-- **Preservation test** — Does the corresponding permitted operation still produce its required result?
+An **observable result** may be a state transition, field set, resource count, verified artifact property or effective configuration. Match the evidence to the claim. A configuration check can establish a configured limit. Runtime enforcement requires behavioural evidence.

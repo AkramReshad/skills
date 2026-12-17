@@ -1,6 +1,6 @@
 ---
 name: secure-codebase-workflow
-description: "Enforce actor authority over reads, changes and delegated actions across codebase domains using improve-codebase-security, an ordered manifest, isolated implementation, security regression tests, independent review, and scoped security(domain) commits. Use only when explicitly invoked as $secure-codebase-workflow or by name. Do not invoke automatically for related codebase work."
+description: "Apply the adversarial invariant test and OWASP Top 10:2025 supporting tests across codebase domains using improve-codebase-security, an ordered manifest, isolated implementation, security regression tests, independent review, and scoped security(domain) commits. Use only when explicitly invoked as $secure-codebase-workflow or by name. Do not invoke automatically for related codebase work."
 ---
 
 # Secure Codebase Workflow
@@ -19,7 +19,7 @@ When instructions conflict, the higher source wins:
 
 ## Required skills and references
 
-1. Use `improve-codebase-security` for discovery, vocabulary, authority tests, boundary walkthroughs, enforcement ownership and security regression testing.
+1. Use `improve-codebase-security` for discovery, vocabulary, adversarial invariant tests, OWASP Top 10:2025 supporting tests, control ownership and verification.
 2. Before spawning any workflow subagent, read [references/agent-prompts.md](references/agent-prompts.md) completely and use its contracts.
 3. If `improve-codebase-security` is unavailable, stop and report the missing dependency.
 
@@ -38,8 +38,8 @@ When instructions conflict, the higher source wins:
 - Run the repository's full gate once, after every candidate is integrated onto the workflow branch. Before then, run only focused checks: type checking, linting, and focused tests.
 - Do not commit with failed security regression tests, failed focused checks, or unresolved findings.
 - Commit only the candidate's changes using `security(<domain>): <succinct message>`.
-- Apply the authority test. Can an actor read data, change state or initiate work beyond their authority? Preserve legitimate use, existing safeguards, required audit events and domain ownership.
-- Require evidence for the intended limit and for the excess effect. A missing test alone belongs to coverage.
+- Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Preserve legitimate use, existing safeguards and domain ownership.
+- Require evidence of a violated invariant. Use OWASP Top 10:2025 to guide coverage. Include availability and domain-specific guarantees. Apply the authority test when permissions matter.
 - Use isolated local verification with synthetic data. Exclude live probing, external services and real credentials. Check repository commands including the full gate for isolation and safe output. Pause for a safe plan if a required check cannot comply. Pass these constraints to all agents including gate repair.
 - Keep sensitive values out of commands, manifests, prompts and reports. For every handoff including review and closure, use paths and sanitized evidence. Redact additions, deletions and context in sensitive patches before display or transfer.
 
@@ -60,7 +60,7 @@ The main agent orchestrates discovery only. It does not search the codebase, ass
 1. Read `docs/codebase_domains.md`. If it is absent, stop and report the missing domain map.
 2. Create the opportunity manifest at the manifest path from [references/manifest-template.md](references/manifest-template.md), with one empty section per domain. Exclude the documentation domain. Overwrite an existing manifest.
 3. Spawn one forked discovery subagent per section using the discovery prompt contract. Run them concurrently in waves permitted by the agent limit.
-4. Each subagent applies `improve-codebase-security` to its entire domain and leaves no area unexplored. It records, under its own section only, the areas examined with code and boundary walkthrough evidence, every credible candidate with an accept, reject, or defer decision and reason, the candidate fields defined in the manifest template, and a stable domain slug.
+4. Each subagent applies `improve-codebase-security` to its entire domain and leaves no area unexplored. It records, under its own section only, the areas examined with code, configuration or invariant walkthrough evidence, every credible candidate with an accept, reject, or defer decision and reason, the candidate fields defined in the manifest template, and a stable domain slug.
 5. Before recording a candidate, each subagent checks the other sections and references an existing entry instead of recording a duplicate.
 6. Discovery is complete when every subagent has returned and recorded its section.
 7. Accepted candidates run in manifest order: domain order, then the order each subagent recorded them.
@@ -71,7 +71,7 @@ The main agent orchestrates discovery only. It does not search the codebase, ass
 
 Begin only after the Phase 1 discovery completion gate is satisfied.
 
-1. Review every accepted candidate personally. Reconcile shared grants, enforcement points, overlapping effects, sequencing dependencies and domain ownership before implementation.
+1. Review every accepted candidate personally. Reconcile shared controls, interacting invariants, overlapping effects, sequencing dependencies and domain ownership before implementation.
 2. Update the manifest with the final order.
 
 ## Phase 3: Execute candidates in parallel
@@ -83,13 +83,13 @@ Start candidates in manifest order. For each candidate, complete 3A and spawn it
 1. Record the current HEAD as the candidate baseline.
 2. Create the candidate's worktree under `.codebase_workflows/security/worktrees/` and its branch from the baseline. Run all implementation, verification, focused-check, and commit work for this candidate in that worktree.
 3. Identify the files owned by this candidate and note overlap with other in-flight candidates.
-4. Record the boundary walkthrough, authority evidence and observable restricted and permitted outcomes. Mark missing test results pending in the implementer prompt. Require the implementer to run those cases against unchanged baseline code before production edits and record the results before review.
+4. Record the invariant walkthrough and the adverse and preservation outcomes. Mark unavailable results pending in the implementer prompt. Require the implementer to run missing checks on unchanged baseline artifacts before correction and record results before review.
 5. Mark the candidate `implementing` in the manifest.
 
 ### 3B. Implement
 
 1. Spawn a fresh non-forked implementer agent `X` on the main agent's model with effort `medium` or the closest equivalent, using the implementer prompt contract. Give it the candidate's worktree path.
-2. Require `X` to correct the excess effect at the owning boundary, add or reuse regression assertions for both outcomes, update affected durable documentation, run the security regression tests and focused checks.
+2. Require `X` to restore the invariant at the owning control, add or reuse paired checks, update affected durable documentation, run the security regression tests and focused checks.
 3. Require exact safe commands, sanitized baseline and final outcomes for both cases, and focused-check results. A reported pass without command evidence is insufficient.
 4. Require `X` to stop without committing.
 5. When `X` returns, inspect the resulting diff, status, security regression tests evidence, and focused-check evidence personally. Return out-of-scope changes to `X` for correction without discarding user work.
@@ -98,7 +98,7 @@ Start candidates in manifest order. For each candidate, complete 3A and spawn it
 
 1. Mark the candidate `reviewing`.
 2. Spawn a fresh non-forked reviewer agent `Y` on the main agent's model with effort `medium` or the closest equivalent, using the reviewer prompt contract.
-3. Give `Y` the candidate's worktree path, the manifest entry, baseline HEAD, boundary walkthrough and paired outcomes, current candidate-owned diff, repository instructions, security regression tests evidence, and focused-check evidence.
+3. Give `Y` the candidate's worktree path, the manifest entry, baseline HEAD, invariant walkthrough and paired outcomes, current candidate-owned diff, repository instructions, security regression tests evidence, and focused-check evidence.
 4. Require a read-only, findings-first review. `Y` must not edit files.
 5. Scope `Y` to the candidate-owned diff. `Y` reads surrounding code only to judge the change and reports only defects in changed code or defects the change introduces. Pre-existing issues outside the diff are out of scope.
 6. Require every finding to include severity, exact location, failure mode, and required outcome.
@@ -106,7 +106,7 @@ Start candidates in manifest order. For each candidate, complete 3A and spawn it
 Severity meanings:
 
 - `critical`: security compromise, data loss/corruption, destructive migration, or unusable deployment.
-- `high`: weakened enforcement, broken authorized use, or failure to deliver the accepted protection.
+- `high`: weakened protection, broken legitimate use, invalid verification or failure to restore the accepted invariant.
 - `medium`: plausible regression from incomplete coverage, configuration drift, or misleading audit evidence.
 - `low`: localized clarity, consistency, or minor robustness issue.
 
@@ -148,9 +148,9 @@ If the full gate fails, spawn one non-forked subagent on the main agent's model 
 ## Failure and revision handling
 
 - If the manifest entry is materially wrong, pause the current implementation, revise the entry as main agent, and restart the candidate's cycle with a fresh implementer. Do not silently diverge.
-- If implementation reveals ambiguous authority, pause before integration, retain the worktree and ask for the missing decision. After clarification, revise the entry and restart with a fresh implementer from the recorded baseline. Preserve existing work.
-- If the baseline already enforces the limit, revisit the entry before proceeding. Do not substitute a coverage-only change.
-- If a case bypasses the real decision, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
+- If implementation reveals an ambiguous guarantee, pause before integration, retain the worktree and ask for the missing decision. After clarification, revise the entry and restart with a fresh implementer from the recorded baseline. Preserve existing work.
+- If the baseline already upholds the invariant, revisit the entry. A missing test alone belongs to coverage.
+- If a check bypasses the real control, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
 - If focused checks or the final full gate expose a pre-existing failure, prove it against the recorded baseline. The workflow still requires a green final full gate unless the user explicitly changes acceptance.
 - If user changes overlap the candidate, preserve them and ask only when intent cannot be recovered safely.
 - If an agent becomes unavailable, spawn a replacement with the manifest entry, baseline, current diff, and recorded findings. Preserve the candidate's cycle and worktree.
@@ -161,8 +161,9 @@ If the full gate fails, spawn one non-forked subagent on the main agent's model 
 Finish only when every accepted candidate has its own committed implementation and:
 
 - every non-documentation domain has a recorded discovery section with candidate dispositions;
-- the restricted assertion failed for the recorded excess effect on the baseline and passes after correction for each targeted operation;
-- the permitted assertion passes on both versions, existing protections remain intact and evidence is sanitized;
+- each domain records OWASP applicability and evidence for the guarantees examined;
+- each adverse assertion failed for the recorded violation on the baseline and passes after correction;
+- the preservation assertion passes on both versions, existing protections remain intact and evidence is sanitized;
 - every review finding is fixed or rebutted and closed;
 - every candidate's final tree passed its focused checks before commit;
 - the workflow branch passed the full gate after every candidate was integrated;

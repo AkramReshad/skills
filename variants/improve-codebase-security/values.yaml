@@ -3,36 +3,34 @@ opportunity_kind: |-
 subject: |-
   security
 named_thing: |-
-  protected resource or action
+  asset or operation
 friction: |-
-  authority gap
+  security invariant violation
 proposal_hold: |-
   Hold implementation details until the user selects a candidate.
 design_tree: |-
-  actor, authority, resource, trust boundary, protected effect, enforcement point, invariants and verification
+  asset, invariant, evidence, adverse conditions, control ownership, failure behaviour and verification
 naming_subject: |-
-  a protected resource or action
+  an asset or operation
 review_kind: |-
   security
 extra_reading: |-
   - Repository security policies, data classifications, threat models and relevant operational runbooks
 exploration_questions: |-
-  - Can an actor read data, change state or initiate work beyond their authority?
-  - Which domain relationships establish who may act on this resource?
-  - Which fields may each audience receive?
-  - Which component owns the decision before a change takes effect?
-  - Whose authority governs work handed to another component?
-  - When must permission still be valid?
-  - What observable result proves that permitted use remains intact?
+  - What must remain true about this system, even when someone deliberately tries to make it false?
+  - Which guarantees protect confidentiality, integrity and availability?
+  - What assumptions about identity, authority, data, software or configuration cross boundaries?
+  - Which guarantees must survive partial failure, concurrency and resource limits?
+  - What observable result demonstrates continued legitimate use?
 exploration_method: |-
-  Apply the **authority test** and **boundary walkthrough** in [SECURITY.md](SECURITY.md). Check scope, audience, delegation, lifetime, effect and preservation. Establish the intended limit from explicit rules or corroborating domain evidence. Require a concrete excess effect. Defer ambiguous grants and keep coverage-only work in the coverage skill. Use isolated synthetic fixtures and sanitize all evidence.
+  Apply the **adversarial invariant test** and invariant walkthrough in [SECURITY.md](SECURITY.md). Consider each OWASP Top 10:2025 category and apply relevant supporting tests, including authority where applicable. Include availability and domain-specific guarantees. Require concrete evidence for the invariant and its violation. Use isolated synthetic fixtures or local artifact checks and sanitize evidence.
 candidate_fields: |-
-  - **Boundary** — actor, action, resource, context and intended authority
-  - **Problem** — which protected effect exceeds that authority and its impact
-  - **Evidence** — basis for the limit and walkthrough from decision to observable effect
-  - **Solution** — plain English description of the correction and its owner
-  - **Benefits** — excess effect removed and legitimate behaviour preserved
-  - **Verification** — restricted and permitted outcomes before and after the change
+  - **Invariant** — asset, required guarantee, adverse condition and basis
+  - **Problem** — observed violation and consequence
+  - **Evidence** — walkthrough, control owner, supporting tests and applicable OWASP IDs if any
+  - **Solution** — bounded correction in domain terms
+  - **Benefits** — guarantee restored and legitimate behaviour preserved
+  - **Verification** — adverse and preservation assertions before and after correction
 durable_rule: |-
   - **Clarifying an accepted security policy?** Record its owner, scope and required effects in the repository's existing policy location only when authorized.
 design_alternatives: |-

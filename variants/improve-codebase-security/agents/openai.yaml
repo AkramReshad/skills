@@ -1,7 +1,7 @@
 interface:
   display_name: "Improve Codebase Security"
-  short_description: "Compare actor authority with observable effects"
-  default_prompt: "Use $improve-codebase-security to assess whether reads, changes and delegated actions stay within each actor’s authority."
+  short_description: "Assess security invariants under adverse conditions"
+  default_prompt: "Use $improve-codebase-security to apply the adversarial invariant test and OWASP Top 10:2025 supporting tests."
 
 policy:
   allow_implicit_invocation: false

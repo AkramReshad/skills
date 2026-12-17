@@ -3,68 +3,70 @@ decision_area: |-
 discovery_skill: |-
   improve-codebase-security
 discovery_skill_scope: |-
-  authority tests, boundary walkthroughs, enforcement ownership and security regression testing
+  adversarial invariant tests, OWASP Top 10:2025 supporting tests, control ownership and verification
 commit_prefix: |-
   security
 verification: |-
   security regression tests
 discovery_evidence: |-
-  code and boundary walkthrough
+  code, configuration or invariant walkthrough
 reconcile_list: |-
-  shared grants, enforcement points, overlapping effects, sequencing dependencies and domain ownership
+  shared controls, interacting invariants, overlapping effects, sequencing dependencies and domain ownership
 baseline_step: |-
-  Record the boundary walkthrough, authority evidence and observable restricted and permitted outcomes. Mark missing test results pending in the implementer prompt. Require the implementer to run those cases against unchanged baseline code before production edits and record the results before review.
+  Record the invariant walkthrough and the adverse and preservation outcomes. Mark unavailable results pending in the implementer prompt. Require the implementer to run missing checks on unchanged baseline artifacts before correction and record results before review.
 baseline_evidence: |-
-  boundary walkthrough and paired outcomes
+  invariant walkthrough and paired outcomes
 implementer_requirement: |-
-  correct the excess effect at the owning boundary, add or reuse regression assertions for both outcomes, update affected durable documentation, run the security regression tests and focused checks
+  restore the invariant at the owning control, add or reuse paired checks, update affected durable documentation, run the security regression tests and focused checks
 implementer_evidence: |-
   exact safe commands, sanitized baseline and final outcomes for both cases, and focused-check results
 severity_high: |-
-  weakened enforcement, broken authorized use, or failure to deliver the accepted protection.
+  weakened protection, broken legitimate use, invalid verification or failure to restore the accepted invariant.
 severity_medium: |-
   plausible regression from incomplete coverage, configuration drift, or misleading audit evidence.
 invariants: |-
-  - Apply the authority test. Can an actor read data, change state or initiate work beyond their authority? Preserve legitimate use, existing safeguards, required audit events and domain ownership.
-  - Require evidence for the intended limit and for the excess effect. A missing test alone belongs to coverage.
+  - Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Preserve legitimate use, existing safeguards and domain ownership.
+  - Require evidence of a violated invariant. Use OWASP Top 10:2025 to guide coverage. Include availability and domain-specific guarantees. Apply the authority test when permissions matter.
   - Use isolated local verification with synthetic data. Exclude live probing, external services and real credentials. Check repository commands including the full gate for isolation and safe output. Pause for a safe plan if a required check cannot comply. Pass these constraints to all agents including gate repair.
   - Keep sensitive values out of commands, manifests, prompts and reports. For every handoff including review and closure, use paths and sanitized evidence. Redact additions, deletions and context in sensitive patches before display or transfer.
 failure_handling: |-
-  - If implementation reveals ambiguous authority, pause before integration, retain the worktree and ask for the missing decision. After clarification, revise the entry and restart with a fresh implementer from the recorded baseline. Preserve existing work.
-  - If the baseline already enforces the limit, revisit the entry before proceeding. Do not substitute a coverage-only change.
-  - If a case bypasses the real decision, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
+  - If implementation reveals an ambiguous guarantee, pause before integration, retain the worktree and ask for the missing decision. After clarification, revise the entry and restart with a fresh implementer from the recorded baseline. Preserve existing work.
+  - If the baseline already upholds the invariant, revisit the entry. A missing test alone belongs to coverage.
+  - If a check bypasses the real control, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
 completion_conditions: |-
-  - the restricted assertion failed for the recorded excess effect on the baseline and passes after correction for each targeted operation;
-  - the permitted assertion passes on both versions, existing protections remain intact and evidence is sanitized;
+  - each domain records OWASP applicability and evidence for the guarantees examined;
+  - each adverse assertion failed for the recorded violation on the baseline and passes after correction;
+  - the preservation assertion passes on both versions, existing protections remain intact and evidence is sanitized;
 kind: |-
   codebase security
 discovery_subject: |-
-  actors, trust boundaries and protected effects
+  assets, trust boundaries and security invariants
 apply_tests: |-
-  Apply the authority test. Can an actor read data, change state or initiate work beyond their authority? Follow the boundary walkthrough and the scope, audience, delegation, lifetime, effect and preservation tests in SECURITY.md. Use isolated synthetic fixtures and sanitized evidence only.
+  Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Consider all OWASP Top 10:2025 categories and apply relevant supporting tests, including authority where applicable. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only.
 design_references: |-
   SECURITY.md and SECURITY-DESIGN.md
 implementer_trace: |-
-  Trace the actor, grant, resource, decision owner and protected effect across the affected callers.
+  Trace the invariant, evidence, adverse condition, responsible control and observable result across affected components.
 implementer_rules: |-
-  Preserve unrelated changes, legitimate use, domain ownership and safeguards. Before production edits confirm the restricted assertion fails for the recorded excess effect and the permitted assertion passes. Stop and report contradictory evidence or unclear authority. Correct the effect at its owning boundary and update regression coverage and affected durable docs.
+  Preserve unrelated changes, legitimate use, domain ownership and safeguards. Before correction confirm the adverse assertion fails for the recorded reason and the preservation assertion passes. Stop and report contradictory evidence or unclear guarantees. Restore the invariant and update regression coverage and affected durable docs.
 implementer_report: |-
-  Give safe commands and sanitized before/after results for restricted and permitted cases, including effects and focused checks.
+  Give safe commands and sanitized before/after results for adverse and preservation checks and focused checks.
 reviewer_verification: |-
-  Repeat the authority test and boundary walkthrough independently. Check the evidence for the grant, each affected caller and the actual effect. Verify the restricted assertion fails for the expected reason on baseline and passes after correction, and the permitted assertion passes on both. Check for blanket denial or lost audit effects. Use isolated synthetic cases and redact output before display, including removed lines.
+  Repeat the adversarial invariant test independently. Verify the basis for the guarantee, applicable supporting tests, control ownership and observable effect. Check the adverse assertion fails for the expected reason on baseline and passes after correction, and the preservation assertion passes on both. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines.
 rebuttal_evidence: |-
   sanitized code, domain contract or test
 preserved: |-
-  the accepted authority limit, legitimate behaviour, safeguards, evidence redaction and test isolation
+  the accepted security invariant, legitimate behaviour, safeguards, evidence redaction and test isolation
 closure_confirmation: |-
-  Repeat the authority test. Confirm the excess effect is absent and the permitted effect remains through the real decision. Keep checks isolated and filter sensitive output before display.
+  Repeat the adversarial invariant test. Confirm the guarantee holds and legitimate behaviour survives through the actual control. Keep checks isolated and filter sensitive output before display.
 candidate_fields: |-
-  - actor, action, resource, context and authority evidence;
-  - boundary walkthrough, enforcement owner and affected callers;
-  - excess effect, category, observable evidence and impact;
-  - proposed correction, legitimate effects and safeguards to preserve;
-  - isolated restricted and permitted cases, expected outcomes and verification method;
+  - asset, security invariant, adverse condition and supporting evidence;
+  - applicable supporting tests and OWASP IDs if any;
+  - invariant walkthrough, responsible control, observed violation and impact;
+  - proposed correction, legitimate behaviour and safeguards to preserve;
+  - isolated adverse and preservation assertions, expected outcomes and verification method;
 record_fields: |-
-  Actor, resource and authority: [CONTEXT + EVIDENCE]
-  Boundary walkthrough: [OWNER + DECISION + EXCESS EFFECT]
-  Baseline restricted and permitted cases: [SANITIZED RESULTS]
+  Asset and invariant: [GUARANTEE + BASIS]
+  Supporting tests: [TESTS + OPTIONAL OWASP IDS]
+  Invariant walkthrough: [CONDITION + CONTROL + OBSERVED VIOLATION]
+  Baseline adverse and preservation checks: [SANITIZED RESULTS]
