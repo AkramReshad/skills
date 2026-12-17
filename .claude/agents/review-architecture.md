@@ -2,7 +2,7 @@
 name: review-architecture
 description: "Reviews changes to system boundaries, ownership, and dependency direction."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

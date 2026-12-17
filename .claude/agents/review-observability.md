@@ -2,7 +2,7 @@
 name: review-observability
 description: "Reviews telemetry that operators rely on to diagnose and respond to production behavior."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

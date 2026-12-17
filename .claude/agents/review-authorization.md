@@ -2,7 +2,7 @@
 name: review-authorization
 description: "Reviews changes to permissions, ownership checks, and tenant isolation."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

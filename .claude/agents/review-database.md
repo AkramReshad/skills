@@ -2,7 +2,7 @@
 name: review-database
 description: "Reviews changes to schema, migrations, and persistent data semantics."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

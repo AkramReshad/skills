@@ -2,7 +2,7 @@
 name: review-input
 description: "Reviews changes to parsing, validation, and handling of untrusted input."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

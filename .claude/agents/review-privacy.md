@@ -2,7 +2,7 @@
 name: review-privacy
 description: "Reviews changes to how personal and sensitive data are collected, exposed, and retained."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

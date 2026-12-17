@@ -2,7 +2,7 @@
 name: review-simplicity
 description: "Reviews changes for unnecessary branches, state, and indirection."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

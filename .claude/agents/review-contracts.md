@@ -2,7 +2,7 @@
 name: review-contracts
 description: "Reviews changes to interfaces, compatibility, and producer-consumer agreement."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

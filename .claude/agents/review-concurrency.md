@@ -2,7 +2,7 @@
 name: review-concurrency
 description: "Reviews changes to shared state, ordering, and concurrent execution."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

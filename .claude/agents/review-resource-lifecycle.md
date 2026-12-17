@@ -2,7 +2,7 @@
 name: review-resource-lifecycle
 description: "Reviews ownership and lifetime of acquired runtime resources."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

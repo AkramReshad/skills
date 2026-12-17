@@ -2,7 +2,7 @@
 name: review-performance
 description: "Reviews changes for material regressions in runtime or resource use."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

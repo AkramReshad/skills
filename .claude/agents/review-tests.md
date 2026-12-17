@@ -2,7 +2,7 @@
 name: review-tests
 description: "Reviews whether tests detect regressions in the behavior changed by the diff."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

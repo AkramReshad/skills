@@ -2,7 +2,7 @@
 name: review-logic
 description: "Reviews changes to business rules, state transitions, and functional correctness."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

@@ -2,7 +2,7 @@
 name: review-infrastructure
 description: "Reviews changes to deployment configuration, runtime wiring, and infrastructure."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

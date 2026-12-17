@@ -2,7 +2,7 @@
 name: review-authentication
 description: "Reviews changes to identity verification and credential or session lifecycle."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

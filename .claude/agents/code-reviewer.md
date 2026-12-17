@@ -2,7 +2,7 @@
 name: code-reviewer
 description: "Orchestrate a complete independent pre-push or PR review. Call once with the repository and exact outgoing scope."
 tools: Agent, Read, Glob, Grep, Bash
-model: inherit
+model: fable
 effort: medium
 permissionMode: plan
 ---

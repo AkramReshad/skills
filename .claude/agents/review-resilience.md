@@ -2,7 +2,7 @@
 name: review-resilience
 description: "Reviews changes to failure handling, recovery, and resource cleanup."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

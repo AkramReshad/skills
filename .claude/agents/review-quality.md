@@ -2,7 +2,7 @@
 name: review-quality
 description: "Reviews changes for maintainability, type safety, and codebase conventions."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---

@@ -2,7 +2,7 @@
 name: review-dependency-compatibility
 description: "Reviews compatibility between code, dependency versions, and supported runtimes."
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: opus
 effort: medium
 permissionMode: plan
 ---
