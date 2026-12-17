@@ -33,7 +33,6 @@ Filled by the main agent in Phase 2: accepted candidate IDs in final order.
 - Status: planned
 - Files and domains: [PATHS]
 - asset, security invariant, adverse condition and supporting evidence;
-- applicable supporting tests and OWASP IDs if any;
 - invariant walkthrough, responsible control, observed violation and impact;
 - proposed correction, legitimate behaviour and safeguards to preserve;
 - adversarial invariant verification method and expected observable result;

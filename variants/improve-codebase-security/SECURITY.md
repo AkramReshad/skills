@@ -11,7 +11,7 @@
 
 ## Supporting tests
 
-Consider all ten categories in the [OWASP Top 10:2025](https://owasp.org/Top10/2025/) for applicability to the domain. Use relevant questions during the walkthrough. Record applicable IDs with the areas examined and explain exclusions briefly, grouping related ones. A category label alone establishes neither a defect nor its severity.
+Use the [OWASP Top 10:2025](https://owasp.org/Top10/2025/) questions that apply to the domain to guide the walkthrough. A category label alone establishes neither a defect nor its severity.
 
 | OWASP category | Supporting test |
 | --- | --- |

@@ -40,7 +40,7 @@ When instructions conflict, the higher source wins:
 - Commit only the candidate's changes using `security(<domain>): <succinct message>`.
 - Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Preserve legitimate use, existing safeguards and domain ownership.
 - Require evidence of a violated invariant. Use OWASP Top 10:2025 to guide coverage. Include availability and domain-specific guarantees. Apply the authority test when permissions matter.
-- Use isolated local verification with synthetic data. Exclude live probing, external services and real credentials. Check repository commands including the full gate for isolation and safe output. Pause for a safe plan if a required check cannot comply. Pass these constraints to all agents including gate repair.
+- Run adversarial invariant verification in isolation using synthetic fixtures or local artifact checks. Exclude live probing, external services and real credentials from this verification.
 - Keep sensitive values out of commands, manifests, prompts and reports. For every handoff including review and closure, use paths and sanitized evidence. Redact additions, deletions and context in sensitive patches before display or transfer.
 
 ## Phase 0: Establish control
@@ -106,7 +106,7 @@ Start candidates in manifest order. For each candidate, complete 3A and spawn it
 Severity meanings:
 
 - `critical`: security compromise, data loss/corruption, destructive migration, or unusable deployment.
-- `high`: weakened protection, broken legitimate use, invalid verification or failure to restore the accepted invariant.
+- `high`: functional defect, likely regression, broken contract, ownership violation, weakened protection, invalid verification, or failure to restore the accepted invariant.
 - `medium`: plausible regression from incomplete coverage, configuration drift, or misleading audit evidence.
 - `low`: localized clarity, consistency, or minor robustness issue.
 
@@ -148,7 +148,7 @@ If the full gate fails, spawn one non-forked subagent on the main agent's model 
 ## Failure and revision handling
 
 - If the manifest entry is materially wrong, pause the current implementation, revise the entry as main agent, and restart the candidate's cycle with a fresh implementer. Do not silently diverge.
-- If implementation reveals an ambiguous guarantee, pause before integration, retain the worktree and ask for the missing decision. After clarification, revise the entry and restart with a fresh implementer from the recorded baseline. Preserve existing work.
+- If implementation requires changing a security guarantee, domain ownership or legitimate behaviour beyond the accepted scope, report the required scope change before proceeding.
 - If the baseline already upholds the invariant, revisit the entry. A missing test alone belongs to coverage.
 - If a check bypasses the real control, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
 - If focused checks or the final full gate expose a pre-existing failure, prove it against the recorded baseline. The workflow still requires a green final full gate unless the user explicitly changes acceptance.
@@ -161,9 +161,9 @@ If the full gate fails, spawn one non-forked subagent on the main agent's model 
 Finish only when every accepted candidate has its own committed implementation and:
 
 - every non-documentation domain has a recorded discovery section with candidate dispositions;
-- each domain records OWASP applicability and evidence for the guarantees examined;
 - each targeted security invariant holds under the identified adverse condition, confirmed by adversarial invariant verification;
 - legitimate behaviour, safeguards and domain ownership remain intact and evidence is sanitized;
+- durable architecture/convention docs reflect implemented security controls where affected;
 - every review finding is fixed or rebutted and closed;
 - every candidate's final tree passed its focused checks before commit;
 - the workflow branch passed the full gate after every candidate was integrated;

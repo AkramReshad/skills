@@ -17,7 +17,7 @@ Domain row: [ROW]
 Manifest: [MANIFEST_PATH]
 Manifest section: [SECTION]
 
-Read repository instructions, docs/codebase_domains.md, relevant architecture docs, and the complete improve-codebase-security skill and references. Establish the domain's assets, trust boundaries and security invariants across its scope and key files, and trace them through callers, dependencies, and tests. Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Consider all OWASP Top 10:2025 categories and apply relevant supporting tests, including authority where applicable. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only. Examine the entire domain and leave no area unexplored.
+Read repository instructions, docs/codebase_domains.md, relevant architecture docs, and the complete improve-codebase-security skill and references. Establish the domain's assets, trust boundaries and security invariants across its scope and key files, and trace them through callers, dependencies, and tests. Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Use the OWASP Top 10:2025 supporting tests that apply, including authority when permissions matter. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only. Examine the entire domain and leave no area unexplored.
 
 Record under [SECTION] only, in the section format the manifest already contains:
 - areas examined, with concrete code, configuration or invariant walkthrough evidence;
@@ -46,7 +46,7 @@ Required adversarial invariant verification: [COMMAND_OR_METHOD]
 Required focused checks: [COMMAND]
 Constraints to follow: [CONSTRAINTS]
 
-Read repository instructions, the manifest, relevant architecture/domain docs, and the complete improve-codebase-security vocabulary and SECURITY.md and SECURITY-DESIGN.md references. Trace the invariant, evidence, adverse condition, responsible control and observable result across affected components. Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Consider all OWASP Top 10:2025 categories and apply relevant supporting tests, including authority where applicable. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only. Work only in [WORKTREE_PATH]. Inspect current status/diff before editing. Decide the design from the manifest entry and the traced code, then implement the candidate end to end using the simplest repo-native design. Preserve unrelated changes, legitimate use, domain ownership and safeguards. Stop and report contradictory evidence or unclear guarantees. Restore the invariant and update regression coverage and affected durable docs. If repository reality invalidates the manifest entry, stop and report the evidence before diverging.
+Read repository instructions, the manifest, relevant architecture/domain docs, and the complete improve-codebase-security vocabulary and SECURITY.md and SECURITY-DESIGN.md references. Trace the invariant, evidence, adverse condition, responsible control and observable result across affected components. Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Use the OWASP Top 10:2025 supporting tests that apply, including authority when permissions matter. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only. Work only in [WORKTREE_PATH]. Inspect current status/diff before editing. Decide the design from the manifest entry and the traced code, then implement the candidate end to end using the simplest repo-native design. Preserve unrelated changes, legitimate use, domain ownership and safeguards. Restore the invariant and update regression coverage and affected durable docs. If repository reality invalidates the manifest entry, stop and report the evidence before diverging.
 
 Run targeted checks while working, then run the adversarial invariant verification [COMMAND_OR_METHOD] and the focused checks [COMMAND] against the final tree. Fix failures within scope. Report exact commands and sanitized key output showing how the observable result establishes the invariant under the adverse condition. Do not run the full gate. Do not stage, commit, push, rewrite history, or perform destructive Git operations. Return changed files, acceptance evidence, adversarial invariant verification result, focused-check result, and any blocker.
 ```
@@ -67,7 +67,7 @@ Reported adversarial invariant verification: [EVIDENCE]
 Reported focused-check evidence: [EVIDENCE]
 Constraints to follow: [CONSTRAINTS]
 
-Review read-only. Do not edit, stage, commit, or push. Review only the candidate-owned diff. Read surrounding code only to judge the change. Report only defects in changed code or defects the change introduces; pre-existing issues outside the diff are out of scope. Repeat the adversarial invariant test independently. Verify the basis for the guarantee, applicable supporting tests and control ownership. Confirm the observed result demonstrates the invariant under the identified adverse condition. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines. Inspect the actual diff and relevant surrounding code. Run read-only or non-mutating checks when useful.
+Review read-only. Do not edit, stage, commit, or push. Review only the candidate-owned diff. Read surrounding code only to judge the change. Report only defects in changed code or defects the change introduces; pre-existing issues outside the diff are out of scope. Verify the implementation against the manifest entry, security invariant, violation evidence, control ownership, preserved legitimate behaviour, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Repeat the adversarial invariant test independently. Confirm the observed result demonstrates the guarantee under the identified adverse condition. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines. Inspect the actual diff and relevant surrounding code. Run read-only or non-mutating checks when useful.
 
 Report findings first, ordered critical, high, medium, low. For each finding include:
 - severity;
@@ -78,7 +78,7 @@ Report findings first, ordered critical, high, medium, low. For each finding inc
 
 Severity meanings:
 - critical: security compromise, data loss/corruption, destructive migration, or unusable deployment.
-- high: weakened protection, broken legitimate use, invalid verification or failure to restore the accepted invariant.
+- high: functional defect, likely regression, broken contract, ownership violation, weakened protection, invalid verification, or failure to restore the accepted invariant.
 - medium: plausible regression from incomplete coverage, configuration drift, or misleading audit evidence.
 - low: localized clarity, consistency, or minor robustness issue.
 
@@ -127,7 +127,6 @@ Candidate: [INDEX] [TITLE]
 Baseline: [SHA]
 Worktree: [WORKTREE_PATH]
 Asset and invariant: [GUARANTEE + BASIS]
-Supporting tests: [TESTS + OPTIONAL OWASP IDS]
 Baseline invariant walkthrough: [CONDITION + CONTROL + OBSERVED VIOLATION]
 Implementer: [AGENT]
 Reviewer: [AGENT]

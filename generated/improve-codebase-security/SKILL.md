@@ -50,7 +50,7 @@ Then walk the codebase. Use subagents only when the user explicitly asks for par
 - Which guarantees must survive partial failure, concurrency and resource limits?
 - What observable result demonstrates continued legitimate use?
 
-Apply the **adversarial invariant test** and invariant walkthrough in [SECURITY.md](SECURITY.md). Consider each OWASP Top 10:2025 category and apply relevant supporting tests, including authority where applicable. Include availability and domain-specific guarantees. Require concrete evidence for the invariant and its violation. Use isolated synthetic fixtures or local artifact checks and sanitize evidence.
+Apply the **adversarial invariant test** and invariant walkthrough in [SECURITY.md](SECURITY.md). Use the OWASP Top 10:2025 supporting tests that apply, including authority when permissions matter. Include availability and domain-specific guarantees. Require concrete evidence for the invariant and its violation. Use isolated synthetic fixtures or local artifact checks and sanitize evidence.
 
 ### 2. Present candidates
 
@@ -59,10 +59,10 @@ Present a numbered list of security opportunities. For each candidate:
 - **Files** — which files/modules are involved
 - **Invariant** — asset, required guarantee, adverse condition and basis
 - **Problem** — observed violation and consequence
-- **Evidence** — walkthrough, control owner, supporting tests and applicable OWASP IDs if any
+- **Evidence** — walkthrough, control owner and observable violation
 - **Solution** — bounded correction in domain terms
 - **Benefits** — guarantee restored and legitimate behaviour preserved
-- **Adversarial invariant verification** — how to demonstrate that the invariant holds under the identified adverse condition
+- **Verification** — how to demonstrate that the invariant holds under the identified adverse condition
 
 **Use `UBIQUITOUS_LANGUAGE.md` vocabulary for the domain, repo architecture docs for module/domain placement, and the subject skill's `LANGUAGE.md` vocabulary for security.** If `UBIQUITOUS_LANGUAGE.md` defines a domain concept, name the asset or operation after that concept instead of inventing a file-shaped name.
 

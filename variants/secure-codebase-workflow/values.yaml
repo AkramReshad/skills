@@ -21,38 +21,38 @@ implementer_requirement: |-
 implementer_evidence: |-
   exact verification and focused-check commands with sanitized key output
 severity_high: |-
-  weakened protection, broken legitimate use, invalid verification or failure to restore the accepted invariant.
+  functional defect, likely regression, broken contract, ownership violation, weakened protection, invalid verification, or failure to restore the accepted invariant.
 severity_medium: |-
   plausible regression from incomplete coverage, configuration drift, or misleading audit evidence.
 invariants: |-
   - Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Preserve legitimate use, existing safeguards and domain ownership.
   - Require evidence of a violated invariant. Use OWASP Top 10:2025 to guide coverage. Include availability and domain-specific guarantees. Apply the authority test when permissions matter.
-  - Use isolated local verification with synthetic data. Exclude live probing, external services and real credentials. Check repository commands including the full gate for isolation and safe output. Pause for a safe plan if a required check cannot comply. Pass these constraints to all agents including gate repair.
+  - Run adversarial invariant verification in isolation using synthetic fixtures or local artifact checks. Exclude live probing, external services and real credentials from this verification.
   - Keep sensitive values out of commands, manifests, prompts and reports. For every handoff including review and closure, use paths and sanitized evidence. Redact additions, deletions and context in sensitive patches before display or transfer.
 failure_handling: |-
-  - If implementation reveals an ambiguous guarantee, pause before integration, retain the worktree and ask for the missing decision. After clarification, revise the entry and restart with a fresh implementer from the recorded baseline. Preserve existing work.
+  - If implementation requires changing a security guarantee, domain ownership or legitimate behaviour beyond the accepted scope, report the required scope change before proceeding.
   - If the baseline already upholds the invariant, revisit the entry. A missing test alone belongs to coverage.
   - If a check bypasses the real control, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
 completion_conditions: |-
-  - each domain records OWASP applicability and evidence for the guarantees examined;
   - each targeted security invariant holds under the identified adverse condition, confirmed by adversarial invariant verification;
   - legitimate behaviour, safeguards and domain ownership remain intact and evidence is sanitized;
+  - durable architecture/convention docs reflect implemented security controls where affected;
 kind: |-
   codebase security
 discovery_subject: |-
   assets, trust boundaries and security invariants
 apply_tests: |-
-  Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Consider all OWASP Top 10:2025 categories and apply relevant supporting tests, including authority where applicable. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only.
+  Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Follow SECURITY.md. Use the OWASP Top 10:2025 supporting tests that apply, including authority when permissions matter. Include availability and domain-specific guarantees. Use isolated synthetic fixtures or local artifact checks and sanitized evidence only.
 design_references: |-
   SECURITY.md and SECURITY-DESIGN.md
 implementer_trace: |-
   Trace the invariant, evidence, adverse condition, responsible control and observable result across affected components.
 implementer_rules: |-
-  Preserve unrelated changes, legitimate use, domain ownership and safeguards. Stop and report contradictory evidence or unclear guarantees. Restore the invariant and update regression coverage and affected durable docs.
+  Preserve unrelated changes, legitimate use, domain ownership and safeguards. Restore the invariant and update regression coverage and affected durable docs.
 implementer_report: |-
   Report exact commands and sanitized key output showing how the observable result establishes the invariant under the adverse condition.
 reviewer_verification: |-
-  Repeat the adversarial invariant test independently. Verify the basis for the guarantee, applicable supporting tests and control ownership. Confirm the observed result demonstrates the invariant under the identified adverse condition. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines.
+  Verify the implementation against the manifest entry, security invariant, violation evidence, control ownership, preserved legitimate behaviour, repository contracts, callers, tests, migrations, runtime behaviour, and failure modes. Repeat the adversarial invariant test independently. Confirm the observed result demonstrates the guarantee under the identified adverse condition. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines.
 rebuttal_evidence: |-
   sanitized code, domain contract or test
 preserved: |-
@@ -61,11 +61,9 @@ closure_confirmation: |-
   Repeat the adversarial invariant test. Confirm the invariant still holds under the identified adverse condition. Keep checks isolated and filter sensitive output before display.
 candidate_fields: |-
   - asset, security invariant, adverse condition and supporting evidence;
-  - applicable supporting tests and OWASP IDs if any;
   - invariant walkthrough, responsible control, observed violation and impact;
   - proposed correction, legitimate behaviour and safeguards to preserve;
   - adversarial invariant verification method and expected observable result;
 record_fields: |-
   Asset and invariant: [GUARANTEE + BASIS]
-  Supporting tests: [TESTS + OPTIONAL OWASP IDS]
   Baseline invariant walkthrough: [CONDITION + CONTROL + OBSERVED VIOLATION]
