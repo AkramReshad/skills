@@ -36,7 +36,7 @@ Filled by the main agent in Phase 2: accepted candidate IDs in final order.
 - applicable supporting tests and OWASP IDs if any;
 - invariant walkthrough, responsible control, observed violation and impact;
 - proposed correction, legitimate behaviour and safeguards to preserve;
-- isolated adverse and preservation assertions, expected outcomes and verification method;
+- adversarial invariant verification method and expected observable result;
 ```
 
 `Status` applies to accepted candidates only. Repeat the candidate block for every credible candidate in the domain, accepted candidates first, in execution order.

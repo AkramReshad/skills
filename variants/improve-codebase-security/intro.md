@@ -18,12 +18,11 @@ Preserve project vocabulary. See [LANGUAGE.md](LANGUAGE.md) for definitions and 
 - **Trust boundary** — where the assumptions a component may rely on change.
 - **Control** — the mechanism responsible for upholding the invariant.
 - **Adverse case** — a bounded, synthetic condition that exercises the guarantee.
-- **Preservation case** — a legitimate outcome that must remain possible.
 
 ## Key principles
 
 - **Invariant walkthrough** — Connect the asset and guarantee to the responsible control and observable outcome.
 - **Supporting tests** — Select the questions in [SECURITY.md](SECURITY.md) that apply to this guarantee. Include the authority test when permissions matter.
-- **Verification** — Show that the adverse case now satisfies the invariant and the preservation case still works.
+- **Adversarial invariant verification** — Demonstrate that the security invariant holds under the identified adverse condition.
 
 Use `UBIQUITOUS_LANGUAGE.md` for domain terms and `docs/codebase_domains.md` and `docs/codebase_architecture.md` for ownership and boundaries.

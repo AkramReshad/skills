@@ -16,8 +16,8 @@ A **trust boundary** marks a change in assumptions about identity, data, code, r
 
 Connect the asset, invariant, supporting evidence, adverse condition, control and observable result. Establish the expected guarantee independently of the current implementation. Cite contracts, accepted standards, operational limits or corroborating domain evidence. Make inferred assumptions explicit.
 
-## Paired evidence
+## Adversarial invariant verification
 
-The **adverse case** exercises the condition under which the guarantee matters. The **preservation case** demonstrates continued useful behaviour. Both can be assertions on one artifact, such as a required audit event that contains an operation identifier and omits private fields.
+An **adverse case** exercises the condition under which the guarantee matters. Verify the invariant through the observable result of the responsible control.
 
 An **observable result** may be a state transition, field set, resource count, verified artifact property or effective configuration. Match the evidence to the claim. A configuration check can establish a configured limit. Runtime enforcement requires behavioural evidence.

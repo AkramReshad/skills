@@ -7,19 +7,19 @@ discovery_skill_scope: |-
 commit_prefix: |-
   security
 verification: |-
-  security regression tests
+  adversarial invariant verification
 discovery_evidence: |-
   code, configuration or invariant walkthrough
 reconcile_list: |-
   shared controls, interacting invariants, overlapping effects, sequencing dependencies and domain ownership
 baseline_step: |-
-  Record the invariant walkthrough and the adverse and preservation outcomes. Mark unavailable results pending in the implementer prompt. Require the implementer to run missing checks on unchanged baseline artifacts before correction and record results before review.
+  Record the baseline invariant walkthrough and the observed violation using the candidate's verification surface.
 baseline_evidence: |-
-  invariant walkthrough and paired outcomes
+  baseline invariant walkthrough
 implementer_requirement: |-
-  restore the invariant at the owning control, add or reuse paired checks, update affected durable documentation, run the security regression tests and focused checks
+  restore the invariant at the owning control, update regression coverage and affected durable documentation, run adversarial invariant verification and focused checks
 implementer_evidence: |-
-  exact safe commands, sanitized baseline and final outcomes for both cases, and focused-check results
+  exact verification and focused-check commands with sanitized key output
 severity_high: |-
   weakened protection, broken legitimate use, invalid verification or failure to restore the accepted invariant.
 severity_medium: |-
@@ -35,8 +35,8 @@ failure_handling: |-
   - If a check bypasses the real control, fails for an unrelated reason or cannot run in isolation, revise verification before acceptance.
 completion_conditions: |-
   - each domain records OWASP applicability and evidence for the guarantees examined;
-  - each adverse assertion failed for the recorded violation on the baseline and passes after correction;
-  - the preservation assertion passes on both versions, existing protections remain intact and evidence is sanitized;
+  - each targeted security invariant holds under the identified adverse condition, confirmed by adversarial invariant verification;
+  - legitimate behaviour, safeguards and domain ownership remain intact and evidence is sanitized;
 kind: |-
   codebase security
 discovery_subject: |-
@@ -48,25 +48,24 @@ design_references: |-
 implementer_trace: |-
   Trace the invariant, evidence, adverse condition, responsible control and observable result across affected components.
 implementer_rules: |-
-  Preserve unrelated changes, legitimate use, domain ownership and safeguards. Before correction confirm the adverse assertion fails for the recorded reason and the preservation assertion passes. Stop and report contradictory evidence or unclear guarantees. Restore the invariant and update regression coverage and affected durable docs.
+  Preserve unrelated changes, legitimate use, domain ownership and safeguards. Stop and report contradictory evidence or unclear guarantees. Restore the invariant and update regression coverage and affected durable docs.
 implementer_report: |-
-  Give safe commands and sanitized before/after results for adverse and preservation checks and focused checks.
+  Report exact commands and sanitized key output showing how the observable result establishes the invariant under the adverse condition.
 reviewer_verification: |-
-  Repeat the adversarial invariant test independently. Verify the basis for the guarantee, applicable supporting tests, control ownership and observable effect. Check the adverse assertion fails for the expected reason on baseline and passes after correction, and the preservation assertion passes on both. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines.
+  Repeat the adversarial invariant test independently. Verify the basis for the guarantee, applicable supporting tests and control ownership. Confirm the observed result demonstrates the invariant under the identified adverse condition. Check for disabled functionality or weakened safeguards. Use isolated local evidence and redact output before display, including removed lines.
 rebuttal_evidence: |-
   sanitized code, domain contract or test
 preserved: |-
   the accepted security invariant, legitimate behaviour, safeguards, evidence redaction and test isolation
 closure_confirmation: |-
-  Repeat the adversarial invariant test. Confirm the guarantee holds and legitimate behaviour survives through the actual control. Keep checks isolated and filter sensitive output before display.
+  Repeat the adversarial invariant test. Confirm the invariant still holds under the identified adverse condition. Keep checks isolated and filter sensitive output before display.
 candidate_fields: |-
   - asset, security invariant, adverse condition and supporting evidence;
   - applicable supporting tests and OWASP IDs if any;
   - invariant walkthrough, responsible control, observed violation and impact;
   - proposed correction, legitimate behaviour and safeguards to preserve;
-  - isolated adverse and preservation assertions, expected outcomes and verification method;
+  - adversarial invariant verification method and expected observable result;
 record_fields: |-
   Asset and invariant: [GUARANTEE + BASIS]
   Supporting tests: [TESTS + OPTIONAL OWASP IDS]
-  Invariant walkthrough: [CONDITION + CONTROL + OBSERVED VIOLATION]
-  Baseline adverse and preservation checks: [SANITIZED RESULTS]
+  Baseline invariant walkthrough: [CONDITION + CONTROL + OBSERVED VIOLATION]

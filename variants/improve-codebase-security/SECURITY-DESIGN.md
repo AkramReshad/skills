@@ -4,7 +4,7 @@ Use this process when the user requests alternatives. Work locally unless the us
 
 ## 1. Frame the invariant
 
-Present the [invariant walkthrough](SECURITY.md) with the asset, required guarantee, relevant adverse condition, supporting tests, control owner and observed consequence. Define the [paired evidence](LANGUAGE.md) every design must supply.
+Present the [invariant walkthrough](SECURITY.md) with the asset, required guarantee, relevant adverse condition, supporting tests, control owner and observed consequence. Define the [observable result](LANGUAGE.md) that would establish the guarantee.
 
 ## 2. Produce alternatives
 
@@ -18,4 +18,4 @@ For each viable design, show the resulting walkthrough, ownership, failure behav
 
 ## 3. Compare and recommend
 
-Compare the same adverse and preservation outcomes, residual assumptions, compatibility, operational cost and maintainability. Recommend the simplest design that upholds the invariant and preserves legitimate behaviour.
+Compare designs under the same adverse condition. Weigh residual assumptions, compatibility, operational cost and maintainability. Recommend the simplest design that upholds the invariant and preserves legitimate behaviour.

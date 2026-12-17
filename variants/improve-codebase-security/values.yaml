@@ -30,7 +30,7 @@ candidate_fields: |-
   - **Evidence** — walkthrough, control owner, supporting tests and applicable OWASP IDs if any
   - **Solution** — bounded correction in domain terms
   - **Benefits** — guarantee restored and legitimate behaviour preserved
-  - **Verification** — adverse and preservation assertions before and after correction
+  - **Adversarial invariant verification** — how to demonstrate that the invariant holds under the identified adverse condition
 durable_rule: |-
   - **Clarifying an accepted security policy?** Record its owner, scope and required effects in the repository's existing policy location only when authorized.
 design_alternatives: |-

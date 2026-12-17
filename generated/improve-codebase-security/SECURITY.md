@@ -7,7 +7,7 @@
 1. Name the asset, required property and relevant conditions in [domain terms](LANGUAGE.md). Cite the basis for the guarantee. A dedicated policy document is optional.
 2. Identify the responsible control and what it relies on across boundaries. Include inherited defaults, shared controls and operational dependencies.
 3. Compare the guarantee with repository evidence. State the concrete discrepancy, affected scope and consequence. Keep sensitive values out of all evidence.
-4. Define a safe adverse case and a preservation case with observable expectations. Use isolated synthetic fixtures, deterministic stand-ins or local artifact checks. Exclude live probing, real credentials, exploit construction and disruptive loads.
+4. Define the adverse condition and expected observable result. Use isolated synthetic fixtures, deterministic stand-ins or local artifact checks. Exclude live probing, real credentials, exploit construction and disruptive loads.
 
 ## Supporting tests
 
@@ -34,8 +34,10 @@ Continue beyond the web application categories. Apply the **availability test** 
 - **Reject** speculative concerns, guarantees already upheld by another control and missing tests alone. Route the last to coverage.
 - **Defer** unclear requirements, conflicting evidence and cases that cannot be verified safely. Name the missing decision or evidence.
 
-## Verify
+## Adversarial invariant verification
 
-Use the same checks before and after correction. The adverse assertion must fail for the recorded reason on the baseline and pass after correction. The preservation assertion must pass on both. Observe the real control or effective artifact. A setup error or disabling the operation cannot establish success.
+Verify the invariant under the identified adverse condition through the actual control or effective artifact. Record the method and sanitized result. A setup error or disabling the operation cannot establish success.
 
-For a resource budget, use a small synthetic workload and deterministic accounting at the existing test seam. Assert the configured bound holds and ordinary work completes with the expected result. For an audit guarantee, check the emitted record for both required attribution and absence of private data. Neither case needs a change in actor permissions.
+For a resource budget, use a small synthetic workload and deterministic accounting to verify the configured bound. For an audit confidentiality guarantee, check that the emitted record omits private data.
+
+Preserve legitimate behaviour through regression coverage, focused checks and the repository gate.

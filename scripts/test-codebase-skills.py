@@ -53,10 +53,10 @@ class SkillTests(unittest.TestCase):
         self.assertIn("4. Mark the candidate", (deep / "SKILL.md").read_text())
         self.assertNotIn("[COMMAND_OR_METHOD]", (deep / "references/agent-prompts.md").read_text())
         secure = self.output / "secure-codebase-workflow"
-        self.assertIn("Required security regression tests:", (secure / "references/agent-prompts.md").read_text())
+        self.assertIn("Required adversarial invariant verification:", (secure / "references/agent-prompts.md").read_text())
         manifest = (secure / "references/manifest-template.md").read_text()
         self.assertIn("- asset, security invariant, adverse condition", manifest)
-        self.assertIn("adverse and preservation assertions", manifest)
+        self.assertIn("adversarial invariant verification method and expected observable result", manifest)
         discovery = self.output / "improve-codebase-security"
         question = "What must remain true about this system, even when someone deliberately tries to make it false?"
         for path in (secure / "SKILL.md", discovery / "SKILL.md", secure / "references/agent-prompts.md"):

@@ -1,6 +1,6 @@
 ---
 name: secure-codebase-workflow
-description: "Apply the adversarial invariant test and OWASP Top 10:2025 supporting tests across codebase domains using improve-codebase-security, an ordered manifest, isolated implementation, security regression tests, independent review, and scoped security(domain) commits. Use only when explicitly invoked as $secure-codebase-workflow or by name. Do not invoke automatically for related codebase work."
+description: "Apply the adversarial invariant test and OWASP Top 10:2025 supporting tests across codebase domains using improve-codebase-security, an ordered manifest, isolated implementation, adversarial invariant verification, independent review, and scoped security(domain) commits. Use only when explicitly invoked as $secure-codebase-workflow or by name. Do not invoke automatically for related codebase work."
 ---
 
 # Secure Codebase Workflow
@@ -34,9 +34,9 @@ When instructions conflict, the higher source wins:
 - Use a fresh implementer agent and a fresh reviewer agent for every candidate. Spawn both as non-forked subagents on the main agent's model with effort `medium` or the closest equivalent.
 - Reuse the original implementer agent for review resolution.
 - Do not let implementation or reviewer agents commit, push, or modify Git history.
-- Require security regression tests and focused checks after implementation and again after review-driven changes.
+- Require adversarial invariant verification and focused checks after implementation and again after review-driven changes.
 - Run the repository's full gate once, after every candidate is integrated onto the workflow branch. Before then, run only focused checks: type checking, linting, and focused tests.
-- Do not commit with failed security regression tests, failed focused checks, or unresolved findings.
+- Do not commit with failed adversarial invariant verification, failed focused checks, or unresolved findings.
 - Commit only the candidate's changes using `security(<domain>): <succinct message>`.
 - Apply the adversarial invariant test. What must remain true about this system, even when someone deliberately tries to make it false? Preserve legitimate use, existing safeguards and domain ownership.
 - Require evidence of a violated invariant. Use OWASP Top 10:2025 to guide coverage. Include availability and domain-specific guarantees. Apply the authority test when permissions matter.
@@ -83,22 +83,22 @@ Start candidates in manifest order. For each candidate, complete 3A and spawn it
 1. Record the current HEAD as the candidate baseline.
 2. Create the candidate's worktree under `.codebase_workflows/security/worktrees/` and its branch from the baseline. Run all implementation, verification, focused-check, and commit work for this candidate in that worktree.
 3. Identify the files owned by this candidate and note overlap with other in-flight candidates.
-4. Record the invariant walkthrough and the adverse and preservation outcomes. Mark unavailable results pending in the implementer prompt. Require the implementer to run missing checks on unchanged baseline artifacts before correction and record results before review.
+4. Record the baseline invariant walkthrough and the observed violation using the candidate's verification surface.
 5. Mark the candidate `implementing` in the manifest.
 
 ### 3B. Implement
 
 1. Spawn a fresh non-forked implementer agent `X` on the main agent's model with effort `medium` or the closest equivalent, using the implementer prompt contract. Give it the candidate's worktree path.
-2. Require `X` to restore the invariant at the owning control, add or reuse paired checks, update affected durable documentation, run the security regression tests and focused checks.
-3. Require exact safe commands, sanitized baseline and final outcomes for both cases, and focused-check results. A reported pass without command evidence is insufficient.
+2. Require `X` to restore the invariant at the owning control, update regression coverage and affected durable documentation, run adversarial invariant verification and focused checks.
+3. Require exact verification and focused-check commands with sanitized key output. A reported pass without command evidence is insufficient.
 4. Require `X` to stop without committing.
-5. When `X` returns, inspect the resulting diff, status, security regression tests evidence, and focused-check evidence personally. Return out-of-scope changes to `X` for correction without discarding user work.
+5. When `X` returns, inspect the resulting diff, status, adversarial invariant verification evidence, and focused-check evidence personally. Return out-of-scope changes to `X` for correction without discarding user work.
 
 ### 3C. Review
 
 1. Mark the candidate `reviewing`.
 2. Spawn a fresh non-forked reviewer agent `Y` on the main agent's model with effort `medium` or the closest equivalent, using the reviewer prompt contract.
-3. Give `Y` the candidate's worktree path, the manifest entry, baseline HEAD, invariant walkthrough and paired outcomes, current candidate-owned diff, repository instructions, security regression tests evidence, and focused-check evidence.
+3. Give `Y` the candidate's worktree path, the manifest entry, baseline HEAD, baseline invariant walkthrough, current candidate-owned diff, repository instructions, adversarial invariant verification evidence, and focused-check evidence.
 4. Require a read-only, findings-first review. `Y` must not edit files.
 5. Scope `Y` to the candidate-owned diff. `Y` reads surrounding code only to judge the change and reports only defects in changed code or defects the change introduces. Pre-existing issues outside the diff are out of scope.
 6. Require every finding to include severity, exact location, failure mode, and required outcome.
@@ -116,7 +116,7 @@ Severity meanings:
 2. Send the complete review back to the original implementer `X` with the resolution prompt contract.
 3. Require a disposition for every finding.
 4. Every finding must be fixed or rebutted. `X` may rebut a finding only with concrete code evidence proving it is a false positive. Deferral is not a disposition.
-5. Require `X` to update code/tests/docs as appropriate and rerun security regression tests and focused checks after its final change.
+5. Require `X` to update code/tests/docs as appropriate and rerun adversarial invariant verification and focused checks after its final change.
 6. The main agent adjudicates disputes. Never accept a bare disagreement.
 
 ### 3E. Close review
@@ -124,7 +124,7 @@ Severity meanings:
 1. If the review contained findings, send the final diff and dispositions back to reviewer `Y` using the closure prompt.
 2. Repeat resolution and closure while any finding remains valid or a new finding appears.
 3. Inspect final status and diff personally.
-4. Confirm final security regression tests evidence and focused-check evidence reflect the post-review tree. Run them as main agent when evidence is incomplete or the tree changed afterward.
+4. Confirm final adversarial invariant verification evidence and focused-check evidence reflect the post-review tree. Run them as main agent when evidence is incomplete or the tree changed afterward.
 
 ### 3F. Commit
 
@@ -133,7 +133,7 @@ Severity meanings:
 3. In the candidate's worktree, stage only implementation files and affected durable docs. Do not stage the manifest.
 4. Review the staged diff.
 5. Commit with `security(<domain>): <succinct message>`.
-6. Rebase the candidate's commit onto the current workflow branch. Resolve conflicts while preserving newer changes. If the rebase changed the base, rerun security regression tests and focused checks in the worktree.
+6. Rebase the candidate's commit onto the current workflow branch. Resolve conflicts while preserving newer changes. If the rebase changed the base, rerun adversarial invariant verification and focused checks in the worktree.
 7. Fast-forward the workflow branch to the rebased commit. Integrate one candidate at a time.
 8. Verify the commit and clean separation from pre-existing user changes.
 9. Record the commit SHA in the main-agent acceptance record. Do not create a manifest-only change solely to record the SHA.
@@ -162,8 +162,8 @@ Finish only when every accepted candidate has its own committed implementation a
 
 - every non-documentation domain has a recorded discovery section with candidate dispositions;
 - each domain records OWASP applicability and evidence for the guarantees examined;
-- each adverse assertion failed for the recorded violation on the baseline and passes after correction;
-- the preservation assertion passes on both versions, existing protections remain intact and evidence is sanitized;
+- each targeted security invariant holds under the identified adverse condition, confirmed by adversarial invariant verification;
+- legitimate behaviour, safeguards and domain ownership remain intact and evidence is sanitized;
 - every review finding is fixed or rebutted and closed;
 - every candidate's final tree passed its focused checks before commit;
 - the workflow branch passed the full gate after every candidate was integrated;
