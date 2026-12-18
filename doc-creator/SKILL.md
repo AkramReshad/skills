@@ -1,6 +1,6 @@
 ---
 name: doc-creator
-description: Create and update concise, standalone Markdown project docs. Use when Codex needs to write, revise, organize, or relocate docs while preserving truth, matching repository conventions, and avoiding conversational artifacts.
+description: Use when writing, revising, organizing, or relocating project documentation that helps people understand, use, operate, or maintain a project. Keep documentation accurate, concise, and self-contained. Exclude skill definitions, skill references, and agent instructions.
 ---
 
 # Doc Creator
