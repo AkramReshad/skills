@@ -1,6 +1,6 @@
 ---
 name: ux-rules
-description: Design, implement, or refactor UI/UX across product interfaces. Use for every change to pages, components, layouts, tables, dates, forms, controls, navigation, responsive behavior, interaction patterns, styling, accessibility, or other frontend product experience. Enforces industry-standard quality, platform-wide consistency, mandatory component abstraction, real-browser verification, and mandatory final screenshots.
+description: Design, implement, or refine UI/UX across product interfaces, PDFs, and exported reports. Use for every change to pages, components, layouts, tables, dates, forms, controls, navigation, responsive behavior, interactions, styling, accessibility, or visual presentation. Apply visual hierarchy, concise language, typography, spacing, alignment, and consistency to every format. Inspect rendered PDFs and capture final page images. Frontend changes also require component abstraction, browser verification, and final screenshots.
 ---
 
 # UX Rules
