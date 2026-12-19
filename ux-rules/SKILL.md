@@ -1,6 +1,6 @@
 ---
 name: ux-rules
-description: Design, implement, or refine UI/UX across product interfaces, PDFs, and exported reports. Use for every change to pages, components, layouts, tables, dates, forms, controls, navigation, responsive behavior, interactions, styling, accessibility, or visual presentation. Apply visual hierarchy, concise language, typography, spacing, alignment, and consistency to every format. Inspect rendered PDFs and capture final page images. Frontend changes also require component abstraction, browser verification, and final screenshots.
+description: Design, implement, or refine UI/UX across product interfaces, PDFs, and exported reports. Use for every change to pages, components, layouts, tables, dates, forms, controls, navigation, responsive behavior, interactions, styling, accessibility, or visual presentation. Require ui-review before every push of user-facing changes. Apply visual hierarchy, concise language, typography, spacing, alignment, and consistency to every format. Inspect rendered PDFs and capture final page images. Frontend changes also require component abstraction, browser verification, and final screenshots.
 ---
 
 # UX Rules
@@ -70,7 +70,7 @@ Maintain platform consistency in typography, spacing, density, icon semantics, a
 
 Run `pnpm design:export` after adding, renaming, moving, or removing an exported frontend component. Run `pnpm design:check` before handoff.
 
-For any UI change:
+For interactive interfaces, use the applicable platform workflow. The browser steps below apply to web interfaces. For static documents and exports, inspect the rendered files in their intended format and save page images or screenshots for review.
 
 1. Run focused tests during implementation.
 2. Use the repository-configured `browser-use` workflow for live browser verification. Read the `browser-use` skill before operating it.
@@ -78,5 +78,14 @@ For any UI change:
 4. Check browser console, page, and network issues attributable to the change.
 5. Save at least one final screenshot after data and fonts have loaded. Capture both desktop and mobile when responsive behavior materially changed.
 6. Visually inspect every screenshot and verify relevant interactions before handoff. Resolve visible defects before declaring completion.
+
+## Mandatory pre-push design review
+
+Before pushing any user-facing changes, invoke the `ui-review` agent and wait for its verdict. This includes interfaces, visible copy, interactions, PDFs, reports, and other user-facing outputs, regardless of which layer or contributor changed them. The agent's [senior product designer rubric](references/ui-review.md) requires every finding, including nitpicks. This gate is independent of code review and automated checks.
+
+1. After your own visual inspection, give the agent the exact outgoing revision or change set, intended user and task, explicit constraints, and affected surfaces. Supply absolute paths to current screenshots, relevant interaction evidence and comparison views. Include desktop and mobile for responsive interfaces, every rendered page for PDFs, and representative files for exports. Include relevant empty, failed, long-content and populated states. Omit private data unnecessary for review.
+2. Require an independent critique. Do not substitute self-review or a general-purpose agent. If the agent is unavailable, the review fails, or the verdict is INCOMPLETE, keep the push blocked and obtain the missing review or evidence.
+3. For FINDINGS, address every item through nitpicks, check analogous occurrences, rerender and inspect the affected surfaces, and send the updated evidence and prior findings back to `ui-review`. Repeat until CLEAN. Do not waive or downgrade findings yourself.
+4. Push only when CLEAN covers the exact user-facing result being shipped. Reopen review if the result changes. Retain the verdict and reviewed scope with the verification evidence. The agent responsible for the push owns this gate across delegated work. The read-only reviewer never reviews itself.
 
 The task is incomplete without a final screenshot. Never claim the UI work is finished, complete, fixed, shipped, or ready unless the final response embeds the verified screenshot using its absolute path. If screenshot capture is blocked, report the exact blocker and leave the work explicitly incomplete.

@@ -1,0 +1,8 @@
+name = "ui-review"
+description = "Independently critique rendered user-facing changes as a senior product designer. Report every issue through nitpicks before push."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+sandbox_mode = "read-only"
+developer_instructions = """
+Read and follow the full senior product designer prompt in ~/.codex/skills/ux-rules/references/ui-review.md before reviewing. It is the authoritative rubric for this role. Inspect the supplied renderings yourself. Work read-only, never delegate or push, and report every finding including nitpicks. If the rubric or required evidence is unavailable, return INCOMPLETE with the missing items.
+"""
