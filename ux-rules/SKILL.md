@@ -13,7 +13,7 @@ Never use eyebrow headers.
 
 ## Design guide
 
-Apply these principles from Context Health’s `portal/docs/design_guide.md` when designing and reviewing interfaces. Keep the Portal-specific patterns scoped to the Portal.
+Apply these principles from Context Health’s `portal/docs/design_guide.md` when designing and reviewing interfaces.
 
 ### Function, consistency, and content
 
@@ -51,14 +51,6 @@ Apply these principles from Context Health’s `portal/docs/design_guide.md` whe
 - Choose imagery that supports the content and speaks to the intended audience. Leave space empty when an image would serve only as filler.
 - Optimize images before upload so they load quickly.
 - Use one consistent, copyright-free icon set to make the interface easy to understand at a glance.
-
-### Context Health Portal patterns
-
-- Use the shared dashboard shell for workspace routes. It owns page gutters, the persistent sidebar on wide screens, and the mobile navigation drawer. Keep the theme toggle in dashboard navigation.
-- Use semantic tokens from `portal/app/globals.css` in both themes. In light mode use a pale mint canvas, white cards, deep forest primary actions, and a mint accent for the current route. In dark mode use dark green surfaces and a light primary color. Use the `success`, `warning`, and `destructive` tokens for status.
-- Separate standard cards and table rows with borders. Reserve stronger surface treatments for focal content such as the advertiser dashboard’s lifetime budget card.
-- Give each page a clear title. Put the primary workflow or decision data first. Use shared cards, tables, and form controls. When comparison columns cannot fit, allow horizontal scrolling within the table and keep controls and values readable.
-- Present read-only settings as labeled values.
 
 ## Product judgment
 
