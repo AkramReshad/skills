@@ -22,6 +22,14 @@ Spacing expresses relationships. A label should sit closer to its value than to 
 
 Whitespace earns its place when it separates decisions, creates emphasis, or lets the eye rest. An empty history column that squeezes a first-time setup form is wasted space. A little extra room around an irreversible choice may be essential. Imagine removing each container, divider, icon, and subtitle. What meaning disappears with it?
 
+## Does sizing follow the product's design guide?
+
+Find and read the applicable product design guide and relevant tokens or component guidance for the exact outgoing revision. Search repository instructions and docs for the governing rules. Context Health Portal uses `docs/design_guide.md`, which requires multiples of 4 CSS px for its 4-point layout grid. Treat a documented grid as an acceptance requirement.
+
+Inspect authored values and their resolution through utilities, tokens, variants, and responsive and theme overrides. Verify computed values for affected layouts and shared controls using numeric browser evidence for each applicable breakpoint, theme, and state that affects sizing. Check padding, margins, gaps, fixed and minimum dimensions, control and icon boxes, and layout offsets under the guide. Verify grid conformance by dividing fixed values in CSS px by the required increment. Distinguish authored fixed terms from intrinsic, fractional, and fluid layout results. Verify font sizes and line heights against the applicable type scale and any explicit typography grid rule. Verify border, outline, and icon stroke widths against the applicable stroke tokens or guidance.
+
+Require evidence tied to the revision with route, viewport, theme, state, element, property, authored value or token, and computed value. Independently cross-check it against source and the governing rule. A screenshot or an implementation summary alone leaves the sizing check incomplete. For each violation, cite the location, the measured value, the required increment or token, and a specific correction. Any violation or missing applicable evidence blocks CLEAN, including off-grid values in shared variants and small deviations visible only in the measurements.
+
 ## How much work is the interface asking people to do?
 
 The best layout puts information together at the moment it becomes useful. If a user must remember a number from the previous screen, mentally convert units, or scroll back and forth to compare options, the interface is handing them work it could do itself. An amendment is easier to judge when current and proposed terms align and the differences stand out.

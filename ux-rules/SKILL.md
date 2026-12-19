@@ -57,6 +57,13 @@ Complete every relevant state:
 
 Maintain platform consistency in typography, spacing, density, icon semantics, action hierarchy, surface treatment, and responsive behavior. Prefer existing design tokens and shared CSS. Avoid page-specific duplication that introduces a second visual language.
 
+## Design guide and sizing verification
+
+- Before changing presentation, locate and read the product's design guide and relevant component or token references. Start with repository instructions and docs, then search for design system, spacing, typography, and sizing rules. Record the governing path, grid unit, and documented exceptions. For Context Health Portal, read `docs/design_guide.md`: the 4-point layout grid requires multiples of 4 CSS px.
+- Trace authored values through utilities, variables, tokens, variants, and overrides. Check padding, margins, gaps, fixed and minimum layout dimensions, control and icon boxes, and alignment offsets wherever the guide governs them. Use the documented type scale for font sizes and line heights. Apply a grid to typography when the guide requires it. Treat border and outline thickness and icon stroke widths as strokes governed by the applicable tokens or guidance. Check fixed terms in fluid expressions and distinguish intentional dimensions from intrinsic, fractional, or fluid browser layout results.
+- Use the live browser to measure the resolved values on representative affected pages and changed shared controls. Cover applicable breakpoints, themes, and states that can change the values. Record the route, viewport, theme, state, element, property, authored value or token, and computed CSS px. For grid-governed fixed values, check divisibility by the required increment, allowing only floating-point serialization noise. Do not infer conformance from screenshots, token names, or matching heights alone.
+- Resolve every measured violation within scope, including shared component variants. Retain the measurements with the screenshots and give both to `ui-review`. Keep the push blocked until applicable checks are complete and the reviewer has independently verified conformance. Record the exact evidence gap if verification is blocked.
+
 ## Visual acceptance
 
 - Review visible copy across the assembled screen. Reject duplicated meaning across headings, metrics, legends, statuses, and explanatory text—including repetition phrased differently. For every repeated phrase or explanation, identify the additional information it contributes; remove it when there is none.
@@ -81,7 +88,7 @@ For interactive interfaces, use the applicable platform workflow. The browser st
 
 ## Mandatory pre-push design review
 
-Before pushing any user-facing changes, invoke the `ui-review` agent and wait for its verdict. This includes interfaces, visible copy, interactions, PDFs, reports, and other user-facing outputs, regardless of which layer or contributor changed them. The agent's [senior product designer rubric](references/ui-review.md) requires every finding, including nitpicks. This gate is independent of code review and automated checks.
+Before pushing any user-facing changes, invoke the `ui-review` agent and wait for its verdict. This includes interfaces, visible copy, interactions, PDFs, reports, and other user-facing outputs, regardless of which layer or contributor changed them. The agent's senior product designer rubric requires every finding, including nitpicks. This gate is independent of code review and automated checks.
 
 1. After your own visual inspection, give the agent the exact outgoing revision or change set, intended user and task, explicit constraints, and affected surfaces. Supply absolute paths to current screenshots, relevant interaction evidence and comparison views. Include desktop and mobile for responsive interfaces, every rendered page for PDFs, and representative files for exports. Include relevant empty, failed, long-content and populated states. Omit private data unnecessary for review.
 2. Require an independent critique. Do not substitute self-review or a general-purpose agent. If the agent is unavailable, the review fails, or the verdict is INCOMPLETE, keep the push blocked and obtain the missing review or evidence.
