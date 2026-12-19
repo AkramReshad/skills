@@ -35,7 +35,7 @@ Apply these principles from Context Health’s `portal/docs/design_guide.md` whe
 
 ### Color and themes
 
-- Keep the palette small and organize it by three roles. Use primary neutrals such as shades of gray, black, and white for backgrounds, text, and borders. Use the secondary brand color for primary calls to action and visual identity. Use semantic colors for status, such as green for success, red for errors, and yellow for warnings.
+- Keep the palette small and organize it by three roles. Use primary neutrals such as shades of gray, black, and white for backgrounds, text, and borders. Use the secondary brand color for primary calls to action and visual identity. Use semantic colors for status, such as green for success, red for errors, and yellow for pending states.
 - Prefer OKLCH when creating palettes. HSL also works. Vary lightness while keeping the other channels consistent to create related shades.
 - Define a hover state for every interactive element, usually by making the accent slightly lighter or darker.
 - Build dark-mode background layers with low lightness values such as 0%, 5%, and 10%. For light mode, start by inverting those values (10% becomes 90%), then tune them by eye. Use the lightest surfaces for the highest elevation.
@@ -62,7 +62,8 @@ Apply these principles from Context Health’s `portal/docs/design_guide.md` whe
 
 ## Product language
 
-- Do not use parentheticals in user-facing copy. Put essential details directly in the label or sentence. Give useful secondary information its own place in the layout. Delete redundant qualifiers.
+- Do not use parentheticals in user-facing copy. Put essential details directly in the label or sentence. Give useful secondary information its own place in the layout.
+- Assume users understand clear labels. Remove all disclaimers, warnings, and qualifiers from the design unless explicitly required by law. Place required notices in the designated legal section of the site. Do not repeat them throughout the interface.
 - Name the choice the user is making in their own vocabulary. For example, label a choice between Claude and Codex **AI Agent**. The SDK is an implementation detail.
 - Apply the same standard to labels, tooltips, accessible names, loading states, errors, notifications, and visible logs. Check messages supplied by services and saved history as well as static copy.
 - Show recognizable names for people and things. Keep internal IDs, tool names, raw exceptions, and protocol details in developer diagnostics. Preserve technical terms when they describe the user's work or a choice they control, such as an API key, model, or branch.
