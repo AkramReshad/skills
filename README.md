@@ -30,6 +30,12 @@ On a machine that already has local copies, adopt them once:
 
 Adoption moves each conflicting entry into a timestamped directory under `$HOME/.skill-backups`, then creates the symlink. It does not delete the backup.
 
+## UI review
+
+Edit `templates/ui-review/prompt.md` and run `scripts/build-skills --install-codex-ui-review` to rebuild both agents and install the global Codex copy. Run the same command after pulling prompt changes. Codex needs a regular TOML file because it can reject symlinks when spawning an agent.
+
+For Claude, link `.claude/agents/ui-review.md` into `~/.claude/agents/` once if the directory is not already linked. Both agents contain the full prompt. Run `scripts/build-skills --check --install-codex-ui-review` to verify the generated files and global Codex copy.
+
 ## Standalone code review
 
 From the root of a trusted, persistent clone, link the coordinator and its 18 specialists.
@@ -38,8 +44,8 @@ agents by name. Keep the TOML links even on a Claude Code machine for that fallb
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/agents" "$HOME/.claude/agents"
-ln -s "$PWD"/.codex/agents/*.toml "${CODEX_HOME:-$HOME/.codex}/agents/"
-ln -s "$PWD"/.claude/agents/*.md "$HOME/.claude/agents/"
+ln -s "$PWD"/.codex/agents/code-reviewer.toml "$PWD"/.codex/agents/review-*.toml "${CODEX_HOME:-$HOME/.codex}/agents/"
+ln -s "$PWD"/.claude/agents/code-reviewer.md "$PWD"/.claude/agents/review-*.md "$HOME/.claude/agents/"
 ```
 
 In a new session, ask `code-reviewer` to review the repository and specify the Git range.

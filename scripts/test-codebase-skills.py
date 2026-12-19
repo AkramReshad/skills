@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -26,13 +27,29 @@ class SkillTests(unittest.TestCase):
 
     def build(self, *args, error=None):
         result = subprocess.run(
-            [self.scripts / "build-skills", *args], text=True, capture_output=True
+            [self.scripts / "build-skills", *args], text=True, capture_output=True,
+            env={**os.environ, "CODEX_HOME": str(self.root / "codex-home")},
         )
         if error:
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(error, result.stderr)
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_install_standalone_ui_review(self):
+        self.build()
+        agent = self.root / "codex-home/agents/ui-review.toml"
+        agent.parent.mkdir(parents=True)
+        agent.symlink_to(self.root / ".codex/agents/ui-review.toml")
+        install = "--install-codex-ui-review"
+        self.build(install)
+        self.assertFalse(agent.is_symlink())
+        prompt = (self.root / "templates/ui-review/prompt.md").read_text()
+        self.assertEqual(tomllib.loads(agent.read_text())["developer_instructions"], prompt)
+        agent.write_text(agent.read_text() + "# stale\n")
+        self.build("--check", install, error=f"scripts/build-skills {install}")
+        self.build(install)
+        self.build("--check", install)
 
     def test_render(self):
         self.build()
