@@ -11,6 +11,55 @@ Never prioritize accessibility over UX.
 
 Never use eyebrow headers.
 
+## Design guide
+
+Apply these principles from Context Health’s `portal/docs/design_guide.md` when designing and reviewing interfaces. Keep the Portal-specific patterns scoped to the Portal.
+
+### Function, consistency, and content
+
+- Identify why people visit the page and what they need to accomplish. Make that task simple, direct, and efficient. Judge the design by user success and relevant metrics such as completion rate, time, and errors.
+- Give useful content the highest priority. Choose the layout and visual hierarchy that communicate it most effectively. Remove decoration that competes with the task.
+- Repeat familiar layouts, fonts, colors, and spacing so people can predict where to find information and how to navigate.
+
+### Layout and space
+
+- Arrange content in rows and columns on a responsive grid. Adapt the grid for desktop, tablet, and mobile while preserving the relationships between controls, labels, and values.
+- Use the 4-point size system. All fixed layout sizes, padding, margins, and gaps must be multiples of 4 CSS px. Typical steps include 4, 8, 12, 16, 20, 24, and 32px.
+- Keep equivalent relationships consistent. If two columns have a 20px gap, use 20px for comparable columns throughout the product. Two different on-grid values can still be inconsistent.
+
+### Typography
+
+- Use one or at most two clean, readable fonts throughout the site.
+- Start with the body font size. Use the product’s type scale or a type-scale tool to generate one from that base. Define steps for headings (`h1`, `h2`, `h3`, and so on), paragraphs, and smaller supporting text.
+- Set most text at body size, make headings and other high-priority information larger, and reserve smaller sizes for less important details.
+
+### Color and themes
+
+- Keep the palette small and organize it by three roles. Use primary neutrals such as shades of gray, black, and white for backgrounds, text, and borders. Use the secondary brand color for primary calls to action and visual identity. Use semantic colors for status, such as green for success, red for errors, and yellow for warnings.
+- Prefer OKLCH when creating palettes. HSL also works. Vary lightness while keeping the other channels consistent to create related shades.
+- Define a hover state for every interactive element, usually by making the accent slightly lighter or darker.
+- Build dark-mode background layers with low lightness values such as 0%, 5%, and 10%. For light mode, start by inverting those values (10% becomes 90%), then tune them by eye. Use the lightest surfaces for the highest elevation.
+
+### Depth, shadows, and gradients
+
+- Layer neutral shades to convey depth. Lighter surfaces appear closer. Where contrasting backgrounds already separate elements, reduce unnecessary borders.
+- Define two or three standard shadow sizes, such as `sm`, `md`, and `lg`, for different elevations. Combine a soft, light glow above with a darker, sharper shadow below to suggest natural light.
+- Use subtle gradients and top-edge highlights to suggest light from above, especially on interactive elements. Use inset shadows for pressed or recessed surfaces.
+
+### Images and icons
+
+- Choose imagery that supports the content and speaks to the intended audience. Leave space empty when an image would serve only as filler.
+- Optimize images before upload so they load quickly.
+- Use one consistent, copyright-free icon set to make the interface easy to understand at a glance.
+
+### Context Health Portal patterns
+
+- Use the shared dashboard shell for workspace routes. It owns page gutters, the persistent sidebar on wide screens, and the mobile navigation drawer. Keep the theme toggle in dashboard navigation.
+- Use semantic tokens from `portal/app/globals.css` in both themes. In light mode use a pale mint canvas, white cards, deep forest primary actions, and a mint accent for the current route. In dark mode use dark green surfaces and a light primary color. Use the `success`, `warning`, and `destructive` tokens for status.
+- Separate standard cards and table rows with borders. Reserve stronger surface treatments for focal content such as the advertiser dashboard’s lifetime budget card.
+- Give each page a clear title. Put the primary workflow or decision data first. Use shared cards, tables, and form controls. When comparison columns cannot fit, allow horizontal scrolling within the table and keep controls and values readable.
+- Present read-only settings as labeled values.
+
 ## Product judgment
 
 - Start with the user's workflow and decision. Put useful data and primary actions first; treat coverage, latency, and availability as UX concerns.
