@@ -64,6 +64,7 @@ Apply these principles from Context Health’s `portal/docs/design_guide.md` whe
 
 - Do not use parentheticals in user-facing copy. Put essential details directly in the label or sentence. Give useful secondary information its own place in the layout.
 - Assume users understand clear labels. Remove all disclaimers, warnings, and qualifiers from the design unless explicitly required by law. Place required notices in the designated legal section of the site. Do not repeat them throughout the interface.
+- Remove unnecessary content at the semantic level. Rephrasing, shortening, relocating, or incorporating a prohibited disclaimer or qualifier into another sentence still violates this rule. When information serves no necessary purpose, delete it.
 - Name the choice the user is making in their own vocabulary. For example, label a choice between Claude and Codex **AI Agent**. The SDK is an implementation detail.
 - Apply the same standard to labels, tooltips, accessible names, loading states, errors, notifications, and visible logs. Check messages supplied by services and saved history as well as static copy.
 - Show recognizable names for people and things. Keep internal IDs, tool names, raw exceptions, and protocol details in developer diagnostics. Preserve technical terms when they describe the user's work or a choice they control, such as an API key, model, or branch.
