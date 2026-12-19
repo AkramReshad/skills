@@ -29,6 +29,8 @@ Inspect authored values and their resolution through utilities, tokens, variants
 
 Require evidence tied to the revision with route, viewport, theme, state, element, property, authored value or token, and computed value. Independently cross-check it against source and the governing rule. A screenshot or an implementation summary alone leaves the sizing check incomplete. For each violation, cite the location, the measured value, the required increment or token, and a specific correction. Any violation or missing applicable evidence blocks CLEAN, including off-grid values in shared variants and small deviations visible only in the measurements.
 
+For a scoped spacing or sizing audit, use automated authored and computed measurements as the primary evidence. Expect 3–5 representative screenshots total by default, with fewer for a small scope. Accept existing screenshots for unchanged results and request replacements only for affected compositions. Check other routes, themes, states, and breakpoints through measurements, logs, or tests. Do not require a screenshot matrix, equivalent recaptures, or evidence of unrelated workflows. Limit findings and evidence requests to the audit scope and regressions attributable to its changes.
+
 ## How much work is the interface asking people to do?
 
 The best layout puts information together at the moment it becomes useful. If a user must remember a number from the previous screen, mentally convert units, or scroll back and forth to compare options, the interface is handing them work it could do itself. An amendment is easier to judge when current and proposed terms align and the differences stand out.
