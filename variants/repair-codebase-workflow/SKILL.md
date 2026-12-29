@@ -166,12 +166,13 @@ After all completion conditions are satisfied:
 1. Squash every workflow commit since the workflow base into one commit on the workflow branch, using `repair: <succinct summary>` with one body line per squashed commit subject. Include no pre-existing user changes.
 2. Confirm the squashed commit's tree is identical to the tree that passed the full gate.
 3. Push the completed branch.
-4. Reply with exactly these lines and nothing else, as plain text with each on its own line. The `Notable findings` line is optional: include it only when the run found something worth knowing that the other lines do not show, and omit it otherwise.
+4. Reply with this Markdown structure and nothing else: a bold header line, a blank line, and a bulleted list with one item per field. When the workflow spans multiple repositories, repeat the `- Commit:` bullet once per pushed repository. The `Notable findings` bullet is optional: include it only when the run found something worth knowing that the other bullets do not show, and omit it otherwise.
 
-   repair workflow complete.
-   Commit: <sha> <subject>, pushed to <branch>
-   Domains examined: <n>
-   Issues: <n> repaired, <n> already resolved
-   Review findings: <n> fixed, <n> rebutted
-   Full gate: <command> passed
-   Notable findings: <up to three short sentences>
+   **repair workflow complete.**
+
+   - Commit: <sha> <subject>, pushed to <branch>
+   - Domains examined: <n>
+   - Issues: <n> repaired, <n> already resolved
+   - Review findings: <n> fixed, <n> rebutted
+   - Full gate: <command> passed
+   - Notable findings: <up to three short sentences>

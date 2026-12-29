@@ -177,16 +177,17 @@ After all completion conditions are satisfied:
 1. Squash every workflow commit since the workflow base into one commit on the workflow branch, using `security: <succinct summary>` with one body line per squashed commit subject. Include no pre-existing user changes.
 2. Confirm the squashed commit's tree is identical to the tree that passed the full gate.
 3. Push the completed branch.
-4. Reply with exactly these lines and nothing else, as plain text with each on its own line. Omit `Notable findings` by default. Include it only when discovery, implementation, or verification reveals something materially surprising or consequential that the user would want to know independently of workflow completion.
+4. Reply with this Markdown structure and nothing else: a bold header line, a blank line, and a bulleted list with one item per field. When the workflow spans multiple repositories, repeat the `- Commit:` bullet once per pushed repository. Omit `Notable findings` by default. Include it only when discovery, implementation, or verification reveals something materially surprising or consequential that the user would want to know independently of workflow completion.
 
    Never include routine completion evidence, test counts, gate results, commit or squash verification, workflow compliance, or summaries of completed work in `Notable findings`.
 
-   If no finding qualifies, omit the line entirely.
+   If no finding qualifies, omit the bullet entirely.
 
-   security workflow complete.
-   Commit: <sha> <subject>, pushed to <branch>
-   Domains examined: <n>
-   Candidates: <n> implemented, <n> rejected, <n> deferred
-   Review findings: <n> fixed, <n> rebutted
-   Full gate: <command> passed
-   Notable findings: <up to three short sentences>
+   **security workflow complete.**
+
+   - Commit: <sha> <subject>, pushed to <branch>
+   - Domains examined: <n>
+   - Candidates: <n> implemented, <n> rejected, <n> deferred
+   - Review findings: <n> fixed, <n> rebutted
+   - Full gate: <command> passed
+   - Notable findings: <up to three short sentences>
