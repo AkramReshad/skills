@@ -166,6 +166,38 @@ class SkillTests(unittest.TestCase):
             self.assertEqual((links / "improve-codebase-security").is_symlink(), not flags)
             self.assertEqual((links / "regular").is_symlink(), not flags)
 
+    def test_link_gemini_target(self):
+        self.build()
+        home = self.root / "home"
+        home.mkdir()
+        base_env = {k: v for k, v in os.environ.items() if k not in ("CODEX_HOME", "GEMINI_HOME")}
+        base_env["HOME"] = str(home)
+
+        default_result = subprocess.run(
+            [self.scripts / "link-skills"],
+            text=True,
+            env=base_env,
+            capture_output=True,
+        )
+        self.assertEqual(default_result.returncode, 0, default_result.stderr)
+        self.assertEqual(
+            (home / ".gemini/config/skills/secure-codebase-workflow").readlink(),
+            self.output / "secure-codebase-workflow",
+        )
+
+        custom_gemini = self.root / "custom-gemini"
+        custom_result = subprocess.run(
+            [self.scripts / "link-skills", "gemini"],
+            text=True,
+            env={**base_env, "GEMINI_HOME": str(custom_gemini)},
+            capture_output=True,
+        )
+        self.assertEqual(custom_result.returncode, 0, custom_result.stderr)
+        self.assertEqual(
+            (custom_gemini / "config/skills/secure-codebase-workflow").readlink(),
+            self.output / "secure-codebase-workflow",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

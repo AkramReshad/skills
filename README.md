@@ -16,10 +16,11 @@ The linker supports these targets:
 | --- | --- |
 | `codex` | `${CODEX_HOME:-$HOME/.codex}/skills` |
 | `claude` | `$HOME/.claude/skills` |
+| `gemini` | `${GEMINI_HOME:-$HOME/.gemini}/config/skills` |
 | `agent` | `$HOME/.agent/skills` |
 | `agents` | `$HOME/.agents/skills` |
 
-Omit the targets to link all four locations. The linker updates links from this checkout to the generated skills and removes obsolete links to the two shared templates. Use `./scripts/link-skills --migrate-only` to migrate existing links without installing additional skills.
+Omit the targets to link all five locations. The linker updates links from this checkout to the generated skills and removes obsolete links to the two shared templates. Use `./scripts/link-skills --migrate-only` to migrate existing links without installing additional skills.
 
 On a machine that already has local copies, adopt them once:
 

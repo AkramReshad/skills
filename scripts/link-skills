@@ -4,10 +4,10 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: scripts/link-skills [--adopt] [--dry-run] [--migrate-only] [codex] [claude] [agent] [agents]
+Usage: scripts/link-skills [--adopt] [--dry-run] [--migrate-only] [codex] [claude] [gemini] [agent] [agents]
 
 Create one symlink per repository skill in the selected personal skill directories.
-With no targets, links into all four supported directories.
+With no targets, links into all five supported directories.
 
   --adopt    Move existing entries to a timestamped backup before linking.
   --migrate-only  Update existing codebase skill links from this checkout only.
@@ -36,7 +36,7 @@ while (($#)); do
       usage
       exit 0
       ;;
-    codex|claude|agent|agents)
+    codex|claude|gemini|agent|agents)
       targets+=("$1")
       ;;
     *)
@@ -49,7 +49,7 @@ while (($#)); do
 done
 
 if ((${#targets[@]} == 0)); then
-  targets=(codex claude agent agents)
+  targets=(codex claude gemini agent agents)
 fi
 
 target_path() {
@@ -59,6 +59,9 @@ target_path() {
       ;;
     claude)
       printf '%s/.claude/skills\n' "$HOME"
+      ;;
+    gemini)
+      printf '%s/config/skills\n' "${GEMINI_HOME:-$HOME/.gemini}"
       ;;
     agent)
       printf '%s/.agent/skills\n' "$HOME"
